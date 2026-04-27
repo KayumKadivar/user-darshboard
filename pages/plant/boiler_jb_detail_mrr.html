@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Junction Box Detail | GNFC</title>
+    <link rel="stylesheet" href="../../css/phosphor.css">
+    <link rel="stylesheet" href="../../css/theme-vars.css">
+    <link rel="stylesheet" href="../../css/common.css">
+    <link rel="stylesheet" href="../../css/pages/style.css">
+    <link rel="stylesheet" href="../../css/modal-ui.css">
+    <link rel="stylesheet" href="../../css/utilities.css">
+    <link rel="stylesheet" href="../../css/pages/plant.css">
+
+    <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+    <script src="../../js/theme-control.js"></script>
+    <script src="../../js/sidebar.js" defer></script>
+    <script src="../../js/header.js" defer></script>
+    <script src="../../js/vendor/sweetalert2.all.min.js"></script>
+    
+    <script>window.activePage = 'plants';</script>
+</head>
+
+<body class="dashboard-body">
+
+    <div class="sidebar-container"></div>
+
+    <main class="main-wrapper">
+
+        <div id="header-container" data-title="Junction Box Detail"
+            data-breadcrumb="Plant:plant.html,Boiler:boiler_dashboard.html,JB Detail:active"
+            data-back="boiler_inst_data.html"></div>
+
+        <div class="dashboard-content dashboard-scroll jbd-page-container">
+            <div class="space-y-3">
+
+                <!-- TOOLBAR CARD -->
+                <div class="jbd-card">
+                    <div class="jbd-toolbar">
+
+                        <!-- TAG Search Group -->
+                        <div class="jbd-filter-group">
+                            <label class="input-label">Tag</label>
+                            <div class="jbd-filter-row">
+                                <input type="text" id="jb-tag-input" class="gnfc-modal-input flex-1"
+                                    placeholder="Tag No…">
+                                <div>
+                                    <select id="jb-tag-select" class="gnfc-modal-input">
+                                        <option>Select Tag No</option>
+                                        <option>L_110VDCBF</option>
+                                        <option>ZSH177906</option>
+                                        <option>10-PT-101A</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Junction Box Find Group -->
+                        <div class="jbd-filter-group">
+                            <label class="input-label">Find Junction Box</label>
+                            <div class="jbd-filter-row">
+                                <input type="text" id="jb-find-input" class="gnfc-modal-input flex-1"
+                                    placeholder="Search…">
+                                <div>
+                                    <select id="jb-select" class="gnfc-modal-input">
+                                        <option>Select Junction Box</option>
+                                        <option>ACJB-1</option>
+                                        <option selected>ACJB-2</option>
+                                        <option>ACJB-3</option>
+                                        <option>ACJB-4</option>
+                                        <option>AUB-1</option>
+                                        <option>AUB-11</option>
+                                        <option>AUB-7</option>
+                                        <option>EJB-11</option>
+                                        <option>EJB-7</option>
+                                        <option>KSB TB-3</option>
+                                        <option>KSB TB-4</option>
+                                        <option>RJB-04</option>
+                                        <option>TEST</option>
+                                        <option>TJB-01</option>
+                                    </select>
+                                </div>
+                                <button class="jbd-btn jbd-btn-blue" id="btn-jb-go">Go</button>
+                                <button class="jbd-btn jbd-btn-ghost" id="btn-mrr">
+                                    General
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Secondary Actions -->
+                        <div class="jbd-toolbar-actions">
+                            <button class="jbd-btn jbd-btn-ghost" id="btn-update-insbl">
+                                <i class="ph-bold ph-arrows-clockwise"></i> Update From Inst Bd
+                            </button>
+                            <button class="jbd-btn jbd-btn-ghost" id="btn-jb-index">
+                                <i class="ph-bold ph-list-numbers"></i> JB Index
+                            </button>
+                        </div>
+
+                        <!-- Right-side Actions -->
+                        <div class="jbd-toolbar-actions jbd-toolbar-end">
+                            <button class="jbd-btn jbd-btn-ghost btn-report">
+                                <i class="ph-bold ph-file-text"></i> Report
+                            </button>
+                            <button class="jbd-btn jbd-btn-red" id="btn-delete-jb">
+                                <i class="ph-bold ph-trash"></i> Delete JB
+                            </button>
+                            <button class="jbd-btn jbd-btn-green" id="btn-add-jb">
+                                <i class="ph-bold ph-plus"></i> Add JB
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTROL COPY CARD -->
+                <div>
+                    <div class="jbd-card">
+                        <div class="jbd-card-header">
+                            <div class="jbd-card-header-left">
+                                <span class="jbd-badge jbd-badge-success">
+                                    <i class="ph-fill ph-seal-check"></i> Control Copy
+                                </span>
+                                <span class="color-secondary font-12px">—</span>
+                                <span class="font-12px fw-700">
+                                    JB NO :&nbsp;<span id="cc-jb-no" class="fw-extrabold">ACJB-2</span>
+                                </span>
+                            </div>
+                            <button class="jbd-btn jbd-btn-ghost jbd-h-28px font-12px px-10px" id="btn-mark-cc">
+                                <i class="ph-bold ph-check-square-offset"></i> Mark As Control Copy
+                            </button>
+                        </div>
+                        <div class="jbd-card-body">
+                            <div class="jbd-info-grid">
+
+                                <div class="jbd-info-item open-edit-modal" data-target="#modal-edit-location">
+                                    <div class="jbd-info-item-label">Location</div>
+                                    <div class="jbd-info-item-value">
+                                        <span>GND FLOOR, NEAR BFP, NORTH SIDE.</span>
+                                        <i class="ph-bold ph-pencil-simple jbd-edit-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="jbd-info-item open-edit-modal" data-target="#modal-edit-cableno">
+                                    <div class="jbd-info-item-label">Cable No</div>
+                                    <div class="jbd-info-item-value">
+                                        <span>ACJB1-CCA01</span>
+                                        <i class="ph-bold ph-pencil-simple jbd-edit-icon"></i>
+                                    </div>
+                                </div>
+
+                                <div class="jbd-info-item open-edit-modal" data-target="#modal-edit-cabletype">
+                                    <div class="jbd-info-item-label">Cable Type</div>
+                                    <div class="jbd-info-item-value">
+                                        <span>SIGNAL 12 PAIR</span>
+                                        <i class="ph-bold ph-pencil-simple jbd-edit-icon"></i>
+                                    </div>
+                                </div>
+
+                                <div class="jbd-info-item open-edit-modal" data-target="#modal-edit-cabinet">
+                                    <div class="jbd-info-item-label">Cabinet</div>
+                                    <div class="jbd-info-item-value">
+                                        <span>CCA01</span>
+                                        <i class="ph-bold ph-pencil-simple jbd-edit-icon"></i>
+                                    </div>
+                                </div>
+
+                                <div class="jbd-info-item open-edit-modal" data-target="#modal-edit-docno">
+                                    <div class="jbd-info-item-label">Document No</div>
+                                    <div class="jbd-info-item-value">
+                                        <span></span>
+                                        <i class="ph-bold ph-pencil-simple jbd-edit-icon"></i>
+                                    </div>
+                                </div>
+
+                                <div class="jbd-info-item open-edit-modal" data-target="#modal-edit-drawingno">
+                                    <div class="jbd-info-item-label">Drawing No</div>
+                                    <div class="jbd-info-item-value">
+                                        <span> </span>
+                                        <i class="ph-bold ph-pencil-simple jbd-edit-icon"></i>
+                                    </div>
+                                </div>
+
+                                <div class="jbd-info-item open-edit-modal" data-target="#modal-edit-drawingname">
+                                    <div class="jbd-info-item-label">Drawing Name</div>
+                                    <div class="jbd-info-item-value">
+                                        <span> </span>
+                                        <i class="ph-bold ph-pencil-simple jbd-edit-icon"></i>
+                                    </div>
+                                </div>
+
+                                <div class="jbd-info-item open-edit-modal" data-target="#modal-edit-excl">
+                                    <div class="jbd-info-item-label">Excl</div>
+                                    <div class="jbd-info-item-value">
+                                        <span> </span>
+                                        <i class="ph-bold ph-pencil-simple jbd-edit-icon"></i>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHANNEL RECORDS TABLE CARD -->
+                <div class="mt-20px">
+                    <div class="jbd-card">
+                        <div class="jbd-card-header">
+                            <div class="jbd-card-header-left">
+                                <i class="ph-fill ph-table jbd-color-orange jbd-fs-13px"></i>
+                                <span class="jbd-card-header-title">Channel Records</span>
+                            </div>
+                            <span class="jbd-badge-count" id="channel-record-count">Channels: 0</span>
+                        </div>
+
+                        <div class="user-table-wrapper radius-0px border-0">
+                            <table class="user-table" style="min-width: auto;">
+                                <thead>
+                                    <tr>
+                                        <th style="width:50px;" rowspan="2">Ch</th>
+                                        <th style="width:140px;" rowspan="2">Tag Number</th>
+                                        <th style="min-width:300px;" rowspan="2"> Location / Description / Function</th>
+                                        <th style="width:220px;" rowspan="2">JB TERM</th>
+                                        <th style="min-width:240px;" colspan="2">Cabinet Term Strip</th>
+                                        <th style="min-width:240px;" colspan="2">Cabinet Term Strip</th>
+                                        <th style="min-width:240px;" colspan="2">Cabinet Term Strip</th>
+                                    </tr>
+                                    <tr>
+                                        <th style="width:120px;" class="color-blue uppercase fw-700 font-14px"></th>
+                                        <th style="width:120px;" class="color-blue uppercase fw-700 font-14px"></th>
+                                        <th style="width:120px;" class="color-blue uppercase fw-700 font-14px"></th>
+                                        <th style="width:120px;" class="color-blue uppercase fw-700 font-14px"></th>
+                                        <th style="width:120px;" class="color-blue uppercase fw-700 font-14px"></th>
+                                        <th style="width:120px;" class="color-blue uppercase fw-700 font-14px"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Channel 1 -->
+                                    <tr>
+                                        <td rowspan="3" class="jbd-ch-num">1</td>
+                                        <td rowspan="3" class="px-8px">
+                                            <div class="tag-edit-wrapper cursor-pointer">
+                                                <span class="fw-600">1PT205</span>
+                                                <i class="ph-bold ph-pencil-simple tag-edit-icon"></i>
+                                            </div>
+                                        </td>
+                                        <td><input type="text" class="jbd-tbl-input" value="EJECTOR FLOOR."></td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-6px">
+                                                <div class="flex items-center gap-2px">
+                                                    <input type="text"
+                                                        class="jbd-tbl-input text-center w-32px fw-700 term-input-1"
+                                                        value="1">
+                                                    <i class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-jb-term"
+                                                        data-term-index="1"></i>
+                                                </div>
+                                                <div
+                                                    class="flex items-center gap-2px ml-2px border-left-dark-border pl-6px">
+                                                    <input type="text" class="jbd-tbl-input w-48px term-input-2"
+                                                        value="">
+                                                    <i class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-jb-term"
+                                                        data-term-index="2"></i>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px" rowspan="3">
+                                            <div class="flex items-center justify-center h-full gap-2px">
+                                                <input type="text"
+                                                    class="jbd-tbl-input term-input-cab-terminal text-center"
+                                                    value="1AITB-3">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-term"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip"
+                                                    value="11">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px" rowspan="3">
+                                            <div class="flex items-center justify-center h-full gap-2px">
+                                                <input type="text"
+                                                    class="jbd-tbl-input term-input-cab-terminal text-center"
+                                                    value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-term"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip"
+                                                    value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px" rowspan="3">
+                                            <div class="flex items-center justify-center h-full gap-2px">
+                                                <input type="text"
+                                                    class="jbd-tbl-input term-input-cab-terminal text-center"
+                                                    value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-term"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip"
+                                                    value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="text" class="jbd-tbl-input" value="GLAND STM PERSS"></td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-6px">
+                                                <div class="flex items-center gap-2px">
+                                                    <input type="text"
+                                                        class="jbd-tbl-input text-center w-32px fw-700 term-input-1"
+                                                        value="2">
+                                                    <i class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-jb-term"
+                                                        data-term-index="1"></i>
+                                                </div>
+                                                <div
+                                                    class="flex items-center gap-2px ml-2px border-left-dark-border pl-6px">
+                                                    <input type="text" class="jbd-tbl-input w-48px term-input-2"
+                                                        value="">
+                                                    <i class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-jb-term"
+                                                        data-term-index="2"></i>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip"
+                                                    value="12">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip"
+                                                    value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip"
+                                                    value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="text" class="jbd-tbl-input" value="OPEN LOOP"></td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-6px">
+                                                <div class="flex items-center gap-2px">
+                                                    <input type="text"
+                                                        class="jbd-tbl-input text-center w-32px fw-700 term-input-1"
+                                                        value="3">
+                                                    <i class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-jb-term"
+                                                        data-term-index="1"></i>
+                                                </div>
+                                                <div
+                                                    class="flex items-center gap-2px ml-2px border-left-dark-border pl-6px">
+                                                    <input type="text" class="jbd-tbl-input w-48px term-input-2"
+                                                        value="">
+                                                    <i class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-jb-term"
+                                                        data-term-index="2"></i>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip" value="S">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip" value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip" value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Channel 2 -->
+                                    <tr>
+                                        <td rowspan="3" class="jbd-ch-num">2</td>
+                                        <td rowspan="3" class="px-8px">
+                                            <div class="tag-edit-wrapper cursor-pointer">
+                                                <span class="fw-600">SPARE</span>
+                                                <i class="ph-bold ph-pencil-simple tag-edit-icon"></i>
+                                            </div>
+                                        </td>
+                                        <td><input type="text" class="jbd-tbl-input" value=""></td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-6px">
+                                                <div class="flex items-center gap-2px">
+                                                    <input type="text"
+                                                        class="jbd-tbl-input text-center w-32px fw-700 term-input-1"
+                                                        value="4">
+                                                    <i class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-jb-term"
+                                                        data-term-index="1"></i>
+                                                </div>
+                                                <div
+                                                    class="flex items-center gap-2px ml-2px border-left-dark-border pl-6px">
+                                                    <input type="text" class="jbd-tbl-input w-48px term-input-2"
+                                                        value="">
+                                                    <i class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-jb-term"
+                                                        data-term-index="2"></i>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px" rowspan="3">
+                                            <div class="flex items-center justify-center h-full gap-2px">
+                                                <input type="text"
+                                                    class="jbd-tbl-input term-input-cab-terminal text-center"
+                                                    value="2AOTB-1">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-term"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip"
+                                                    value="41">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px" rowspan="3">
+                                            <div class="flex items-center justify-center h-full gap-2px">
+                                                <input type="text"
+                                                    class="jbd-tbl-input term-input-cab-terminal text-center"
+                                                    value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-term"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip"
+                                                    value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px" rowspan="3">
+                                            <div class="flex items-center justify-center h-full gap-2px">
+                                                <input type="text"
+                                                    class="jbd-tbl-input term-input-cab-terminal text-center"
+                                                    value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-term"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip"
+                                                    value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="text" class="jbd-tbl-input" value=""></td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-6px">
+                                                <div class="flex items-center gap-2px">
+                                                    <input type="text"
+                                                        class="jbd-tbl-input text-center w-32px fw-700 term-input-1"
+                                                        value="5">
+                                                    <i class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-jb-term"
+                                                        data-term-index="1"></i>
+                                                </div>
+                                                <div
+                                                    class="flex items-center gap-2px ml-2px border-left-dark-border pl-6px">
+                                                    <input type="text" class="jbd-tbl-input w-48px term-input-2"
+                                                        value="">
+                                                    <i class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-jb-term"
+                                                        data-term-index="2"></i>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip"
+                                                    value="42">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip"
+                                                    value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip"
+                                                    value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="text" class="jbd-tbl-input" value=""></td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-6px">
+                                                <div class="flex items-center gap-2px">
+                                                    <input type="text"
+                                                        class="jbd-tbl-input text-center w-32px fw-700 term-input-1"
+                                                        value="6">
+                                                    <i class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-jb-term"
+                                                        data-term-index="1"></i>
+                                                </div>
+                                                <div
+                                                    class="flex items-center gap-2px ml-2px border-left-dark-border pl-6px">
+                                                    <input type="text" class="jbd-tbl-input w-48px term-input-2"
+                                                        value="">
+                                                    <i class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-jb-term"
+                                                        data-term-index="2"></i>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip" value="S">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip" value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip" value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Channel 3 -->
+                                    <tr>
+                                        <td rowspan="3" class="jbd-ch-num">3</td>
+                                        <td rowspan="3" class="px-8px">
+                                            <div class="tag-edit-wrapper cursor-pointer">
+                                                <span class="fw-600">1FT401</span>
+                                                <i class="ph-bold ph-pencil-simple tag-edit-icon"></i>
+                                            </div>
+                                        </td>
+                                        <td><input type="text" class="jbd-tbl-input" value="GND FLOOR"></td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-6px">
+                                                <div class="flex items-center gap-2px">
+                                                    <input type="text"
+                                                        class="jbd-tbl-input text-center w-32px fw-700 term-input-1"
+                                                        value="7">
+                                                    <i class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-jb-term"
+                                                        data-term-index="1"></i>
+                                                </div>
+                                                <div
+                                                    class="flex items-center gap-2px ml-2px border-left-dark-border pl-6px">
+                                                    <input type="text" class="jbd-tbl-input w-48px term-input-2"
+                                                        value="">
+                                                    <i class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-jb-term"
+                                                        data-term-index="2"></i>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px" rowspan="3">
+                                            <div class="flex items-center justify-center h-full gap-2px">
+                                                <input type="text"
+                                                    class="jbd-tbl-input term-input-cab-terminal text-center"
+                                                    value="1AITB-3">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-term"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip"
+                                                    value="51">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px" rowspan="3">
+                                            <div class="flex items-center justify-center h-full gap-2px">
+                                                <input type="text"
+                                                    class="jbd-tbl-input term-input-cab-terminal text-center"
+                                                    value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-term"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip"
+                                                    value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px" rowspan="3">
+                                            <div class="flex items-center justify-center h-full gap-2px">
+                                                <input type="text"
+                                                    class="jbd-tbl-input term-input-cab-terminal text-center"
+                                                    value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-term"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip"
+                                                    value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="text" class="jbd-tbl-input" value="COND FLOW"></td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-6px">
+                                                <div class="flex items-center gap-2px">
+                                                    <input type="text"
+                                                        class="jbd-tbl-input text-center w-32px fw-700 term-input-1"
+                                                        value="8">
+                                                    <i class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-jb-term"
+                                                        data-term-index="1"></i>
+                                                </div>
+                                                <div
+                                                    class="flex items-center gap-2px ml-2px border-left-dark-border pl-6px">
+                                                    <input type="text" class="jbd-tbl-input w-48px term-input-2"
+                                                        value="">
+                                                    <i class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-jb-term"
+                                                        data-term-index="2"></i>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip"
+                                                    value="52">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip"
+                                                    value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip"
+                                                    value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="text" class="jbd-tbl-input" value="OPEN LOOP"></td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-6px">
+                                                <div class="flex items-center gap-2px">
+                                                    <input type="text"
+                                                        class="jbd-tbl-input text-center w-32px fw-700 term-input-1"
+                                                        value="9">
+                                                    <i class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-jb-term"
+                                                        data-term-index="1"></i>
+                                                </div>
+                                                <div
+                                                    class="flex items-center gap-2px ml-2px border-left-dark-border pl-6px">
+                                                    <input type="text" class="jbd-tbl-input w-48px term-input-2"
+                                                        value="">
+                                                    <i class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-jb-term"
+                                                        data-term-index="2"></i>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip" value="S">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip" value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip" value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Channel 4 -->
+                                    <tr>
+                                        <td rowspan="3" class="jbd-ch-num">4</td>
+                                        <td rowspan="3" class="px-8px">
+                                            <div class="tag-edit-wrapper cursor-pointer">
+                                                <span class="fw-600">SPARE</span>
+                                                <i class="ph-bold ph-pencil-simple tag-edit-icon"></i>
+                                            </div>
+                                        </td>
+                                        <td><input type="text" class="jbd-tbl-input" value=""></td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-6px">
+                                                <div class="flex items-center gap-2px">
+                                                    <input type="text"
+                                                        class="jbd-tbl-input text-center w-32px fw-700 term-input-1"
+                                                        value="10">
+                                                    <i class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-jb-term"
+                                                        data-term-index="1"></i>
+                                                </div>
+                                                <div
+                                                    class="flex items-center gap-2px ml-2px border-left-dark-border pl-6px">
+                                                    <input type="text" class="jbd-tbl-input w-48px term-input-2"
+                                                        value="">
+                                                    <i class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-jb-term"
+                                                        data-term-index="2"></i>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px" rowspan="3">
+                                            <div class="flex items-center justify-center h-full gap-2px">
+                                                <input type="text"
+                                                    class="jbd-tbl-input term-input-cab-terminal text-center"
+                                                    value="1AITB-3">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-term"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip"
+                                                    value="53">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px" rowspan="3">
+                                            <div class="flex items-center justify-center h-full gap-2px">
+                                                <input type="text"
+                                                    class="jbd-tbl-input term-input-cab-terminal text-center"
+                                                    value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-term"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip"
+                                                    value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px" rowspan="3">
+                                            <div class="flex items-center justify-center h-full gap-2px">
+                                                <input type="text"
+                                                    class="jbd-tbl-input term-input-cab-terminal text-center"
+                                                    value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-term"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip"
+                                                    value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="text" class="jbd-tbl-input" value=""></td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-6px">
+                                                <div class="flex items-center gap-2px">
+                                                    <input type="text"
+                                                        class="jbd-tbl-input text-center w-32px fw-700 term-input-1"
+                                                        value="11">
+                                                    <i class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-jb-term"
+                                                        data-term-index="1"></i>
+                                                </div>
+                                                <div
+                                                    class="flex items-center gap-2px ml-2px border-left-dark-border pl-6px">
+                                                    <input type="text" class="jbd-tbl-input w-48px term-input-2"
+                                                        value="">
+                                                    <i class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-jb-term"
+                                                        data-term-index="2"></i>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip"
+                                                    value="54">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip"
+                                                    value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip"
+                                                    value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="text" class="jbd-tbl-input" value=""></td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-6px">
+                                                <div class="flex items-center gap-2px">
+                                                    <input type="text"
+                                                        class="jbd-tbl-input text-center w-32px fw-700 term-input-1"
+                                                        value="12">
+                                                    <i class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-jb-term"
+                                                        data-term-index="1"></i>
+                                                </div>
+                                                <div
+                                                    class="flex items-center gap-2px ml-2px border-left-dark-border pl-6px">
+                                                    <input type="text" class="jbd-tbl-input w-48px term-input-2"
+                                                        value="">
+                                                    <i class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-jb-term"
+                                                        data-term-index="2"></i>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip" value="S">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip" value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-8px">
+                                            <div class="flex items-center gap-2px">
+                                                <input type="text" class="jbd-tbl-input term-input-cab-strip" value="">
+                                                <i
+                                                    class="ph-bold ph-pencil-simple jbd-edit-icon-mini cursor-pointer click-to-edit-cab-strip"></i>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FOOTER SECTION (REVISION & NOTES) -->
+                <div class="mt-20px">
+                    <div class="checked-by-bar mb-16px">
+                        <div class="jbd-badge jbd-badge-muted">
+                            <i class="ph-bold ph-user-check"></i>
+                            <span>Checked By :</span>
+                            <span>M(AMD)</span>
+                            <span class="mx-10px color-border opacity-50">|</span>
+                            <span>Date :</span>
+                            <span>22/03/2014</span>
+                        </div>
+                    </div>
+
+                    <div class="jbd-footer-grid">
+                        <div class="jbd-card">
+                            <div class="jbd-card-header">
+                                <div class="jbd-card-header-left">
+                                    <i class="ph-fill ph-note-pencil jbd-color-blue jbd-fs-13px"></i>
+                                    <span class="jbd-card-header-title">Revision Details</span>
+                                </div>
+                                <i class="ph-bold ph-pencil-simple jbd-edit-icon cursor-pointer edit-revision-trigger"
+                                    id="btn-edit-revision"></i>
+                            </div>
+                            <div class="jbd-card-body p-15px" style="min-height: 100px;">
+                                <div class="jbd-empty-text">No revision details recorded for this JB.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="jbd-card">
+                            <div class="jbd-card-header">
+                                <div class="jbd-card-header-left">
+                                    <i class="ph-fill ph-notebook jbd-color-blue jbd-fs-13px"></i>
+                                    <span class="jbd-card-header-title">Notes</span>
+                                </div>
+                                <i class="ph-bold ph-pencil-simple jbd-edit-icon cursor-pointer edit-notes-trigger"
+                                    id="btn-edit-notes"></i>
+                            </div>
+                            <div class="jbd-card-body p-15px" style="min-height: 100px;">
+                                <div class="jbd-empty-text">No additional remarks or notes.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="jbd-action-footer">
+                        <button class="jbd-btn jbd-btn-primary" id="btn-footer-report">
+                            <i class="ph-bold ph-file-text"></i> View Report
+                        </button>
+                        <button class="jbd-btn jbd-btn-success" id="btn-footer-add">
+                            <i class="ph-bold ph-plus-circle"></i> Add New JB
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- MODALS -->
+
+    <!-- Edit Location Modal -->
+    <div id="modal-edit-location" class="gnfc-modal-overlay" style="z-index: 10005;" role="dialog" aria-modal="true">
+        <div class="gnfc-modal-shell gnfc-modal-shell--narrow p-0px">
+            <div class="gnfc-modal-header">
+                <div>
+                    <h3 class="gnfc-modal-title">Edit Location</h3>
+                </div>
+                <button onclick="closeModal('#modal-edit-location')" class="gnfc-modal-close">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <div class="gnfc-modal-body">
+                <div class="gnfc-modal-info-box">
+                    <p class="gnfc-modal-subtitle">JB No : ACJB-2</p>
+                </div>
+                <div class="gnfc-modal-bulk-row">
+                    <label class="gnfc-modal-label">Location :</label>
+                    <input type="text" class="gnfc-modal-input" value="GND FLOOR, NEAR BFP, NORTH SIDE.">
+                </div>
+            </div>
+            <div class="gnfc-modal-footer">
+                <button type="button" class="gnfc-modal-btn gnfc-modal-btn-primary btn-update-static">Update</button>
+                <button type="button" onclick="closeModal('#modal-edit-location')"
+                    class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Cable No Modal -->
+    <div id="modal-edit-cableno" class="gnfc-modal-overlay" style="z-index: 10005;" role="dialog" aria-modal="true">
+        <div class="gnfc-modal-shell gnfc-modal-shell--narrow p-0px">
+            <div class="gnfc-modal-header">
+                <div>
+                    <h3 class="gnfc-modal-title">Edit Cable No</h3>
+                </div>
+                <button onclick="closeModal('#modal-edit-cableno')" class="gnfc-modal-close">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <div class="gnfc-modal-body">
+                <div class="gnfc-modal-info-box">
+                    <p class="gnfc-modal-subtitle">JB No : ACJB-2</p>
+                </div>
+                <div class="gnfc-modal-bulk-row">
+                    <label class="gnfc-modal-label">Cable No :</label>
+                    <input type="text" class="gnfc-modal-input" value="ACJB1-CCA01">
+                </div>
+            </div>
+            <div class="gnfc-modal-footer">
+                <button type="button" class="gnfc-modal-btn gnfc-modal-btn-primary btn-update-static">Update</button>
+                <button type="button" onclick="closeModal('#modal-edit-cableno')"
+                    class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Cable Type Modal -->
+    <div id="modal-edit-cabletype" class="gnfc-modal-overlay" style="z-index: 10005;" role="dialog" aria-modal="true">
+        <div class="gnfc-modal-shell gnfc-modal-shell--narrow p-0px">
+            <div class="gnfc-modal-header">
+                <div>
+                    <h3 class="gnfc-modal-title">Edit Cable Type</h3>
+                </div>
+                <button onclick="closeModal('#modal-edit-cabletype')" class="gnfc-modal-close">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <div class="gnfc-modal-body">
+                <div class="gnfc-modal-info-box">
+                    <p class="gnfc-modal-subtitle">JB No : ACJB-2</p>
+                </div>
+                <div class="gnfc-modal-bulk-row">
+                    <label class="gnfc-modal-label">Cable Type :</label>
+                    <select class="gnfc-modal-input">
+                        <option value="SIGNAL 6 PAIR">SIGNAL 6 PAIR</option>
+                        <option value="SIGNAL 8 PAIR">SIGNAL 8 PAIR</option>
+                        <option value="SIGNAL 10 PAIR">SIGNAL 10 PAIR</option>
+                        <option value="SIGNAL 12 PAIR" selected>SIGNAL 12 PAIR</option>
+                        <option value="SIGNAL 16 PAIR">SIGNAL 16 PAIR</option>
+                        <option value="SIGNAL 24 PAIR">SIGNAL 24 PAIR</option>
+                        <option value="DIGITAL 6 PAIR">DIGITAL 6 PAIR</option>
+                        <option value="DIGITAL 8 PAIR">DIGITAL 8 PAIR</option>
+                        <option value="DIGITAL 10 PAIR">DIGITAL 10 PAIR</option>
+                        <option value="DIGITAL 12 PAIR">DIGITAL 12 PAIR</option>
+                        <option value="DIGITAL 16 PAIR">DIGITAL 16 PAIR</option>
+                        <option value="DIGITAL 24 PAIR">DIGITAL 24 PAIR</option>
+                        <option value="TC 6 PAIR">TC 6 PAIR</option>
+                        <option value="TC 8 PAIR">TC 8 PAIR</option>
+                        <option value="TC 10 PAIR">TC 10 PAIR</option>
+                        <option value="TC 12 PAIR">TC 12 PAIR</option>
+                        <option value="TC 16 PAIR">TC 16 PAIR</option>
+                        <option value="TC 24 PAIR">TC 24 PAIR</option>
+                        <option value="RTD 8 TRIAD">RTD 8 TRIAD</option>
+                        <option value="PNEUMATIC 6 PAIR">PNEUMATIC 6 PAIR</option>
+                        <option value="PNEUMATIC 9 PAIR">PNEUMATIC 9 PAIR</option>
+                        <option value="PNEUMATIC 11 PAIR">PNEUMATIC 11 PAIR</option>
+                        <option value="PNEUMATIC 18 PAIR">PNEUMATIC 18 PAIR</option>
+                    </select>
+                </div>
+            </div>
+            <div class="gnfc-modal-footer">
+                <button type="button" class="gnfc-modal-btn gnfc-modal-btn-primary btn-update-static">Update</button>
+                <button type="button" onclick="closeModal('#modal-edit-cabletype')"
+                    class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Cabinet Modal -->
+    <div id="modal-edit-cabinet" class="gnfc-modal-overlay" style="z-index: 10005;" role="dialog" aria-modal="true">
+        <div class="gnfc-modal-shell gnfc-modal-shell--narrow p-0px">
+            <div class="gnfc-modal-header">
+                <div>
+                    <h3 class="gnfc-modal-title">Edit Cabinet</h3>
+                </div>
+                <button onclick="closeModal('#modal-edit-cabinet')" class="gnfc-modal-close">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <div class="gnfc-modal-body">
+                <div class="gnfc-modal-info-box">
+                    <p class="gnfc-modal-subtitle">JB No : ACJB-2</p>
+                </div>
+                <div class="gnfc-modal-bulk-row">
+                    <label class="gnfc-modal-label">Cabinet :</label>
+                    <input type="text" class="gnfc-modal-input" value="CCA01">
+                </div>
+            </div>
+            <div class="gnfc-modal-footer">
+                <button type="button" class="gnfc-modal-btn gnfc-modal-btn-primary btn-update-static">Update</button>
+                <button type="button" onclick="closeModal('#modal-edit-cabinet')"
+                    class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Document No Modal -->
+    <div id="modal-edit-docno" class="gnfc-modal-overlay" style="z-index: 10005;" role="dialog" aria-modal="true">
+        <div class="gnfc-modal-shell gnfc-modal-shell--narrow p-0px">
+            <div class="gnfc-modal-header">
+                <div>
+                    <h3 class="gnfc-modal-title">Edit Document No</h3>
+                </div>
+                <button onclick="closeModal('#modal-edit-docno')" class="gnfc-modal-close">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <div class="gnfc-modal-body">
+                <div class="gnfc-modal-info-box">
+                    <p class="gnfc-modal-subtitle">JB No : ACJB-2</p>
+                </div>
+                <div class="gnfc-modal-bulk-row">
+                    <label class="gnfc-modal-label">Document No :</label>
+                    <input type="text" class="gnfc-modal-input">
+                </div>
+
+                <div class="gnfc-modal-bulk-row">
+                    <input type="checkbox" id="update-docno-all" class="gnfc-checkbox">
+                    <label for="update-docno-all" class="gnfc-modal-bulk-label">Update For All JB</label>
+                </div>
+
+                <div class="gnfc-modal-notice gnfc-modal-notice-danger">
+                    <p class="gnfc-modal-notice-text gnfc-modal-notice-text--danger">
+                        <i class="ph-bold ph-warning-circle mr-1"></i>
+                        NOTE: Old values of all JBs will be replaced if selected All JB.
+                    </p>
+                </div>
+            </div>
+            <div class="gnfc-modal-footer">
+                <button type="button" class="gnfc-modal-btn gnfc-modal-btn-primary btn-update-static">Update</button>
+                <button type="button" onclick="closeModal('#modal-edit-docno')"
+                    class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Drawing No Modal -->
+    <div id="modal-edit-drawingno" class="gnfc-modal-overlay" style="z-index: 10005;" role="dialog" aria-modal="true">
+        <div class="gnfc-modal-shell gnfc-modal-shell--narrow p-0px">
+            <div class="gnfc-modal-header">
+                <div>
+                    <h3 class="gnfc-modal-title">Edit Drawing No</h3>
+                </div>
+                <button onclick="closeModal('#modal-edit-drawingno')" class="gnfc-modal-close">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <div class="gnfc-modal-body">
+                <div class="gnfc-modal-info-box">
+                    <p class="gnfc-modal-subtitle">JB No : ACJB-2</p>
+                </div>
+                <div class="gnfc-modal-bulk-row">
+                    <label class="gnfc-modal-label">Drawing No :</label>
+                    <input type="text" class="gnfc-modal-input">
+                </div>
+                <div class="gnfc-modal-bulk-row">
+                    <input type="checkbox" id="update-drawingno-all" class="gnfc-checkbox">
+                    <label for="update-drawingno-all" class="gnfc-modal-bulk-label">Update For All JB</label>
+                </div>
+
+                <div class="gnfc-modal-notice gnfc-modal-notice-danger">
+                    <p class="gnfc-modal-notice-text gnfc-modal-notice-text--danger">
+                        <i class="ph-bold ph-warning-circle mr-1"></i>
+                        NOTE: Old values of all JBs will be replaced if selected All JB.
+                    </p>
+                </div>
+            </div>
+            <div class="gnfc-modal-footer">
+                <button type="button" class="gnfc-modal-btn gnfc-modal-btn-primary btn-update-static">Update</button>
+                <button type="button" onclick="closeModal('#modal-edit-drawingno')"
+                    class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Drawing Name Modal -->
+    <div id="modal-edit-drawingname" class="gnfc-modal-overlay" style="z-index: 10005;" role="dialog" aria-modal="true">
+        <div class="gnfc-modal-shell gnfc-modal-shell--narrow p-0px">
+            <div class="gnfc-modal-header">
+                <div>
+                    <h3 class="gnfc-modal-title">Edit Drawing Name</h3>
+                </div>
+                <button onclick="closeModal('#modal-edit-drawingname')" class="gnfc-modal-close">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <div class="gnfc-modal-body">
+                <div class="gnfc-modal-info-box">
+                    <p class="gnfc-modal-subtitle">JB No : ACJB-2</p>
+                </div>
+                <div class="gnfc-modal-bulk-row">
+                    <label class="gnfc-modal-label">Drawing Name :</label>
+                    <input type="text" class="gnfc-modal-input">
+                </div>
+                <div class="gnfc-modal-bulk-row">
+                    <input type="checkbox" id="update-drawingname-all" class="gnfc-checkbox">
+                    <label for="update-drawingname-all" class="gnfc-modal-bulk-label">Update For All JB</label>
+                </div>
+
+                <div class="gnfc-modal-notice gnfc-modal-notice-danger">
+                    <p class="gnfc-modal-notice-text gnfc-modal-notice-text--danger">
+                        <i class="ph-bold ph-warning-circle mr-1"></i>
+                        NOTE: Old values of all JBs will be replaced if selected All JB.
+                    </p>
+                </div>
+            </div>
+            <div class="gnfc-modal-footer">
+                <button type="button" class="gnfc-modal-btn gnfc-modal-btn-primary btn-update-static">Update</button>
+                <button type="button" onclick="closeModal('#modal-edit-drawingname')"
+                    class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Excl Modal -->
+    <div id="modal-edit-excl" class="gnfc-modal-overlay" style="z-index: 10005;" role="dialog" aria-modal="true">
+        <div class="gnfc-modal-shell gnfc-modal-shell--narrow p-0px">
+            <div class="gnfc-modal-header">
+                <div>
+                    <h3 class="gnfc-modal-title">Edit Excl</h3>
+                </div>
+                <button onclick="closeModal('#modal-edit-excl')" class="gnfc-modal-close">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <div class="gnfc-modal-body">
+                <div class="gnfc-modal-info-box">
+                    <p class="gnfc-modal-subtitle">JB No : ACJB-2</p>
+                </div>
+                <div class="gnfc-modal-bulk-row">
+                    <label class="gnfc-modal-label">Excl :</label>
+                    <input type="text" class="gnfc-modal-input">
+                </div>
+                <div class="gnfc-modal-bulk-row">
+                    <input type="checkbox" id="update-excl-all" class="gnfc-checkbox">
+                    <label for="update-excl-all" class="gnfc-modal-bulk-label">Update For All JB</label>
+                </div>
+
+                <div class="gnfc-modal-notice gnfc-modal-notice-danger">
+                    <p class="gnfc-modal-notice-text gnfc-modal-notice-text--danger">
+                        <i class="ph-bold ph-warning-circle mr-1"></i>
+                        NOTE: Old values of all JBs will be replaced if selected All JB.
+                    </p>
+                </div>
+            </div>
+            <div class="gnfc-modal-footer">
+                <button type="button" class="gnfc-modal-btn gnfc-modal-btn-primary btn-update-static">Update</button>
+                <button type="button" onclick="closeModal('#modal-edit-excl')"
+                    class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Revision Details Modal -->
+    <div id="modal-edit-revision" class="gnfc-modal-overlay" style="z-index: 10005;" role="dialog" aria-modal="true">
+        <div class="gnfc-modal-shell gnfc-modal-shell--narrow p-0px">
+            <div class="gnfc-modal-header">
+                <div>
+                    <h3 class="gnfc-modal-title">Edit Revision Details</h3>
+                    <p class="gnfc-modal-subtitle">JB No : ACJB-2</p>
+                </div>
+                <button onclick="closeModal('#modal-edit-revision')" class="gnfc-modal-close">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <div class="gnfc-modal-body">
+                <label class="gnfc-modal-label">Revision Details :</label>
+                <textarea class="gnfc-modal-input" style="min-height: 120px; resize: vertical;"
+                    placeholder="No revision details recorded for this JB."></textarea>
+            </div>
+            <div class="gnfc-modal-footer">
+                <button type="button" class="gnfc-modal-btn gnfc-modal-btn-primary btn-update-static">Save
+                    Changes</button>
+                <button type="button" onclick="closeModal('#modal-edit-revision')"
+                    class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Notes Modal -->
+    <div id="modal-edit-notes" class="gnfc-modal-overlay" style="z-index: 10005;" role="dialog" aria-modal="true">
+        <div class="gnfc-modal-shell gnfc-modal-shell--narrow p-0px">
+            <div class="gnfc-modal-header">
+                <div>
+                    <h3 class="gnfc-modal-title">Edit Notes</h3>
+                </div>
+                <button onclick="closeModal('#modal-edit-notes')" class="gnfc-modal-close">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <div class="gnfc-modal-body">
+                <div class="gnfc-modal-info-box">
+                    <p class="gnfc-modal-subtitle">TAG No : 1PT205</p>
+                    <p class="gnfc-modal-subtitle">JB No : ACJB</p>
+                </div>
+                <label class="gnfc-modal-label">Notes :</label>
+                <textarea class="gnfc-modal-input" style="min-height: 120px; resize: vertical;"
+                    placeholder="No additional remarks or notes."></textarea>
+            </div>
+            <div class="gnfc-modal-footer">
+                <button type="button" class="gnfc-modal-btn gnfc-modal-btn-primary btn-update-static">Update</button>
+                <button type="button" onclick="closeModal('#modal-edit-notes')"
+                    class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Add JB Modal -->
+    <div id="modal-add-jb" class="gnfc-modal-overlay z-1000" role="dialog" aria-modal="true">
+        <div class="gnfc-modal-shell p-0px">
+            <div class="gnfc-modal-header">
+                <div>
+                    <h3 class="gnfc-modal-title">Add New JB</h3>
+                </div>
+                <button class="gnfc-modal-close btn-close-modal"><i class="ph-bold ph-x text-lg"></i></button>
+            </div>
+            <div class="gnfc-modal-body">
+                <div class="jbd-grid-add-jb">
+
+                    <!-- Row 1 -->
+                    <div class="flex flex-col">
+                        <label class="gnfc-modal-label">New JB No</label>
+                        <input type="text" id="add-jb-no" class="gnfc-modal-input" placeholder="e.g. ACJB-3">
+                    </div>
+                    <div class="flex flex-col">
+                        <label class="gnfc-modal-label">Cable Type</label>
+                        <div>
+                            <select id="add-jb-type" class="gnfc-modal-input">
+                                <option>Select Type</option>
+                                <option>SIGNAL 12 PAIR</option>
+                                <option>RTD 8 TRIAD</option>
+                                <option>DIGITAL 6 PAIR</option>
+                            </select>
+                            <!-- <i class="ph-bold ph-caret-down jbd-caret jbd-right-12px"></i> -->
+                        </div>
+                    </div>
+
+                    <!-- Row 2 -->
+                    <div class="flex flex-col">
+                        <label class="gnfc-modal-label">Number of Node</label>
+                        <input type="text" id="add-jb-node" class="gnfc-modal-input" placeholder="0">
+                    </div>
+                    <div class="flex flex-col">
+                        <label class="gnfc-modal-label">Cable Number</label>
+                        <input type="text" id="add-jb-cable" class="gnfc-modal-input" placeholder="">
+                    </div>
+
+                    <!-- Row 3 -->
+                    <div class="flex flex-col">
+                        <label class="gnfc-modal-label">Cabinet Number</label>
+                        <input type="text" id="add-jb-cabinet" class="gnfc-modal-input" placeholder="">
+                    </div>
+
+                    <div class="flex flex-col">
+                        <label class="gnfc-modal-label">Location</label>
+                        <input type="text" id="add-jb-loc" class="gnfc-modal-input" placeholder="">
+                    </div>
+                </div>
+            </div>
+            <div class="gnfc-modal-footer">
+                <button id="btn-submit-add-jb" class="gnfc-modal-btn gnfc-modal-btn-primary"> Submit</button>
+                <button class="gnfc-modal-btn gnfc-modal-btn-secondary btn-close-modal"> Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit JB Terminal Modal -->
+    <div id="modal-edit-jb-term" class="gnfc-modal-overlay" style="z-index: 10010;" role="dialog" aria-modal="true">
+        <div class="gnfc-modal-shell gnfc-modal-shell--narrow p-0px">
+            <div class="gnfc-modal-header">
+                <div>
+                    <h3 class="gnfc-modal-title uppercase" style="color: var(--typo-blue);">Edit JB Terminal</h3>
+                    <p class="gnfc-modal-subtitle font-14px mt-2px">JB No : ACJB-2</p>
+                </div>
+                <button onclick="closeEJTModal()" class="gnfc-modal-close"><i class="ph-bold ph-x text-lg"></i></button>
+            </div>
+            <div class="gnfc-modal-body">
+                <div class="gnfc-modal-info-box">
+                    <div class="font-14px color-primary mb-4px flex items-center">
+                        <span>Tag No :</span>
+                        <span class="fw-800 ml-6px" id="ejt-tag-no"></span>
+                    </div>
+                    <div class="font-14px color-primary flex items-center">
+                        <span>JB No :</span>
+                        <span class="fw-800 font-16px ml-6px" id="ejt-jb-no"></span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-8px mb-16px">
+                    <label class="gnfc-modal-bulk-label" id="ejt-term-label">TERM 1 :</label>
+                    <input type="text" id="ejt-term-input-active" class="gnfc-modal-input font-600" placeholder="1">
+                </div>
+
+                <div class="gnfc-modal-bulk-row mb-0px">
+                    <input type="checkbox" id="ejt-update-rev" class="gnfc-checkbox">
+                    <label for="ejt-update-rev" class="gnfc-modal-bulk-label m-0px">UPDATE REVISION</label>
+                </div>
+            </div>
+            <div class="gnfc-modal-footer">
+                <button type="button" onclick="updateJBTerm()" class="gnfc-modal-btn gnfc-modal-btn-primary"> Update
+                </button>
+                <button type="button" onclick="closeEJTModal()" class="gnfc-modal-btn gnfc-modal-btn-secondary">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Tag Modal -->
+    <div id="modal-edit-tag" class="gnfc-modal-overlay" style="z-index: 10010;" role="dialog" aria-modal="true">
+        <div class="gnfc-modal-shell gnfc-modal-shell--medium p-0pc">
+            <div class="gnfc-modal-header">
+                <div>
+                    <h3 class="gnfc-modal-title uppercase" style="color: var(--typo-blue);">Edit Instrument Tag</h3>
+                    <p class="gnfc-modal-subtitle font-14px mt-2px" id="et-subtitle">JB No : ACJB-2</p>
+                </div>
+                <button onclick="closeEditTagModal()" class="gnfc-modal-close"><i
+                        class="ph-bold ph-x text-lg"></i></button>
+            </div>
+            <div class="gnfc-modal-body">
+                <div class="grid grid-cols-2 gap-16px mb-16px">
+                    <div class="flex flex-col gap-4px">
+                        <label class="gnfc-modal-label">INST TYPE</label>
+                        <select id="et-inst-type" class="gnfc-modal-input" onchange="filterTagsByType()">
+                            <option value="ALL">ALL TYPES</option>
+                            <option value="AI">AI - Analog Input</option>
+                            <option value="AO">AO - Analog Output</option>
+                            <option value="DI">DI - Digital Input</option>
+                            <option value="DO">DO - Digital Output</option>
+                            <option value="RTD">RTD</option>
+                            <option value="TC">TC - Thermocouple</option>
+                        </select>
+                    </div>
+
+                    <div class="flex flex-col gap-4px flex-1">
+                        <label class="gnfc-modal-label">TAG FILTER</label>
+                        <input type="text" id="et-tag-filter" class="gnfc-modal-input uppercase"
+                            placeholder="Search tag...">
+                    </div>
+                    <div class="flex flex-col gap-4px flex-1">
+                        <label class="gnfc-modal-label">TAG</label>
+                        <select id="et-tag-select" class="gnfc-modal-input">
+                            <option value="">-- Select Tag --</option>
+                            <option>1LT302</option>
+                            <option>1LT301</option>
+                            <option>1FT301</option>
+                        </select>
+                    </div>
+                    <div class="gnfc-modal-bulk-row">
+                        <input type="checkbox" id="et-update-rev" class="gnfc-checkbox">
+                        <label for="et-update-rev" class="gnfc-modal-bulk-label">Update Revision</label>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="gnfc-modal-footer">
+                <button type="button" onclick="updateTag()" class="gnfc-modal-btn gnfc-modal-btn-primary">
+                    Update
+                </button>
+                <button type="button" onclick="closeEditTagModal()" class="gnfc-modal-btn gnfc-modal-btn-secondary">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-control-copy" class="gnfc-modal-overlay" style="z-index: 10005;" role="dialog" aria-modal="true">
+        <div class="gnfc-modal-shell gnfc-modal-shell--narrow p-0px">
+            <div class="gnfc-modal-header">
+                <div>
+                    <h3 class="gnfc-modal-title"> Mark As Control Copy</h3>
+                </div>
+                <button onclick="closeControlCopyModal()" class="gnfc-modal-close"><i
+                        class="ph-bold ph-x text-lg"></i></button>
+            </div>
+            <div class="gnfc-modal-body">
+                <div class="font-16px fw-600 color-primary mb-16px">
+                    Please check data validity for the JB before marking it as a Control Copy.
+                </div>
+                <div class="flex items-center gap-8px py-8px px-10px radius-6px icon-theme-gray">
+                    <span class="font-14px fw-600 color-secondary">JB No :</span>
+                    <span class="font-14px fw-extrabold color-red fw-700" id="cc-modal-jb-no">—</span>
+                </div>
+            </div>
+            <div class="gnfc-modal-footer">
+                <button onclick="confirmControlCopy()" class="gnfc-modal-btn gnfc-modal-btn-primary">
+                    Go
+                </button>
+                <button onclick="closeControlCopyModal()" class="gnfc-modal-btn gnfc-modal-btn-secondary">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JBDB Update Modal -->
+    <div id="modal-insbl-update" class="gnfc-modal-overlay" style="z-index: 10005;" role="dialog" aria-modal="true">
+        <div class="gnfc-modal-shell gnfc-modal-shell--narrow p-0px">
+            <div class="gnfc-modal-header">
+                <div>
+                    <h3 class="gnfc-modal-title">JBDB Update</h3>
+                </div>
+                <button onclick="closeInsBlModal()" class="gnfc-modal-close">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <div class="gnfc-modal-body">
+                <!-- JB No row -->
+                <div
+                    class="flex items-center gap-8px mb-16px py-8px px-10px radius-6px border-1px-solid icon-theme-gray">
+                    <span class="font-12px fw-600 color-secondary text-uppercase tracking-wider">JB NO :</span>
+                    <span class="font-14px fw-800 color-blue" id="insbl-jb-no">—</span>
+                </div>
+
+                <!-- Info block -->
+                <div class="p-12px radius-6px mb-16px icon-theme-amber">
+                    <p class="font-14px color-primary m-0px lh-16px">
+                        <i class="ph-bold ph-info mr-1"></i>
+                        This tool will update descriptionand function from InsBl.
+                    </p>
+                    <p class="font-14px color-red mt-6px m-0px lh-16px">
+                        <i class="ph-bold ph-warning mr-1"></i>
+                        This will take several seconds. Please wait after executing command!
+                    </p>
+                </div>
+
+                <!-- Update For All Jb checkbox -->
+                <div class="gnfc-modal-bulk-row mb-0px">
+                    <input type="checkbox" id="insbl-all-jb" class="gnfc-checkbox">
+                    <label for="insbl-all-jb" class="gnfc-modal-bulk-label">Update For All JB</label>
+                </div>
+            </div>
+            <div class="gnfc-modal-footer">
+                <button type="button" onclick="runInsBlUpdate()" class="gnfc-modal-btn gnfc-modal-btn-primary">
+                    Update
+                </button>
+                <button type="button" onclick="closeInsBlModal()" class="gnfc-modal-btn gnfc-modal-btn-secondary">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Cabinet Terminal Modal -->
+    <div id="modal-edit-cab-terminal" class="gnfc-modal-overlay" style="z-index: 10005;" role="dialog"
+        aria-modal="true">
+        <div class="gnfc-modal-shell gnfc-modal-shell--narrow p-0px">
+            <div class="gnfc-modal-header">
+                <div>
+                    <h3 class="gnfc-modal-title uppercase" style="color: var(--typo-blue);">Edit Cabinet Terminal</h3>
+                    <p class="gnfc-modal-subtitle">J B No : <span id="ect-jb-no-sub">—</span></p>
+                </div>
+                <button onclick="closeCabTermModal()" class="gnfc-modal-close"><i
+                        class="ph-bold ph-x text-lg"></i></button>
+            </div>
+            <div class="gnfc-modal-body">
+                <div class="gnfc-modal-info-box">
+                    <div class="font-14px color-primary mb-4px flex items-center">
+                        <span>Tag No :</span>
+                        <span class="fw-800 ml-6px" id="ect-tag-no">123456</span>
+                    </div>
+                    <div class="font-14px color-primary flex items-center">
+                        <span>JB No :</span>
+                        <span class="fw-800 font-16px ml-6px" id="ect-jb-no">ACJB-1</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-8px mb-16px">
+                    <label class="gnfc-modal-bulk-label">ENTER CAB TERM STRP :</label>
+                    <input type="text" id="ect-term-input" class="gnfc-modal-input font-600" placeholder="Terminal Name">
+                </div>
+
+                <div class="flex flex-col gap-6px">
+                    <div class="gnfc-modal-bulk-row mb-0px">
+                        <input type="checkbox" id="ect-update-rev" class="gnfc-checkbox">
+                        <label for="ect-update-rev" class="gnfc-modal-bulk-label m-0px">UPDATE REVISION</label>
+                    </div>
+                    <div class="gnfc-modal-bulk-row mb-0px">
+                        <input type="checkbox" id="ect-update-all" class="gnfc-checkbox">
+                        <label for="ect-update-all" class="gnfc-modal-bulk-label m-0px">UPDATE ALL</label>
+                    </div>
+                </div>
+            </div>
+            <div class="gnfc-modal-footer">
+                <button onclick="updateCabTerm()" class="gnfc-modal-btn gnfc-modal-btn-primary">Update</button>
+                <button onclick="closeCabTermModal()" class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Cabinet Strip Modal -->
+    <div id="modal-edit-cab-strip" class="gnfc-modal-overlay" style="z-index: 10005;" role="dialog" aria-modal="true">
+        <div class="gnfc-modal-shell gnfc-modal-shell--narrow p-0px">
+            <div class="gnfc-modal-header">
+                <div>
+                    <h3 class="gnfc-modal-title uppercase" style="color: var(--typo-blue);">Edit Cabinet Strip</h3>
+                </div>
+                <button onclick="closeCabStripModal()" class="gnfc-modal-close"><i
+                        class="ph-bold ph-x text-lg"></i></button>
+            </div>
+            <div class="gnfc-modal-body">
+                <div class="gnfc-modal-info-box">
+                    <div class="font-14px color-primary mb-4px flex items-center">
+                        <span>Tag No :</span>
+                        <span class="fw-800 ml-6px" id="ecs-tag-no"></span>
+                    </div>
+                    <div class="font-14px color-primary flex items-center">
+                        <span>JB No :</span>
+                        <span class="fw-800 font-16px ml-6px" id="ecs-jb-no"></span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-8px mb-16px">
+                    <label class="gnfc-modal-bulk-label" id="ecs-label">ENTER CAB_TERM_NO 1:</label>
+                    <input type="text" id="ecs-strip-input" class="gnfc-modal-input font-600" placeholder="">
+                </div>
+
+                <div class="gnfc-modal-bulk-row mb-0px">
+                    <input type="checkbox" id="ecs-update-rev" class="gnfc-checkbox">
+                    <label for="ecs-update-rev" class="gnfc-modal-bulk-label m-0px">UPDATE REVISION</label>
+                </div>
+            </div>
+            <div class="gnfc-modal-footer">
+                <button onclick="updateCabStrip()" class="gnfc-modal-btn gnfc-modal-btn-primary">Update</button>
+                <button onclick="closeCabStripModal()" class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global Modal Controls
+        let $activeTermRow = null;
+        let $activeTermIndex = 1;
+        let $activeCabTermInput = null;
+        let $activeCabStripInput = null;
+
+        function openModal(id) { $(id).addClass('is-open'); }
+        function closeModal(id) { $(id).removeClass('is-open'); }
+
+        function updateChannelRecordCount() {
+            const totalChannels = $('.user-table tbody .jbd-ch-num').length;
+            $('#channel-record-count').text('Channels: ' + totalChannels);
+        }
+
+        // --- Smart Tag Autocomplete Helper ---
+        function initTagAutocomplete(inputSelector, selectSelector, onMatch) {
+            const $input = $(inputSelector);
+            const $select = $(selectSelector);
+            let snapBackTimeout = null;
+            let snapBackInterval = null;
+            let isAutoRemoving = false;
+
+            function getAvailableTags() {
+                let tags = [];
+                $select.find('option').each(function () {
+                    const val = $(this).val() || $(this).text();
+                    if (val && !val.includes('--') && !val.includes('Select')) tags.push(val);
+                });
+                return tags;
+            }
+
+            function stopAutoRemove() {
+                clearTimeout(snapBackTimeout);
+                clearInterval(snapBackInterval);
+                isAutoRemoving = false;
+            }
+
+            $input.on('input', function (e) {
+                const cursorStart = this.selectionStart;
+                const cursorEnd = this.selectionEnd;
+                const rawVal = $(this).val();
+                const upperVal = rawVal.toUpperCase();
+                if (rawVal !== upperVal) {
+                    $(this).val(upperVal);
+                    this.setSelectionRange(cursorStart, cursorEnd);
+                }
+
+                const tags = getAvailableTags();
+                const inputType = e.originalEvent ? e.originalEvent.inputType : '';
+                const isDeleting = inputType && inputType.startsWith('delete');
+
+                if (isDeleting) stopAutoRemove();
+
+                let inputVal = $(this).val().toUpperCase();
+
+                if (isDeleting) {
+                    let hasMatch = inputVal.length === 0 || tags.some(tag => tag.toUpperCase().startsWith(inputVal));
+                    $(this).toggleClass('is-invalid-tag', !hasMatch);
+                    let exactMatch = tags.find(tag => tag.toUpperCase() === inputVal);
+                    $select.val(exactMatch || '');
+                    if (onMatch) onMatch(exactMatch || '');
+                    return;
+                }
+
+                let longestValidPrefix = "";
+                for (let i = inputVal.length; i >= 0; i--) {
+                    let sub = inputVal.substring(0, i);
+                    if (tags.some(tag => tag.toUpperCase().startsWith(sub))) {
+                        longestValidPrefix = sub;
+                        break;
+                    }
+                }
+
+                if (inputVal.length > longestValidPrefix.length + 3) {
+                    inputVal = inputVal.substring(0, longestValidPrefix.length + 3);
+                    $(this).val(inputVal);
+                }
+
+                if (inputVal.length > longestValidPrefix.length) {
+                    $(this).addClass('is-invalid-tag');
+                    $select.val('');
+                    stopAutoRemove();
+                    const self = this;
+                    snapBackTimeout = setTimeout(() => {
+                        isAutoRemoving = true;
+                        snapBackInterval = setInterval(() => {
+                            let currentVal = $input.val();
+                            if (currentVal.length > longestValidPrefix.length) {
+                                $input.val(currentVal.substring(0, currentVal.length - 1));
+                            } else {
+                                clearInterval(snapBackInterval);
+                                isAutoRemoving = false;
+                                $input.removeClass('is-invalid-tag');
+                                let finalVal = $input.val().toUpperCase();
+                                if (finalVal.length > 0) {
+                                    let firstMatch = tags.find(tag => tag.toUpperCase().startsWith(finalVal));
+                                    if (firstMatch) {
+                                        $input.val(firstMatch);
+                                        self.setSelectionRange(finalVal.length, firstMatch.length);
+                                        $select.val(firstMatch);
+                                        if (onMatch) onMatch(firstMatch);
+                                    }
+                                }
+                            }
+                        }, 150);
+                    }, 800);
+                    return;
+                }
+
+                stopAutoRemove();
+                $(this).removeClass('is-invalid-tag');
+
+                if (inputVal.length > 0) {
+                    let firstMatch = tags.find(tag => tag.toUpperCase().startsWith(inputVal));
+                    if (firstMatch) {
+                        $(this).val(firstMatch);
+                        this.setSelectionRange(inputVal.length, firstMatch.length);
+                        $select.val(firstMatch);
+                        if (onMatch) onMatch(firstMatch);
+                    }
+                } else {
+                    $select.val('');
+                    if (onMatch) onMatch('');
+                }
+            });
+
+            $input.on('keydown', function (e) {
+                if (isAutoRemoving && e.key !== 'Enter') stopAutoRemove();
+                if (e.key === 'Enter') {
+                    stopAutoRemove();
+                    const currentVal = $(this).val();
+                    if (currentVal && !$(this).hasClass('is-invalid-tag')) {
+                        e.preventDefault();
+                        $(this).addClass('tag-confirmed');
+                        setTimeout(() => $(this).removeClass('tag-confirmed'), 500);
+                    }
+                }
+            });
+
+            $select.on('change', function () {
+                stopAutoRemove();
+                let val = $(this).val();
+                $input.val(val);
+                $input.removeClass('is-invalid-tag');
+                if (onMatch) onMatch(val);
+            });
+        }
+
+        $(document).ready(function () {
+
+            updateChannelRecordCount();
+
+            // --- Initialize Smart Autocompletes ---
+            initTagAutocomplete('#jb-tag-input', '#jb-tag-select');
+            initTagAutocomplete('#jb-find-input', '#jb-select');
+            initTagAutocomplete('#et-tag-filter', '#et-tag-select');
+            initTagAutocomplete('#status-update-tag-input', '#status-update-tag-select');
+
+
+            $('#btn-jb-go').on('click', function () {
+                const val = $('#jb-select').val();
+                // Since it's static now, we just acknowledge the search
+                Swal.fire({ icon: 'success', title: 'Found', text: 'Displaying details for: ' + val, confirmButtonColor: '#2563eb' });
+            });
+
+            $('#btn-mrr').on('click', function () {
+                window.location.href = 'boiler_jb_detail.html';
+            });
+
+            $('#btn-update-insbl').on('click', function () {
+                const jbNo = $('#cc-jb-no').text();
+                $('#insbl-jb-no').text(jbNo);
+                $('#insbl-all-jb').prop('checked', false);
+                openModal('#modal-insbl-update');
+            });
+            $('#btn-jb-index').on('click', function () { window.location.href = 'boiler_jb_index.html'; });
+            $('.btn-report').on('click', function () { window.open('boiler_jb_report.html', '_blank'); });
+            $('#btn-add-jb, #btn-footer-add').on('click', function () { openModal('#modal-add-jb'); });
+
+            $('#btn-delete-jb').on('click', function () {
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#ef4444',
+                    cancelButtonColor: '#64748b',
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        Swal.fire({ icon: 'success', title: 'Deleted!', text: 'Junction Box has been deleted.', confirmButtonColor: '#2563eb' });
+                    }
+                });
+            });
+
+            // Control Copy Section
+            $('#btn-mark-cc').on('click', function () {
+                const jbNo = $('#cc-jb-no').text().trim() || '—';
+                $('#cc-modal-jb-no').text(jbNo);
+                openModal('#modal-control-copy');
+            });
+
+
+
+
+            $('.open-edit-modal').on('click', function () {
+                const target = $(this).data('target');
+                if (target) openModal(target);
+            });
+
+            // JB Terminal Edit Trigger
+            $('.click-to-edit-jb-term').on('click', function () {
+                $activeTermRow = $(this).closest('tr');
+                $activeTermIndex = $(this).data('term-index');
+                const termVal = $activeTermRow.find(`.term-input-${$activeTermIndex}`).val();
+
+                const jbNo = $('#cc-jb-no').text().trim() || '—';
+                const tagNo = $activeTermRow.find('.tag-val').text().trim() ||
+                    $activeTermRow.prevAll('tr').has('.tag-val').first().find('.tag-val').text().trim();
+
+                $('#ejt-tag-no').text(tagNo);
+                $('#ejt-jb-no').text(jbNo);
+
+                // Set value in modal
+                $('#ejt-term-input-active').val(termVal);
+
+                // Show static label: "Enter JB Term 1" for column 1, "Enter JB Term 2" for column 2
+                $('#ejt-term-label').text('Enter JB Term ' + $activeTermIndex);
+
+                openModal('#modal-edit-jb-term');
+
+                // Focus the input
+                setTimeout(() => {
+                    $('#ejt-term-input-active').focus().select();
+                }, 100);
+            });
+            $('.tag-edit-wrapper').on('click', function () {
+                const tag = $(this).find('.tag-val').text().trim();
+                const jbNo = $('#cc-jb-no').text().trim() || '—';
+                $('#et-subtitle').text('J B No : ' + jbNo);
+                $('#et-tag-select').val(tag);
+                openModal('#modal-edit-tag');
+            });
+
+            // Cabinet Terminal Edit Trigger
+            $('.click-to-edit-cab-term').on('click', function () {
+                $activeCabTermInput = $(this).siblings('.term-input-cab-terminal');
+                const termVal = $activeCabTermInput.val();
+
+                const $row = $(this).closest('tr');
+                const jbNo = $('#cc-jb-no').text().trim() || '—';
+                const tagNo = $row.find('.tag-val').text().trim() ||
+                    $row.prevAll('tr').has('.tag-val').first().find('.tag-val').text().trim();
+
+                $('#ect-tag-no').text(tagNo);
+                $('#ect-jb-no, #ect-jb-no-sub').text(jbNo);
+                $('#ect-term-input').val(termVal);
+
+                openModal('#modal-edit-cab-terminal');
+                setTimeout(() => { $('#ect-term-input').focus().select(); }, 100);
+            });
+
+            // Cabinet Strip Edit Trigger
+            $('.click-to-edit-cab-strip').on('click', function () {
+                $activeCabStripInput = $(this).siblings('.term-input-cab-strip');
+                const stripVal = $activeCabStripInput.val();
+
+                const $row = $(this).closest('tr');
+                const jbNo = $('#cc-jb-no').text().trim() || '—';
+                const tagNo = $row.find('.tag-val').text().trim() ||
+                    $row.prevAll('tr').has('.tag-val').first().find('.tag-val').text().trim();
+
+                // Calculate position within channel group (each channel has 3 rows)
+                const allRowsInTbody = $row.parent().children('tr');
+                const rowIndex = allRowsInTbody.index($row);
+                const posInChannel = (rowIndex % 3) + 1; // 1, 2, or 3
+
+                $('#ecs-tag-no').text(tagNo);
+                $('#ecs-jb-no').text(jbNo);
+                $('#ecs-label').text('Enter CAB_TERM_NO ' + posInChannel + ':');
+                $('#ecs-strip-input').val(stripVal);
+
+                openModal('#modal-edit-cab-strip');
+                setTimeout(() => { $('#ecs-strip-input').focus().select(); }, 100);
+            });
+
+            // Global Close Modal Trigger
+            $('.btn-close-modal').on('click', function () {
+                const $modal = $(this).closest('.gnfc-modal-overlay');
+                closeModal($modal);
+            });
+
+            // Add JB Submit
+            $('#btn-submit-add-jb').on('click', function () {
+                Swal.fire({
+                    title: 'Add New Junction Box?',
+                    text: "Are you sure you want to create this new records?",
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#2563eb',
+                    cancelButtonColor: '#64748b',
+                    confirmButtonText: 'Yes, add it'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        closeModal('#modal-add-jb');
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'JB Added',
+                            text: 'New Junction Box has been successfully added.',
+                            confirmButtonColor: '#2563eb'
+                        });
+                    }
+                });
+            });
+
+            // Footer Card Edit Triggers
+            $('#btn-edit-revision').on('click', function () { openModal('#modal-edit-revision'); });
+            $('#btn-edit-notes').on('click', function () { openModal('#modal-edit-notes'); });
+
+            // Static Update Button Feedback
+            $('.btn-update-static').on('click', function () {
+                const $modal = $(this).closest('.gnfc-modal-overlay');
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "Do you want to update this field?",
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#2563eb',
+                    cancelButtonColor: '#64748b',
+                    confirmButtonText: 'Yes, update it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        closeModal($modal);
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Updated!',
+                            text: 'Field has been updated successfully',
+                            timer: 1500,
+                            showConfirmButton: false
+                        });
+                    }
+                });
+            });
+        });
+
+
+
+        function closeEJTModal() { closeModal('#modal-edit-jb-term'); }
+        function updateJBTerm() {
+            Swal.fire({
+                title: 'Confirm Update',
+                text: "Update this JB Terminal entry?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#2563eb',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Yes, update'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    if ($activeTermRow) {
+                        const newVal = $('#ejt-term-input-active').val();
+                        $activeTermRow.find(`.term-input-${$activeTermIndex}`).val(newVal);
+                    }
+                    closeEJTModal();
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Updated!',
+                        text: 'JB Terminal has been updated successfully.',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                }
+            });
+        }
+
+        // Tag Edit Logic
+        function closeEditTagModal() { closeModal('#modal-edit-tag'); }
+
+        // Cabinet Term/Strip Close Logic
+        function closeCabTermModal() { closeModal('#modal-edit-cab-terminal'); }
+        function closeCabStripModal() { closeModal('#modal-edit-cab-strip'); }
+
+        function updateCabTerm() {
+            Swal.fire({
+                title: 'Confirm Update',
+                text: "Update this Cabinet Terminal entry?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#2563eb',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Yes, update'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    if ($activeCabTermInput) {
+                        const newVal = $('#ect-term-input').val();
+                        $activeCabTermInput.val(newVal);
+                    }
+                    closeCabTermModal();
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Updated!',
+                        text: 'Cabinet Terminal has been updated successfully.',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                }
+            });
+        }
+
+        function updateCabStrip() {
+            Swal.fire({
+                title: 'Confirm Update',
+                text: "Update this Cabinet Strip entry?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#2563eb',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Yes, update'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    if ($activeCabStripInput) {
+                        const newVal = $('#ecs-strip-input').val();
+                        $activeCabStripInput.val(newVal);
+                    }
+                    closeCabStripModal();
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Updated!',
+                        text: 'Cabinet Strip has been updated successfully.',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                }
+            });
+        }
+
+        function filterTagsByType() {
+            const type = $('#et-inst-type').val();
+            Swal.fire({ title: 'Filtering...', timer: 500, didOpen: () => Swal.showLoading() }).then(() => {
+                // Mock filter logic based on type
+                let options = '<option value="">-- Select Tag --</option>';
+                if (type === 'ALL') {
+                    options += '<option>1LT302</option><option>1LT301</option><option>1FT301</option>';
+                } else {
+                    options += `<option>${type}-101</option><option>${type}-102</option><option>${type}-201</option>`;
+                }
+                $('#et-tag-select').html(options);
+                $('#et-tag-filter').val('').removeClass('is-invalid-tag');
+            });
+        }
+        function updateTag() {
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "Update this tag record?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#2563eb',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Yes, update it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    closeEditTagModal();
+                    Swal.fire({ icon: 'success', title: 'Tag Updated', text: 'Channel record has been updated successfully.', confirmButtonColor: '#2563eb' });
+                }
+            });
+        }
+
+        // JBDB Update Modal Functions
+        function closeInsBlModal() {
+            $('#modal-insbl-update').removeClass('is-open');
+        }
+
+        function runInsBlUpdate() {
+            const jbNo = $('#insbl-jb-no').text();
+            const isBulk = $('#insbl-all-jb').is(':checked');
+
+            Swal.fire({
+                title: 'Confirm Sync',
+                text: isBulk ? "Apply these details to ALL Junction Boxes?" : `Apply these details to JB: ${jbNo}?`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#2563eb',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Yes, sync now'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    closeInsBlModal();
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Sync Complete',
+                        text: isBulk
+                            ? 'Successfully updated description and function for ALL Junction Boxes.'
+                            : `Successfully updated description and function for JB: ${jbNo}.`,
+                        confirmButtonColor: '#2563eb'
+                    });
+                }
+            });
+        }
+
+        // Control Copy Modal Functions
+        function closeControlCopyModal() {
+            $('#modal-control-copy').removeClass('is-open');
+        }
+
+        function confirmControlCopy() {
+            Swal.fire({
+                title: 'Mark as Control Copy?',
+                text: "This will set the status to Control Copy for this JB.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#2563eb',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Yes, mark it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    closeControlCopyModal();
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Success',
+                        text: 'Marked as Control Copy.',
+                        confirmButtonColor: '#2563eb'
+                    });
+                }
+            });
+        }
+
+    </script>
+
+</body>
+
+</html>

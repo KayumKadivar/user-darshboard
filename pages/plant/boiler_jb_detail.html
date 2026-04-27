@@ -17,7 +17,7 @@
     <script src="../../js/theme-control.js"></script>
     <script src="../../js/sidebar.js" defer></script>
     <script src="../../js/header.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../../js/vendor/sweetalert2.all.min.js"></script>
 
     <script>window.activePage = 'plants';</script>
 </head>
@@ -82,6 +82,11 @@
                                 </div>
                                 <button class="jbd-btn jbd-btn-blue" id="btn-jb-go">Go</button>
                             </div>
+                        </div>
+                        <div>
+                            <button class="jbd-btn jbd-btn-ghost" id="btn-mrr">
+                                MRR
+                            </button>
                         </div>
                         <!-- Secondary Actions -->
                         <div class="jbd-toolbar-actions">
@@ -1053,76 +1058,6 @@
         </div>
     </div>
 
-    <!-- Junction Box Schedule Modal -->
-    <div id="modal-jb-schedule" class="gnfc-modal-overlay" style="z-index: 10005;" role="dialog" aria-modal="true">
-        <div class="gnfc-modal-shell gnfc-modal-shell--narrow" style="max-width: 520px; padding: 0;">
-            <div class="gnfc-modal-header">
-                <div>
-                    <h3 class="gnfc-modal-title"> Junction Box Schedule</h3>
-                    <p class="gnfc-modal-subtitle">Generate channel report</p>
-                </div>
-                <button onclick="closeJBScheduleModal()" class="gnfc-modal-close">
-                    <i class="ph-bold ph-x text-lg"></i>
-                </button>
-            </div>
-            <div class="gnfc-modal-body">
-                <div class="grid grid-cols-2 gap-8px mb-8pxpx">
-                    <div>
-                        <label class="gnfc-modal-label">Ch No From :</label>
-                        <select id="jbs-ch-from" class="gnfc-modal-input">
-                            <option value="1" selected>1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                            <option value="5">5</option>
-                            <option value="6">6</option>
-                            <option value="7">7</option>
-                            <option value="8">8</option>
-                            <option value="9">9</option>
-                            <option value="10">10</option>
-                            <option value="11">11</option>
-                            <option value="12">12</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="gnfc-modal-label">Ch No To :</label>
-                        <select id="jbs-ch-to" class="gnfc-modal-input">
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                            <option value="5">5</option>
-                            <option value="6">6</option>
-                            <option value="7">7</option>
-                            <option value="8">8</option>
-                            <option value="9">9</option>
-                            <option value="10">10</option>
-                            <option value="11">11</option>
-                            <option value="12" selected>12</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="mb-2">
-                    <label class="gnfc-modal-label">Select In Report :</label>
-                    <select id="jbs-report-type" class="gnfc-modal-input">
-                        <option>DESCRIPTION</option>
-                        <option>TAG NO</option>
-                        <option>LOOP NO</option>
-                        <option>ALL</option>
-                    </select>
-                </div>
-            </div>
-            <div class="gnfc-modal-footer">
-                <button type="button" onclick="runJBScheduleReport()" class="gnfc-modal-btn gnfc-modal-btn-primary">
-                    Go
-                </button>
-                <button type="button" onclick="closeJBScheduleModal()" class="gnfc-modal-btn gnfc-modal-btn-secondary">
-                    Cancel
-                </button>
-            </div>
-        </div>
-    </div>
-
     <!-- Add JB Modal -->
     <div id="modal-add-jb" class="gnfc-modal-overlay z-1000" role="dialog" aria-modal="true">
         <div class="gnfc-modal-shell p-0px">
@@ -1608,8 +1543,11 @@
 
             $('#btn-jb-go').on('click', function () {
                 const val = $('#jb-select').val();
-                // Since it's static now, we just acknowledge the search
                 Swal.fire({ icon: 'success', title: 'Found', text: 'Displaying details for: ' + val, confirmButtonColor: '#2563eb' });
+            });
+
+            $('#btn-mrr').on('click', function () {
+                window.location.href = 'boiler_jb_detail_mrr.html';
             });
 
             $('#btn-update-insbl').on('click', function () {
@@ -1619,7 +1557,7 @@
                 openModal('#modal-insbl-update');
             });
             $('#btn-jb-index').on('click', function () { window.location.href = 'boiler_jb_index.html'; });
-            $('.btn-report').on('click', function () { openModal('#modal-jb-schedule'); });
+            $('.btn-report').on('click', function () { window.location.href = 'boiler_jb_report.html'; });
             $('#btn-add-jb, #btn-footer-add').on('click', function () { openModal('#modal-add-jb'); });
 
             $('#btn-delete-jb').on('click', function () {
@@ -1735,12 +1673,24 @@
 
             // Add JB Submit
             $('#btn-submit-add-jb').on('click', function () {
-                closeModal('#modal-add-jb');
                 Swal.fire({
-                    icon: 'success',
-                    title: 'JB Added',
-                    text: 'New Junction Box has been successfully added.',
-                    confirmButtonColor: '#2563eb'
+                    title: 'Add New Junction Box?',
+                    text: "Are you sure you want to create this new records?",
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#2563eb',
+                    cancelButtonColor: '#64748b',
+                    confirmButtonText: 'Yes, add it'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        closeModal('#modal-add-jb');
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'JB Added',
+                            text: 'New Junction Box has been successfully added.',
+                            confirmButtonColor: '#2563eb'
+                        });
+                    }
                 });
             });
 
@@ -1751,13 +1701,25 @@
             // Static Update Button Feedback
             $('.btn-update-static').on('click', function () {
                 const $modal = $(this).closest('.gnfc-modal-overlay');
-                closeModal($modal);
                 Swal.fire({
-                    icon: 'success',
-                    title: 'Updated!',
-                    text: 'Field has been updated successfully',
-                    timer: 1500,
-                    showConfirmButton: false
+                    title: 'Are you sure?',
+                    text: "Do you want to update this field?",
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#2563eb',
+                    cancelButtonColor: '#64748b',
+                    confirmButtonText: 'Yes, update it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        closeModal($modal);
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Updated!',
+                            text: 'Field has been updated successfully',
+                            timer: 1500,
+                            showConfirmButton: false
+                        });
+                    }
                 });
             });
         });
@@ -1766,22 +1728,43 @@
         function closeJBScheduleModal() { closeModal('#modal-jb-schedule'); }
         function runJBScheduleReport() {
             closeJBScheduleModal();
-            Swal.fire({ icon: 'success', title: 'Report Generated', text: 'Channel report is ready for download.', confirmButtonColor: '#2563eb' });
+            // Open the new report page in a new tab
+            window.open('boiler_jb_report.html', '_blank');
+            
+            Swal.fire({ 
+                icon: 'success', 
+                title: 'Report Generated', 
+                text: 'Junction Box Schedule report has been opened in a new tab.', 
+                timer: 2000,
+                showConfirmButton: false
+            });
         }
 
         function closeEJTModal() { closeModal('#modal-edit-jb-term'); }
         function updateJBTerm() {
-            if ($activeTermRow) {
-                const newVal = $('#ejt-term-input-active').val();
-                $activeTermRow.find(`.term-input-${$activeTermIndex}`).val(newVal);
-            }
-            closeEJTModal();
             Swal.fire({
-                icon: 'success',
-                title: 'Updated!',
-                text: 'JB Terminal has been updated successfully.',
-                timer: 1500,
-                showConfirmButton: false
+                title: 'Confirm Update',
+                text: "Update this JB Terminal entry?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#2563eb',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Yes, update'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    if ($activeTermRow) {
+                        const newVal = $('#ejt-term-input-active').val();
+                        $activeTermRow.find(`.term-input-${$activeTermIndex}`).val(newVal);
+                    }
+                    closeEJTModal();
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Updated!',
+                        text: 'JB Terminal has been updated successfully.',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                }
             });
         }
 
@@ -1793,32 +1776,56 @@
         function closeCabStripModal() { closeModal('#modal-edit-cab-strip'); }
 
         function updateCabTerm() {
-            if ($activeCabTermRow) {
-                const newVal = $('#ect-term-input').val();
-                $activeCabTermRow.find('.term-input-cab-terminal').val(newVal);
-            }
-            closeCabTermModal();
             Swal.fire({
-                icon: 'success',
-                title: 'Updated!',
-                text: 'Cabinet Terminal has been updated successfully.',
-                timer: 1500,
-                showConfirmButton: false
+                title: 'Confirm Update',
+                text: "Update this Cabinet Terminal entry?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#2563eb',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Yes, update'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    if ($activeCabTermRow) {
+                        const newVal = $('#ect-term-input').val();
+                        $activeCabTermRow.find('.term-input-cab-terminal').val(newVal);
+                    }
+                    closeCabTermModal();
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Updated!',
+                        text: 'Cabinet Terminal has been updated successfully.',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                }
             });
         }
 
         function updateCabStrip() {
-            if ($activeCabStripRow) {
-                const newVal = $('#ecs-strip-input').val();
-                $activeCabStripRow.find('.term-input-cab-strip').val(newVal);
-            }
-            closeCabStripModal();
             Swal.fire({
-                icon: 'success',
-                title: 'Updated!',
-                text: 'Cabinet Strip has been updated successfully.',
-                timer: 1500,
-                showConfirmButton: false
+                title: 'Confirm Update',
+                text: "Update this Cabinet Strip entry?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#2563eb',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Yes, update'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    if ($activeCabStripRow) {
+                        const newVal = $('#ecs-strip-input').val();
+                        $activeCabStripRow.find('.term-input-cab-strip').val(newVal);
+                    }
+                    closeCabStripModal();
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Updated!',
+                        text: 'Cabinet Strip has been updated successfully.',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                }
             });
         }
 
@@ -1837,8 +1844,20 @@
             });
         }
         function updateTag() {
-            closeEditTagModal();
-            Swal.fire({ icon: 'success', title: 'Tag Updated', text: 'Channel record has been updated successfully.', confirmButtonColor: '#2563eb' });
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "Update this tag record?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#2563eb',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Yes, update it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    closeEditTagModal();
+                    Swal.fire({ icon: 'success', title: 'Tag Updated', text: 'Channel record has been updated successfully.', confirmButtonColor: '#2563eb' });
+                }
+            });
         }
 
         // JBDB Update Modal Functions
@@ -1850,15 +1869,26 @@
             const jbNo = $('#insbl-jb-no').text();
             const isBulk = $('#insbl-all-jb').is(':checked');
 
-            closeInsBlModal();
-
             Swal.fire({
-                icon: 'success',
-                title: 'Sync Complete',
-                text: isBulk
-                    ? 'Successfully updated description and function for ALL Junction Boxes.'
-                    : `Successfully updated description and function for JB: ${jbNo}.`,
-                confirmButtonColor: '#2563eb'
+                title: 'Confirm Sync',
+                text: isBulk ? "Apply these details to ALL Junction Boxes?" : `Apply these details to JB: ${jbNo}?`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#2563eb',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Yes, sync now'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    closeInsBlModal();
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Sync Complete',
+                        text: isBulk
+                            ? 'Successfully updated description and function for ALL Junction Boxes.'
+                            : `Successfully updated description and function for JB: ${jbNo}.`,
+                        confirmButtonColor: '#2563eb'
+                    });
+                }
             });
         }
 
@@ -1868,12 +1898,24 @@
         }
 
         function confirmControlCopy() {
-            closeControlCopyModal();
             Swal.fire({
-                icon: 'success',
-                title: 'Success',
-                text: 'Marked as Control Copy.',
-                confirmButtonColor: '#2563eb'
+                title: 'Mark as Control Copy?',
+                text: "This will set the status to Control Copy for this JB.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#2563eb',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Yes, mark it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    closeControlCopyModal();
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Success',
+                        text: 'Marked as Control Copy.',
+                        confirmButtonColor: '#2563eb'
+                    });
+                }
             });
         }
 
