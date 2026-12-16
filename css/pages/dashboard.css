@@ -1,0 +1,420 @@
+
+.dashboard-body {
+  background-color: var(--app-bg);
+  color: var(--typo-primary);
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+}
+
+.main-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.dashboard-content {
+  padding: 10px;
+  overflow: auto;
+}
+
+.dashboard-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dashboard-scroll::-webkit-scrollbar-track {
+  background: var(--app-bg);
+}
+
+.dashboard-scroll::-webkit-scrollbar-thumb {
+  background: var(--app-border);
+  border-radius: 10px;
+}
+
+.welcome-section {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.welcome-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+
+.welcome-text h2 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--typo-primary);
+}
+
+.welcome-text p {
+  font-size: 1.125rem;
+  color: var(--typo-label);
+  margin-top: 2px;
+}
+
+.welcome-datetime-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.widget-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--app-panel);
+  border: 1px solid var(--app-border);
+  padding: 6px 14px;
+  border-radius: 8px;
+  height: 36px;
+}
+
+.widget-item i {
+  font-size: 1rem;
+}
+
+.widget-text {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--typo-primary);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ──────────────────────────────────────────────────────────
+   2. Action Buttons & Badges
+   ────────────────────────────────────────────────────────── */
+.status-widgets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.welcome-action-btn {
+  background-color: var(--brand-primary, #2563eb);
+  color: var(--color-white);
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  height: 38px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.welcome-action-btn--alert {
+  background: rgba(244, 63, 94, 0.14) !important;
+  border: 1px solid rgba(244, 63, 94, 0.45) !important;
+  color: #fda4af !important;
+}
+
+.welcome-action-btn--alert:hover {
+  background: rgba(244, 63, 94, 0.24) !important;
+  border-color: rgba(244, 63, 94, 0.7) !important;
+  color: #ffe4e6 !important;
+}
+
+:root[data-theme="light"] .welcome-action-btn--alert {
+  background: rgba(244, 63, 94, 0.1) !important;
+  border-color: rgba(225, 29, 72, 0.45) !important;
+  color: #be123c !important;
+}
+
+:root[data-theme="light"] .welcome-action-btn--alert:hover {
+  background: rgba(244, 63, 94, 0.18) !important;
+  border-color: rgba(225, 29, 72, 0.75) !important;
+  color: #881337 !important;
+}
+
+.assign-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 9999px;
+  background: var(--typo-red);
+  color: var(--color-white);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  margin-left: 4px;
+}
+
+/* ──────────────────────────────────────────────────────────
+   4. Noticeboard & Priority Variants
+   ────────────────────────────────────────────────────────── */
+.dashboard-row {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (min-width: 1200px) {
+  .dashboard-row {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .noticeboard-container {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.noticeboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 21px;
+}
+
+.noticeboard-title {
+  font-size: 1.0625rem;
+  font-weight: 900;
+  color: var(--typo-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.notice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .notice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.notice-card {
+  background-color: var(--app-panel);
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  padding: 16px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.notice-card[data-priority="urgent"] {
+  border-left: 4px solid var(--typo-red);
+  background: rgba(242, 73, 92, 0.05);
+}
+
+.notice-card[data-priority="urgent"]:hover {
+  border-color: var(--typo-red);
+}
+
+.notice-card[data-priority="normal"] {
+  border-left: 4px solid var(--typo-blue);
+  background: rgba(87, 148, 242, 0.05);
+}
+
+.notice-card[data-priority="normal"]:hover {
+  border-color: var(--typo-blue);
+}
+
+.notice-card[data-priority="important"] {
+  border-left: 4px solid var(--typo-orange);
+  background: rgba(255, 153, 0, 0.05);
+}
+
+.notice-card[data-priority="important"]:hover {
+  border-color: var(--typo-orange);
+}
+
+.notice-title-area {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  gap: 12px;
+}
+
+.notice-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--typo-primary);
+  line-height: 1.2;
+}
+
+.notice-pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notice-content {
+  font-size: 1rem;
+  color: var(--typo-label);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.notice-footer {
+  border-top: 1px solid var(--app-border);
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.notice-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  color: var(--typo-secondary);
+  font-weight: 700;
+}
+
+.notice-author,
+.notice-date {
+  color: var(--typo-label);
+}
+
+/* ──────────────────────────────────────────────────────────
+   5. Dashboard Modal & Table Helpers
+   ────────────────────────────────────────────────────────── */
+
+.assign-table-scroll {
+  max-height: 60vh;
+  overflow: auto;
+}
+
+
+
+.assign-go-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: rgba(59, 130, 246, 0.16);
+  color: var(--typo-blue);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.assign-go-btn:hover {
+  background: rgba(59, 130, 246, 0.28);
+  color: var(--typo-blue);
+}
+
+.param-action-details {
+  line-height: 1.6;
+}
+
+.param-request-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+.status-indicator-dot {
+  width: 10px;
+  height: 10px;
+  background-color: var(--typo-red);
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 8px rgba(242, 73, 92, 0.6);
+  animation: pulse-dot 1.5s infinite;
+}
+
+@keyframes pulse-dot {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(242, 73, 92, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(242, 73, 92, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(242, 73, 92, 0); }
+}
+
+/* ── Input Group with Suffix ── */
+.gnfc-input-group {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--gnfc-modal-input-border);
+  border-radius: 4px;
+  background: var(--gnfc-modal-input-bg);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.gnfc-input-group:focus-within {
+  border-color: #3b82f6;
+}
+
+.gnfc-input-group .gnfc-modal-input {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  flex: 1;
+}
+
+.gnfc-input-group .gnfc-modal-input:focus {
+  outline: none;
+  border-color: transparent;
+}
+
+.gnfc-input-suffix {
+  padding: 8px 12px;
+  color: var(--gnfc-modal-input-placeholder);
+  font-size: 0.95rem;
+  background: transparent;
+  font-weight: 600;
+  pointer-events: none;
+  border-left: 1px solid var(--gnfc-modal-input-border);
+}
+
+/* ── Validation & Utility Classes ── */
+.gnfc-req-star {
+  color: #f87171;
+}
+
+.gnfc-modal-error-msg {
+  color: #f87171;
+  font-size: 0.85rem;
+  display: none;
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+.gnfc-modal-body .user-table thead th,
+.gnfc-modal-body .gnfc-table thead th {
+  text-transform: none;
+}
+
+.gnfc-modal-body .user-table thead th,
+.gnfc-modal-body .gnfc-table thead th {
+  text-transform: none;
+}

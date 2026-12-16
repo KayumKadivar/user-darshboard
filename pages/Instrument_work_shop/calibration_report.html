@@ -1,10 +1,11 @@
-<!DOCTYPE iso-html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Calibration Report | GNFC E-Logbook</title>
-  
+
   <!-- CSS Dependencies -->
   <link rel="stylesheet" href="../../../css/phosphor.css">
   <link rel="stylesheet" href="../../../css/theme-vars.css">
@@ -13,47 +14,6 @@
   <link rel="stylesheet" href="../../../css/modal-ui.css">
   <link rel="stylesheet" href="../../../css/pages/style.css">
   <link rel="stylesheet" href="inst-ws.css">
-  <link rel="stylesheet" href="../iso.css">
-
-  <style>
-    .report-card {
-      background-color: var(--app-panel);
-      border: 1px solid var(--app-sidebar-border);
-      border-radius: 8px;
-      padding: 24px;
-      margin-top: 16px;
-    }
-    
-    .report-header-sec {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      border-bottom: 1px solid var(--app-sidebar-border);
-      padding-bottom: 16px;
-      margin-bottom: 20px;
-    }
-
-    .report-item-title {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--color-blue);
-    }
-
-    .report-sub-info {
-      display: flex;
-      gap: 40px;
-      margin-top: 8px;
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--color-blue);
-    }
-    
-    .report-plant-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--typo-primary);
-    }
-  </style>
 
   <!-- JS Dependencies -->
   <script src="../../../js/vendor/jquery-3.7.1.min.js"></script>
@@ -74,71 +34,75 @@
   <main class="main-wrapper">
     <!-- Header Container -->
     <div id="header-container" data-back="test_equipment.html" data-title="CALIBRATION REPORT"
-      data-breadcrumb="ISO Dashboard:../iso.html,Instument Work Shop:Instrumentworkshop.html,TEST EQUIPMENT:test_equipment.html,Calibration Report:active">
+      data-breadcrumb="Instument Work Shop:Instrumentworkshop.html,Test Equipment:test_equipment.html,Calibration Report:active">
     </div>
 
     <!-- Page Content Area -->
     <div class="inws-app-content">
 
-      <div class="inws-dms-container">
-        <div class="inws-header-row" style="align-items: flex-start;">
+      <!-- Header Info Bar (Inline) -->
+      <div class="inws-results-header-bar">
+        <div class="flex items-center gap-20px flex-wrap">
+          <span id="rep-item" class="font-14px fw-700 color-blue">Item: BLR-001 (PRESSURE CALIBRATOR)</span>
+          <span style="color: var(--app-border);">|</span>
+          <span id="rep-model" class="font-14px fw-600 color-blue">Model: DPI612 pFlex</span>
+          <span style="color: var(--app-border);">|</span>
+          <span id="rep-serial" class="font-14px fw-600 color-blue">Serial No: 5877129</span>
+          <span style="color: var(--app-border);">|</span>
+          <span id="rep-plant" class="font-14px fw-700 color-primary">Plantcode: BOILER</span>
+        </div>
 
-          <!-- Left side: Item, Model, Serial -->
-          <div class="flex-col-gap-4">
-            <div class="inws-header-title-wrapper" style="font-size: 20px; color: var(--color-blue); border-bottom: none; margin-bottom: 0;">
-              <span id="rep-item" class="fw-700">Item: BLR-001 (PRESSURE CALIBRATOR)</span>
-            </div>
-            <div class="fw-600 flex-gap-2" style="gap: 40px;">
-              <span id="rep-model" class="color-blue" style="font-size: 16px;">Model: DPI612 pFlex</span>
-              <span id="rep-serial" class="color-blue" style="font-size: 16px;">Serial No: 5877129</span>
-            </div>
-          </div>
-
-          <!-- Right side: Plantcode and Toolbar controls -->
-          <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px;">
-            <div class="fw-700" id="rep-plant" style="font-size: 16px; color: var(--typo-primary);">Plantcode: BOILER</div>
-            <div class="inws-dms-toolbar mb-0px" style="margin-top: 4px;">
-              <button class="inws-dms-toolbar-1" id="btn-save-doc" title="Save Document to Server">
-                <i class="ph-bold ph-folder-plus"></i>
-              </button>
-            </div>
-          </div>
+        <div class="inws-results-header-actions">
+          <button type="button" class="inst-toolbar-btn" id="btn-save-doc" title="Save Document to Server">
+            <i class="ph-bold ph-folder-plus font-16px"></i>
+          </button>
         </div>
       </div>
 
-      <!-- Corporate Table system from style.css -->
-      <div class="iso-table-wrapper inws-card-shadow" style="margin-top: 16px;">
-        <table class="iso-table">
+      <!-- Table Section -->
+      <div class="user-table-wrapper mt-8px">
+        <table class="user-table">
           <thead>
             <tr>
-              <th class="sortable-header cursor-pointer" data-column="0">Name <i class="ph ph-caret-up-down iso-icon-12"></i></th>
-              <th class="sortable-header cursor-pointer" data-column="1">Type <i class="ph ph-caret-up-down iso-icon-12"></i></th>
-              <th class="sortable-header cursor-pointer" data-column="2">Size <i class="ph ph-caret-up-down iso-icon-12"></i></th>
-              <th class="sortable-header cursor-pointer" data-column="3">Last Modified <i class="ph ph-caret-up-down iso-icon-12"></i></th>
+              <th class="text-left cursor-pointer" data-column="0">Name <i class="ph ph-caret-up-down font-12px"></i></th>
+              <th class="text-left cursor-pointer" data-column="1">Type <i class="ph ph-caret-up-down font-12px"></i></th>
+              <th class="text-left cursor-pointer" data-column="2">Size <i class="ph ph-caret-up-down font-12px"></i></th>
+              <th class="text-left cursor-pointer" data-column="3">Last Modified <i class="ph ph-caret-up-down font-12px"></i></th>
+              <th class="text-center w-100px">Action</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>
+            <tr class="user-table-row">
+              <td class="text-left">
                 <div class="inws-file-name">
-                  <i class="ph-fill ph-file-xls inws-file-icon-1" style="color: #10b981;"></i>
+                  <i class="ph-fill ph-file-xls inst-file-icon color-green"></i>
                   <a href="#" class="color-blue hover-underline fw-600" id="file-name-1">blr 001.xlsx</a>
                 </div>
               </td>
-              <td>XLSX File</td>
-              <td>11kb</td>
-              <td>18/01/2025</td>
+              <td class="text-left">XLSX File</td>
+              <td class="text-left">11kb</td>
+              <td class="text-left">18/01/2025</td>
+              <td class="text-center">
+                <button type="button" class="btn-delete-file" title="Delete File" style="background: transparent; border: none; cursor: pointer; color: #ef4444; font-size: 18px; display: inline-flex; align-items: center; justify-content: center;">
+                  <i class="ph-bold ph-trash"></i>
+                </button>
+              </td>
             </tr>
-            <tr>
-              <td>
+            <tr class="user-table-row">
+              <td class="text-left">
                 <div class="inws-file-name">
-                  <i class="ph-fill ph-file-xls inws-file-icon-1" style="color: #10b981;"></i>
+                  <i class="ph-fill ph-file-xls inst-file-icon color-green"></i>
                   <a href="#" class="color-blue hover-underline fw-600" id="file-name-2">cal1-blr 001.xlsx</a>
                 </div>
               </td>
-              <td>XLSX File</td>
-              <td>11kb</td>
-              <td>22/01/2026</td>
+              <td class="text-left">XLSX File</td>
+              <td class="text-left">11kb</td>
+              <td class="text-left">22/01/2026</td>
+              <td class="text-center">
+                <button type="button" class="btn-delete-file" title="Delete File" style="background: transparent; border: none; cursor: pointer; color: #ef4444; font-size: 18px; display: inline-flex; align-items: center; justify-content: center;">
+                  <i class="ph-bold ph-trash"></i>
+                </button>
+              </td>
             </tr>
           </tbody>
         </table>
@@ -148,47 +112,47 @@
   </main>
 
   <!-- Upload File Modal -->
-  <div id="upload-file-modal" class="gnfc-modal-overlay">
-    <div class="iso-modal-shell iso-modal-shell--medium">
+  <div id="upload-file-modal" class="gnfc-modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="gnfc-modal-shell gnfc-modal-shell--medium">
       <div class="gnfc-modal-header">
         <h3 class="gnfc-modal-title">CALIBRATION REPORT OF TEST EQUIPMENT</h3>
         <button type="button" class="gnfc-modal-close" id="btn-close-upload-modal">
-          <i class="ph-bold ph-x iso-icon-lg"></i>
+          <i class="ph-bold ph-x font-18px"></i>
         </button>
       </div>
 
       <div class="gnfc-modal-body">
-        <div class="flex justify-between items-center mb-16px border-bottom pb-8px">
-          <span class="fw-600 color-typo-primary font-16px">Save File(s)</span>
+        <div class="flex justify-between items-center mb-16px pb-8px" style="border-bottom: 1px solid var(--gnfc-modal-shell-border);">
+          <span class="fw-600 color-primary font-16px">Save File(s)</span>
           <span class="fw-700 color-blue font-16px" id="modal-plant-name">BOILER</span>
         </div>
 
-        <div id="attachment-rows-container" class="flex-col-gap-12 mb-20px">
+        <div id="attachment-rows-container" class="flex flex-col gap-12px mb-20px">
           <div class="inws-attachment-row">
             <div class="inws-attachment-file">
-              <i class="ph-bold ph-file iso-icon-18 iso-color-secondary"></i>
-              <span class="inws-attachment-file-1">No file chosen...</span>
+              <i class="ph-bold ph-file font-18px color-secondary"></i>
+              <span class="inst-attachment-file-name">No file chosen...</span>
             </div>
             <label class="inws-attachment-browse">
               Browse..
-              <input type="file" class="hidden-file-input iso-hidden">
+              <input type="file" class="hidden-file-input hidden">
             </label>
           </div>
         </div>
       </div>
 
-      <div class="gnfc-modal-footer iso-modal-footer-between">
-        <span class="iso-note-danger">Note : Max size 10Mb at a time !!</span>
-        <div class="flex-items-center-gap-12">
-          <button type="button" id="btn-save-attachments" class="gnfc-modal-btn gnfc-modal-btn-primary px-24px">Save</button>
-          <button type="button" class="gnfc-modal-btn gnfc-modal-btn-secondary px-24px" id="btn-cancel-upload-modal">Cancel</button>
+      <div class="gnfc-modal-footer flex justify-between items-center">
+        <span class="color-red font-12px fw-600">Note : Max size 10Mb at a time !!</span>
+        <div class="flex items-center gap-12px">
+          <button type="button" id="btn-save-attachments" class="gnfc-modal-btn gnfc-modal-btn-primary px-24px m-0px">Save</button>
+          <button type="button" class="gnfc-modal-btn gnfc-modal-btn-secondary px-24px m-0px" id="btn-cancel-upload-modal">Cancel</button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    $(function() {
+    $(function () {
       // Parse parameters from query string
       const urlParams = new URLSearchParams(window.location.search);
       const item = urlParams.get('item');
@@ -196,13 +160,13 @@
       const serial = urlParams.get('serial');
       const plant = urlParams.get('plant');
       const tag = urlParams.get('tag');
-      
+
       // Update fields dynamically only if params exist
       if (item) $('#rep-item').text('Item: ' + item);
       if (model) $('#rep-model').text('Model: ' + model);
       if (serial) $('#rep-serial').text('Serial No: ' + serial);
       if (plant) $('#rep-plant').text('Plantcode: ' + plant);
-      
+
       // Filenames
       if (tag) {
         const cleanTag = tag.replace('-', ' ');
@@ -210,46 +174,174 @@
         $('#file-name-2').text('cal1-' + cleanTag + '.xlsx');
       }
 
-      // Upload Modal Logic
-      const $uploadOverlay = $('#upload-file-modal');
-      
-      $('#btn-save-doc').on('click', function(e) {
-        e.preventDefault();
-        $('#modal-plant-name').text(plant || 'BOILER');
-        
-        // Reset file input
-        $('#attachment-rows-container .attachment-row').each(function () {
-          $(this).find('.attachment-file-name').text('No file chosen...').removeClass('iso-is-active');
-          $(this).find('i').removeClass('ph-check-circle iso-color-blue').addClass('ph-file iso-color-secondary');
-          $(this).find('.hidden-file-input').val('');
+      // Table column sorting logic
+      let currentSortCol = -1;
+      let isAscending = true;
+
+      $('th[data-column]').on('click', function () {
+        const colIndex = parseInt($(this).attr('data-column'), 10);
+        const $table = $(this).closest('table');
+        const $tbody = $table.find('tbody');
+        const $rows = $tbody.find('tr').toArray();
+
+        if (currentSortCol === colIndex) {
+          isAscending = !isAscending;
+        } else {
+          currentSortCol = colIndex;
+          isAscending = true;
+        }
+
+        // Reset all icons in this table header
+        $table.find('th[data-column] i').attr('class', 'ph ph-caret-up-down font-12px');
+
+        // Set active icon on clicked column
+        const iconClass = isAscending
+          ? 'ph-bold ph-caret-up font-12px color-blue'
+          : 'ph-bold ph-caret-down font-12px color-blue';
+        $(this).find('i').attr('class', iconClass);
+
+        $rows.sort(function (a, b) {
+          const aText = $(a).find('td').eq(colIndex).text().trim();
+          const bText = $(b).find('td').eq(colIndex).text().trim();
+
+          // Date sorting (DD/MM/YYYY)
+          if (colIndex === 3) {
+            const parseDate = (s) => {
+              const p = s.split('/');
+              return p.length === 3 ? new Date(p[2], p[1] - 1, p[0]).getTime() : 0;
+            };
+            const aDate = parseDate(aText);
+            const bDate = parseDate(bText);
+            return isAscending ? aDate - bDate : bDate - aDate;
+          }
+
+          // Size sorting (e.g. 11kb)
+          if (colIndex === 2) {
+            const parseNum = (s) => parseFloat(s) || 0;
+            return isAscending ? parseNum(aText) - parseNum(bText) : parseNum(bText) - parseNum(aText);
+          }
+
+          // Text sorting (Name, Type)
+          return isAscending ? aText.localeCompare(bText) : bText.localeCompare(aText);
         });
-        
-        $uploadOverlay.addClass('iso-is-open');
+
+        // Re-append sorted rows to tbody
+        $.each($rows, function (index, row) {
+          $tbody.append(row);
+        });
       });
 
-      $('#btn-close-upload-modal, #btn-cancel-upload-modal').on('click', function() {
-        $uploadOverlay.removeClass('iso-is-open');
+      // Upload Modal Logic
+      const $uploadOverlay = $('#upload-file-modal');
+
+      $('#btn-save-doc').on('click', function (e) {
+        e.preventDefault();
+        $('#modal-plant-name').text(plant || 'BOILER');
+
+        // Reset file input
+        $('#attachment-rows-container .inws-attachment-row').each(function () {
+          $(this).find('.inst-attachment-file-name').text('No file chosen...').removeClass('is-active');
+          $(this).find('i').removeClass('ph-check-circle color-blue').addClass('ph-file color-secondary');
+          $(this).find('.hidden-file-input').val('');
+        });
+
+        $uploadOverlay.addClass('is-open');
+        $('body').css('overflow', 'hidden');
+      });
+
+      $('#btn-close-upload-modal, #btn-cancel-upload-modal').on('click', function () {
+        $uploadOverlay.removeClass('is-open');
+        $('body').css('overflow', '');
       });
 
       $(document).on('change', '.hidden-file-input', function () {
         const fileName = this.files.length ? this.files[0].name : 'No file chosen...';
-        const $row = $(this).closest('.attachment-row');
-        $row.find('.attachment-file-name').text(fileName).addClass('iso-is-active');
-        $row.find('i').removeClass('ph-file iso-color-secondary').addClass('ph-check-circle iso-color-blue');
+        const $row = $(this).closest('.inws-attachment-row');
+        $row.find('.inst-attachment-file-name').text(fileName).addClass('is-active');
+        $row.find('i').removeClass('ph-file color-secondary').addClass('ph-check-circle color-blue');
       });
 
-      $('#btn-save-attachments').on('click', function() {
+      // Delete File click handler with confirmation message
+      $(document).on('click', '.btn-delete-file', function (e) {
+        e.preventDefault();
+        const $row = $(this).closest('tr');
+        const fileName = $row.find('.inws-file-name a').text().trim() || 'this file';
+
+        Swal.fire({
+          title: 'Delete File?',
+          text: `Are you sure you want to delete "${fileName}"? This cannot be undone!`,
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#ef4444',
+          cancelButtonColor: '#64748b',
+          confirmButtonText: 'Yes, delete it!',
+          cancelButtonText: 'Cancel',
+          background: 'var(--app-panel)',
+          color: 'var(--typo-primary)'
+        }).then((result) => {
+          if (result.isConfirmed) {
+            Swal.fire({
+              title: 'Deleted!',
+              text: `"${fileName}" has been deleted.`,
+              icon: 'success',
+              timer: 1500,
+              showConfirmButton: false,
+              background: 'var(--app-panel)',
+              color: 'var(--typo-primary)'
+            });
+          }
+        });
+      });
+
+      $('#btn-save-attachments').on('click', function () {
         let hasFile = false;
+        let uploadedFileName = '';
         $('.hidden-file-input').each(function () {
-          if (this.files.length) hasFile = true;
+          if (this.files.length) {
+            hasFile = true;
+            uploadedFileName = this.files[0].name;
+          }
         });
 
         if (!hasFile) {
-          Swal.fire({ title: 'No File!', text: 'Please browse and select a file to upload.', icon: 'info', timer: 1500 });
+          Swal.fire({
+            title: 'No File!',
+            text: 'Please browse and select a file to upload.',
+            icon: 'info',
+            timer: 1500,
+            background: 'var(--app-panel)',
+            color: 'var(--typo-primary)'
+          });
           return;
         }
 
-        $uploadOverlay.removeClass('iso-is-open');
+        const today = new Date();
+        const dateStr = String(today.getDate()).padStart(2, '0') + '/' +
+                        String(today.getMonth() + 1).padStart(2, '0') + '/' +
+                        today.getFullYear();
+
+        const newRow = `
+          <tr class="user-table-row">
+            <td class="text-left">
+              <div class="inws-file-name">
+                <i class="ph-fill ph-file-xls inst-file-icon color-green"></i>
+                <a href="#" class="color-blue hover-underline fw-600">${uploadedFileName}</a>
+              </div>
+            </td>
+            <td class="text-left">XLSX File</td>
+            <td class="text-left">15kb</td>
+            <td class="text-left">${dateStr}</td>
+            <td class="text-center">
+              <button type="button" class="btn-delete-file" title="Delete File" style="background: transparent; border: none; cursor: pointer; color: #ef4444; font-size: 18px; display: inline-flex; align-items: center; justify-content: center;">
+                <i class="ph-bold ph-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+        $('.user-table tbody').append(newRow);
+
+        $uploadOverlay.removeClass('is-open');
+        $('body').css('overflow', '');
         Swal.fire({
           title: 'Saved!',
           text: 'Document uploaded successfully.',
@@ -263,4 +355,5 @@
     });
   </script>
 </body>
+
 </html>

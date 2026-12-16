@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/utilities.css">
   <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/pages/style.css">
+  <link rel="stylesheet" href="css/pages/dashboard.css">
   <link rel="stylesheet" href="css/modal-ui.css">
 
   <script src="js/vendor/jquery-3.7.1.min.js"></script>
@@ -37,12 +38,87 @@
     <div class="dashboard-content dashboard-scroll">
 
       <div class="welcome-section">
-        <div class="welcome-text">
-          <h2>Good <span id="greeting-time">Afternoon</span>, <span id="user-display-name">Admin</span></h2>
-          <p>Plant operations overview for today</p>
+        <div class="welcome-top-row">
+          <div class="welcome-text">
+            <h2>Good <span id="greeting-time">Afternoon</span>, <span id="user-display-name">Admin</span></h2>
+            <p>Plant operations overview for today</p>
+          </div>
+          <div class="welcome-datetime-group">
+            <div class="widget-item">
+              <i class="ph ph-calendar-blank color-blue"></i>
+              <span id="live-date" class="widget-text">Monday, 23 Feb 2026</span>
+            </div>
+            <div class="widget-item">
+              <i class="ph ph-clock color-orange"></i>
+              <span id="live-clock" class="widget-text tabular-nums">14:58:42</span>
+            </div>
+          </div>
         </div>
         <div class="status-widgets">
-          <button type="button" class="welcome-action-btn" id="btn-open-4c-reservation">
+          <button type="button" class="welcome-action-btn welcome-action-btn--alert" id="btn-open-assign-logbook">
+            <i class="ph-bold ph-clipboard-text"></i>
+            <span>No. of Assign Logbook</span>
+            <span class="assign-count-badge" id="assign-logbook-count">0</span>
+          </button>
+          <button type="button" class="welcome-action-btn welcome-action-btn--alert" data-open-alert-modal="logbook-remarks-ack-modal">
+            <i class="ph-bold ph-check-square-offset"></i>
+            <span>Log Book Remarks Ack</span>
+            <span class="assign-count-badge" data-count-for="logbook-remarks-ack-modal">2</span>
+          </button>
+          <button type="button" class="welcome-action-btn welcome-action-btn--alert" data-open-alert-modal="logbook-remarks-eng-modal">
+            <i class="ph-bold ph-note-pencil"></i>
+            <span>Log Book Remarks Ack/Modify/Doc</span>
+            <span class="assign-count-badge" data-count-for="logbook-remarks-eng-modal">2</span>
+          </button>
+          <button type="button" class="welcome-action-btn welcome-action-btn--alert" data-open-alert-modal="pending-job-modal">
+            <i class="ph-bold ph-hourglass-medium"></i>
+            <span>Nos. of Pending Job</span>
+            <span class="assign-count-badge" data-count-for="pending-job-modal">2</span>
+          </button>
+          <button type="button" class="welcome-action-btn welcome-action-btn--alert" data-open-alert-modal="iso-reviewed-rpt-modal">
+            <i class="ph-bold ph-file-magnifying-glass"></i>
+            <span>ISO/CPCB/PM Reviewed Rpt</span>
+            <span class="assign-count-badge" data-count-for="iso-reviewed-rpt-modal">2</span>
+          </button>
+          <button type="button" class="welcome-action-btn welcome-action-btn--alert" data-open-alert-modal="job-planner-due-modal">
+            <i class="ph-bold ph-calendar-check"></i>
+            <span>Nos. of JOB Planner Due</span>
+            <span class="assign-count-badge" data-count-for="job-planner-due-modal">2</span>
+          </button>
+          <button type="button" class="welcome-action-btn welcome-action-btn--alert" data-open-alert-modal="sd-job-list-modal">
+            <i class="ph-bold ph-list-checks"></i>
+            <span>Nos. of S/D JOB List (Area)</span>
+            <span class="assign-count-badge" data-count-for="sd-job-list-modal">2</span>
+          </button>
+    
+       
+          <button type="button" class="welcome-action-btn welcome-action-btn--alert" data-open-alert-modal="job-planner-due-reached-modal">
+            <i class="ph-bold ph-calendar-x"></i>
+            <span>Due Date Reached (Job Planner)</span>
+            <span class="assign-count-badge" data-count-for="job-planner-due-reached-modal">0</span>
+          </button>
+          <button type="button" class="welcome-action-btn welcome-action-btn--alert" data-open-alert-modal="calibration-pending-checked-modal">
+            <i class="ph-bold ph-clipboard-text"></i>
+            <span>Calibration Pending Checked</span>
+            <span class="assign-count-badge" data-count-for="calibration-pending-checked-modal">0</span>
+          </button>
+          <button type="button" class="welcome-action-btn welcome-action-btn--alert" data-open-alert-modal="pm-details-pending-verify-modal">
+            <i class="ph-bold ph-wrench"></i>
+            <span>PM Details Pending Verify</span>
+            <span class="assign-count-badge" data-count-for="pm-details-pending-verify-modal">0</span>
+          </button>
+          <button type="button" class="welcome-action-btn welcome-action-btn--alert" data-open-alert-modal="inst-ws-due-reached-modal">
+            <i class="ph-bold ph-gauge"></i>
+            <span>Inst. Workshop Due Date Reached</span>
+            <span class="assign-count-badge" data-count-for="inst-ws-due-reached-modal">0</span>
+          </button>
+
+             <button type="button" class="welcome-action-btn welcome-action-btn--alert" id="calibration-alert-card">
+            <i class="ph-bold ph-warning-diamond"></i>
+            <span>Calibration Due</span>
+            <span class="assign-count-badge" data-count-for="calibration-modal">0</span>
+          </button>
+                <button type="button" class="welcome-action-btn" id="btn-open-4c-reservation">
             <i class="ph-bold ph-clipboard-text"></i>
             <span>4C Reservation Request</span>
           </button>
@@ -58,103 +134,6 @@
             <i class="ph-bold ph-hourglass-high"></i>
             <span>Pending Inspections</span>
           </button>
-          <div class="widget-item">
-            <i class="ph ph-calendar-blank color-blue"></i>
-            <span id="live-date" class="widget-text">Monday, 23 Feb 2026</span>
-          </div>
-          <div class="widget-item">
-            <i class="ph ph-clock color-orange"></i>
-            <span id="live-clock" class="widget-text tabular-nums">14:58:42</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="alerts-container">
-        <div class="noticeboard-header">
-          <h2 class="noticeboard-title">
-            <i class="ph-fill ph-bell color-red"></i>
-            Active Alerts & Notifications
-          </h2>
-        </div>
-        <div class="alerts-card-list">
-          <!-- Alert 1: Critical -->
-          <div class="alert-card cursor-pointer" id="calibration-alert-card">
-            <div class="alert-icon-box alert-icon-critical">
-              <i class="ph-fill ph-warning-diamond"></i>
-            </div>
-            <div class="alert-content">
-              <div class="alert-top">
-                <h4 class="alert-title">CALIBRATION DUE</h4>
-                <span class="alert-time">2m ago</span>
-              </div>
-              <p class="alert-desc">4 equipment items require mandatory calibration review.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-
-      <!-- ─── KPI STAT CARDS ─── -->
-      <div class="kpi-grid">
-        <!-- Calibration Due -->
-        <div id="kpi-card-cal" class="kpi-card">
-
-          <div class="kpi-header">
-            <div class="kpi-icon-box icon-box-red">
-              <i class="ph-fill ph-warning-diamond text-lg"></i>
-            </div>
-            <span class="action-status">ACTION</span>
-          </div>
-          <div class="kpi-value counter-value" id="kpi-cal-count">3</div>
-          <p class="kpi-label">Calibration Due</p>
-        </div>
-
-        <!-- Today Total Jobs -->
-        <div class="kpi-card">
-          <div class="kpi-header">
-            <div class="kpi-icon-box icon-box-blue">
-              <i class="ph-fill ph-briefcase text-lg"></i>
-            </div>
-            <span class="kpi-label mt-0px">Today</span>
-          </div>
-          <div class="kpi-value counter-value" id="kpi-total">12</div>
-          <p class="kpi-label">Today Total Jobs</p>
-        </div>
-
-        <!-- Completed Jobs -->
-        <div class="kpi-card">
-          <div class="kpi-header">
-            <div class="kpi-icon-box icon-box-green">
-              <i class="ph-fill ph-check-circle text-lg"></i>
-            </div>
-            <i class="ph-fill ph-checks color-green"></i>
-          </div>
-          <div class="kpi-value counter-value" id="kpi-completed">8</div>
-          <p class="kpi-label">Completed Jobs</p>
-        </div>
-
-        <!-- ISO Jobs -->
-        <div class="kpi-card">
-          <div class="kpi-header">
-            <div class="kpi-icon-box icon-box-orange">
-              <i class="ph-fill ph-certificate text-lg"></i>
-            </div>
-            <span class="badge-iso">ISO</span>
-          </div>
-          <div class="kpi-value counter-value" id="kpi-iso">5</div>
-          <p class="kpi-label">ISO Jobs</p>
-        </div>
-
-        <!-- All Pending Jobs -->
-        <div class="kpi-card">
-          <div class="kpi-header">
-            <div class="kpi-icon-box icon-box-red">
-              <i class="ph-fill ph-warning-circle text-lg"></i>
-            </div>
-            <i class="ph-fill ph-arrow-down color-red"></i>
-          </div>
-          <div class="kpi-value counter-value" id="kpi-pending">4</div>
-          <p class="kpi-label">All Pending Jobs</p>
         </div>
       </div>
 
@@ -170,8 +149,7 @@
           </div>
           <div id="noticeboard-container" class="notice-grid">
             <!-- Notice 1: Urgent -->
-            <div class="notice-card" data-priority="urgent"
-              style="border-left: 4px solid var(--red); background: rgba(242, 73, 92, 0.05);">
+            <div class="notice-card" data-priority="urgent">
               <div class="notice-title-area">
                 <h3 class="notice-title">Plant Shutdown Schedule - Q2</h3>
                 <div class="notice-pin flex-shrink-0 mt-0px">
@@ -192,8 +170,7 @@
             </div>
 
             <!-- Notice 2: Normal -->
-            <div class="notice-card" data-priority="normal"
-              style="border-left: 4px solid var(--blue); background: rgba(87, 148, 242, 0.05);">
+            <div class="notice-card" data-priority="normal">
               <div class="notice-title-area">
                 <h3 class="notice-title">Safety Drill Today</h3>
                 <div class="notice-pin flex-shrink-0 mt-0px"></div>
@@ -212,8 +189,7 @@
             </div>
 
             <!-- Notice 3: Important -->
-            <div class="notice-card" data-priority="important"
-              style="border-left: 4px solid var(--orange); background: rgba(255, 153, 0, 0.05);">
+            <div class="notice-card" data-priority="important">
               <div class="notice-title-area">
                 <h3 class="notice-title">New Calibration Kit</h3>
                 <div class="notice-pin flex-shrink-0 mt-0px"></div>
@@ -243,7 +219,6 @@
       <div class="gnfc-modal-header">
         <div class="modal-title-box">
           <h2 id="modal-notice-title" class="gnfc-modal-title">Notice Details</h2>
-          <p id="modal-notice-subtitle" class="gnfc-modal-subtitle">Full announcement details</p>
         </div>
         <button id="close-modal" class="gnfc-modal-close" title="Close">
           <i class="ph ph-x"></i>
@@ -278,12 +253,11 @@
 
   <!-- ─── CALIBRATION ALERTS MODAL ─── -->
   <div id="calibration-modal" class="gnfc-modal-overlay">
-    <div class="gnfc-modal-shell gnfc-modal-shell--wide">
+    <div class="gnfc-modal-shell--lg">
       <div class="gnfc-modal-header">
         <div class="flex items-center gap-16px">
           <div>
-            <h2 class="gnfc-modal-title">CALIBRATION ALERTS</h2>
-            <p class="gnfc-modal-subtitle">Mandatory equipment review required</p>
+            <h2 class="gnfc-modal-title"> Calibration Alerts</h2>
           </div>
         </div>
         <button class="gnfc-modal-close" id="close-calibration-modal">
@@ -292,15 +266,9 @@
       </div>
 
       <div class="gnfc-modal-body">
-        <!-- Section Header -->
-        <a href="#" class="alert-section-card">
-          <h3>BOILER</h3>
-          <p>4 equipment item(s) pending review</p>
-        </a>
-
         <!-- Table Container -->
-        <div class="table-responsive">
-          <table class="gnfc-table">
+        <div class="user-table-wrapper assign-table-scroll">
+          <table class="user-table" style="min-width: 1260px;">
             <thead>
               <tr>
                 <th style="width: 50px;">#</th>
@@ -309,8 +277,8 @@
                 <th style="width: 100px;">Model</th>
                 <th style="width: 120px;">Serial No.</th>
                 <th style="width: 110px;">Last Cal</th>
-                <th style="width: 110px;">Due Date</th>
-                <th>Status</th>
+                <th style="width: 90px;">Due Date</th>
+                <th style="width: 150px;">Status</th>
               </tr>
             </thead>
             <tbody>
@@ -322,50 +290,12 @@
                 </td>
                 <td class="font-16px">Fluke</td>
                 <td>715</td>
-                <td>-</td>
+                <td></td>
                 <td class="font-16px">20/02/2025</td>
                 <td class="fw-700  font-16px">20/02/2026</td>
                 <td><span class="status-badge badge-red">OVERDUE 33D</span></td>
               </tr>
-              <tr>
-                <td>2</td>
-                <td>
-                  <div class="fw-700  font-14px">BLR-003 (Temp Simulator)</div>
-                  <div class="font-12px color-secondary">ID: CAL-002</div>
-                </td>
-                <td class="font-16px">Fluke</td>
-                <td>724</td>
-                <td class="font-16px">3745297</td>
-                <td class="font-16px">17/02/2025</td>
-                <td class="fw-700  font-16px">17/02/2026</td>
-                <td><span class="status-badge badge-red">OVERDUE 36D</span></td>
-              </tr>
-              <tr>
-                <td>3</td>
-                <td>
-                  <div class="fw-700  font-14px">BLR-002 (Digital Multimeter)</div>
-                  <div class="font-12px color-secondary">ID: CAL-003</div>
-                </td>
-                <td class="font-16px">MOTWANE</td>
-                <td>M63</td>
-                <td class="font-16px">A04071D14</td>
-                <td class="font-16px">17/02/2025</td>
-                <td class="fw-700  font-16px">17/02/2026</td>
-                <td><span class="status-badge badge-red">OVERDUE 36D</span></td>
-              </tr>
-              <tr>
-                <td>4</td>
-                <td>
-                  <div class="fw-700  font-14px">FT-101 (Flow Transmitter)</div>
-                  <div class="font-12px color-secondary">ID: CAL-004</div>
-                </td>
-                <td class="font-16px">Rosemount</td>
-                <td class="font-16px">3051</td>
-                <td class="font-16px">SN12345</td>
-                <td class="font-16px">01/01/2025</td>
-                <td class="fw-700  font-16px">01/01/2026</td>
-                <td><span class="status-badge badge-red">OVERDUE 83D</span></td>
-              </tr>
+             
             </tbody>
           </table>
         </div>
@@ -391,7 +321,6 @@
       <div class="gnfc-modal-header">
         <div>
           <h2 class="gnfc-modal-title">4C RESERVATION / REQUEST TO TAKE ACTION</h2>
-          <p class="gnfc-modal-subtitle">Review active material reservations and status</p>
         </div>
         <button class="gnfc-modal-close" id="close-res-4c-modal">
           <i class="ph ph-x"></i>
@@ -400,447 +329,42 @@
 
       <!-- Body -->
       <div class="gnfc-modal-body">
-        <div class="table-responsive">
-          <table class="gnfc-table">
+        <div class="user-table-wrapper assign-table-scroll">
+          <table class="user-table" style="min-width: 1260px;">
             <thead>
               <tr>
-                <th class="res-cell-sr">Sr</th>
-                <th class="res-cell-reqby">Req.By</th>
-                <th class="res-cell-plant">Plant</th>
-                <th class="res-cell-just">Justification</th>
-                <th class="res-cell-cat">Category</th>
-                <th class="res-cell-desc">Item Description</th>
+                <th style="width: 50px;">Sr</th>
+                <th style="width: 90px;">Req.By</th>
+                <th style="width: 80px;">Plant</th>
+                <th style="width: 150px;">Justification</th>
+                <th style="width: 130px;">Category</th>
+                <th style="width: 420px;">Item Description</th>
               </tr>
             </thead>
             <tbody>
               <!-- Row 1 -->
               <tr>
-                <td class="res-cell-sr">1</td>
-                <td class="res-cell-reqby">VBT</td>
-                <td class="res-cell-plant">NPP</td>
-                <td class="res-cell-just">For FV33115</td>
-                <td class="res-cell-cat">MAINTENANCE</td>
-                <td class="res-cell-desc">
-                  <table class="nested-res-table">
+                <td>1</td>
+                <td>VBT</td>
+                <td>NPP</td>
+                <td>For FV33115</td>
+                <td>MAINTENANCE</td>
+                <td>
+                  <table class="user-table">
                     <thead>
                       <tr>
-                        <th class="res-cell-sr">Sr</th>
+                        <th>Sr</th>
                         <th>Item</th>
-                        <th class="nested-qty">Qty</th>
-                        <th class="nested-date">Req.Date</th>
+                        <th>Qty</th>
+                        <th>Req.Date</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr>
-                        <td class="res-cell-sr">1</td>
+                        <td>1</td>
                         <td>4C7735300D/EP POSI,4-20MA,3763,SINGLEACTING,SAMSON</td>
-                        <td class="nested-qty">1</td>
-                        <td class="nested-date">11/06/2026</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </td>
-              </tr>
-
-              <!-- Row 2 -->
-              <tr>
-                <td class="res-cell-sr">2</td>
-                <td class="res-cell-reqby">DKV</td>
-                <td class="res-cell-plant">AMM</td>
-                <td class="res-cell-just">Installation in FT423</td>
-                <td class="res-cell-cat">MAINTENANCE</td>
-                <td class="res-cell-desc">
-                  <table class="nested-res-table">
-                    <thead>
-                      <tr>
-                        <th class="res-cell-sr">Sr</th>
-                        <th>Item</th>
-                        <th class="nested-qty">Qty</th>
-                        <th class="nested-date">Req.Date</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td class="res-cell-sr">1</td>
-                        <td>4C4760044D/DPT,266DSH-H,0-1600MBAR,ST-210 BAR,SS316</td>
-                        <td class="nested-qty">1</td>
-                        <td class="nested-date">10/06/2026</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </td>
-              </tr>
-
-              <!-- Row 3 -->
-              <tr>
-                <td class="res-cell-sr">3</td>
-                <td class="res-cell-reqby">FHS</td>
-                <td class="res-cell-plant">AA</td>
-                <td class="res-cell-just">Required for maintenance of valve PV0218 S.PV77089</td>
-                <td class="res-cell-cat">MAINTENANCE</td>
-                <td class="res-cell-desc">
-                  <table class="nested-res-table">
-                    <thead>
-                      <tr>
-                        <th class="res-cell-sr">Sr</th>
-                        <th>Item</th>
-                        <th class="nested-qty">Qty</th>
-                        <th class="nested-date">Req.Date</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td class="res-cell-sr">1</td>
-                        <td>4C7735200D/POSITIONER E/P,MCD.3582I,4-20ma,FISHER</td>
-                        <td class="nested-qty">1</td>
-                        <td class="nested-date">10/06/2026</td>
-                      </tr>
-                      <tr>
-                        <td class="res-cell-sr">2</td>
-                        <td>4C7735401D/RELAY FOR E/P POSI,MODEL 8013,REF 20 MIL</td>
-                        <td class="nested-qty">1</td>
-                        <td class="nested-date">10/06/2026</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </td>
-              </tr>
-
-              <!-- Row 4 -->
-              <tr>
-                <td class="res-cell-sr">4</td>
-                <td class="res-cell-reqby">DKV</td>
-                <td class="res-cell-plant">AMM</td>
-                <td class="res-cell-just">Faulty regulator replacement</td>
-                <td class="res-cell-cat">MAINTENANCE</td>
-                <td class="res-cell-desc">
-                  <table class="nested-res-table">
-                    <thead>
-                      <tr>
-                        <th class="res-cell-sr">Sr</th>
-                        <th>Item</th>
-                        <th class="nested-qty">Qty</th>
-                        <th class="nested-date">Req.Date</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td class="res-cell-sr">1</td>
-                        <td>4C0112055D/SINGLESTAGE PR REG HYDROGEN R/G-II MESSER</td>
-                        <td class="nested-qty">1</td>
-                        <td class="nested-date">09/06/2026</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </td>
-              </tr>
-
-              <!-- Row 5 -->
-              <tr>
-                <td class="res-cell-sr">5</td>
-                <td class="res-cell-reqby">FHS</td>
-                <td class="res-cell-plant">AA</td>
-                <td class="res-cell-just">Required for repairing of Fisher positioner FV0218</td>
-                <td class="res-cell-cat">MAINTENANCE</td>
-                <td class="res-cell-desc">
-                  <table class="nested-res-table">
-                    <thead>
-                      <tr>
-                        <th class="res-cell-sr">Sr</th>
-                        <th>Item</th>
-                        <th class="nested-qty">Qty</th>
-                        <th class="nested-date">Req.Date</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td class="res-cell-sr">1</td>
-                        <td>4C7735203D/RELAY KIT,R359CXRS012,POSI. 3582I FISHER</td>
-                        <td class="nested-qty">1</td>
-                        <td class="nested-date">09/06/2026</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </td>
-              </tr>
-
-              <!-- Row 6 -->
-              <tr>
-                <td class="res-cell-sr">6</td>
-                <td class="res-cell-reqby">HNP</td>
-                <td class="res-cell-plant">AN-TDI</td>
-                <td class="res-cell-just">For Scheme S201271 - LS Provision at AN-TDI Cooling Tower, the procurement of
-                  control cable was initiated against PR No. 10137945. Subsequently, this PR was merged with NPP PR No.
-                  10137946 for consolidated procurement. The final PO No. 6200031778 was placed, and the material has
-                  been received at the CS/CO storage location. Accordingly the material for AN-TDI Scheme 8501271 has
-                  been transferred from project stock to WBS No. B-00112.03 and issued through Movement Type 221.</td>
-                <td class="res-cell-cat">SCHEME</td>
-                <td class="res-cell-desc">
-                  <table class="nested-res-table">
-                    <thead>
-                      <tr>
-                        <th class="res-cell-sr">Sr</th>
-                        <th>Item</th>
-                        <th class="nested-qty">Qty</th>
-                        <th class="nested-date">Req.Date</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td class="res-cell-sr">1</td>
-                        <td>4C0215001D/CONTROL CABLE,1PX1.5MM2,ARM,CV SHLD</td>
-                        <td class="nested-qty">200</td>
-                        <td class="nested-date">08/06/2026</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </td>
-              </tr>
-
-              <!-- Row 7 -->
-              <tr>
-                <td class="res-cell-sr">7</td>
-                <td class="res-cell-reqby">VBT</td>
-                <td class="res-cell-plant">NPP</td>
-                <td class="res-cell-just">For LV35016 and FV41001</td>
-                <td class="res-cell-cat">MAINTENANCE</td>
-                <td class="res-cell-desc">
-                  <table class="nested-res-table">
-                    <thead>
-                      <tr>
-                        <th class="res-cell-sr">Sr</th>
-                        <th>Item</th>
-                        <th class="nested-qty">Qty</th>
-                        <th class="nested-date">Req.Date</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td class="res-cell-sr">1</td>
-                        <td>4C7735489D/TURNBUCKLE LINK,L=63 MM,PNEU. POSI.,MIL</td>
-                        <td class="nested-qty">1</td>
-                        <td class="nested-date">08/06/2026</td>
-                      </tr>
-                      <tr>
-                        <td class="res-cell-sr">2</td>
-                        <td>4C7735400D/E/P POSI,MODEL 8013,4-20MA DC, MIL</td>
-                        <td class="nested-qty">2</td>
-                        <td class="nested-date">08/06/2026</td>
-                      </tr>
-                      <tr>
-                        <td class="res-cell-sr">3</td>
-                        <td>4C6363107D/OLD PROX SW NCN20+U1+Z2/ NEW NBB20-U1-Z2</td>
-                        <td class="nested-qty">2</td>
-                        <td class="nested-date">08/06/2026</td>
-                      </tr>
-                      <tr>
-                        <td class="res-cell-sr">4</td>
-                        <td>TURNBUCKLE LINK,L=108 MM,PNEU. POSI.,MIL4C7735489D</td>
-                        <td class="nested-qty">1</td>
-                        <td class="nested-date">08/06/2026</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </td>
-              </tr>
-
-              <!-- Row 8 -->
-              <tr>
-                <td class="res-cell-sr">8</td>
-                <td class="res-cell-reqby">JBS</td>
-                <td class="res-cell-plant">NPP</td>
-                <td class="res-cell-just">For AT41009/3C001 CPCB indication provision</td>
-                <td class="res-cell-cat">MODIFICATION</td>
-                <td class="res-cell-desc">
-                  <table class="nested-res-table">
-                    <thead>
-                      <tr>
-                        <th class="res-cell-sr">Sr</th>
-                        <th>Item</th>
-                        <th class="nested-qty">Qty</th>
-                        <th class="nested-date">Req.Date</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td class="res-cell-sr">1</td>
-                        <td>4C5853001D/Signal Duplicator, Phenix,MINI MCR-SL-..</td>
-                        <td class="nested-qty">2</td>
-                        <td class="nested-date">08/06/2026</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </td>
-              </tr>
-
-              <!-- Row 9 -->
-              <tr>
-                <td class="res-cell-sr">9</td>
-                <td class="res-cell-reqby">KSR</td>
-                <td class="res-cell-plant">EA</td>
-                <td class="res-cell-just">Required for EA Plant Chlorination System</td>
-                <td class="res-cell-cat">MAINTENANCE</td>
-                <td class="res-cell-desc">
-                  <table class="nested-res-table">
-                    <thead>
-                      <tr>
-                        <th class="res-cell-sr">Sr</th>
-                        <th>Item</th>
-                        <th class="nested-qty">Qty</th>
-                        <th class="nested-date">Req.Date</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td class="res-cell-sr">1</td>
-                        <td>4C1211051D/DIAPH PG AG,0-21KG/CM2,1/2 inch BSPM 4 inch DIAL</td>
-                        <td class="nested-qty">1</td>
-                        <td class="nested-date">08/06/2026</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </td>
-              </tr>
-
-              <!-- Row 10 -->
-              <tr>
-                <td class="res-cell-sr">10</td>
-                <td class="res-cell-reqby">KSR</td>
-                <td class="res-cell-plant">MG</td>
-                <td class="res-cell-just">Required for Chlorination system</td>
-                <td class="res-cell-cat">MAINTENANCE</td>
-                <td class="res-cell-desc">
-                  <table class="nested-res-table">
-                    <thead>
-                      <tr>
-                        <th class="res-cell-sr">Sr</th>
-                        <th>Item</th>
-                        <th class="nested-qty">Qty</th>
-                        <th class="nested-date">Req.Date</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td class="res-cell-sr">1</td>
-                        <td>4C1211011D/PRESSURE REGULATING VALVE,CL2</td>
-                        <td class="nested-qty">1</td>
-                        <td class="nested-date">08/06/2026</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </td>
-              </tr>
-
-              <!-- Row 11 -->
-              <tr>
-                <td class="res-cell-sr">11</td>
-                <td class="res-cell-reqby">ARP</td>
-                <td class="res-cell-plant">BOILER</td>
-                <td class="res-cell-just">Required for boiler 2 Mill B Exh O/L damper</td>
-                <td class="res-cell-cat">MAINTENANCE</td>
-                <td class="res-cell-desc">
-                  <table class="nested-res-table">
-                    <thead>
-                      <tr>
-                        <th class="res-cell-sr">Sr</th>
-                        <th>Item</th>
-                        <th class="nested-qty">Qty</th>
-                        <th class="nested-date">Req.Date</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td class="res-cell-sr">1</td>
-                        <td>4C6363113D/PROX.SENSOR NJ20-U1-N,P+F</td>
-                        <td class="nested-qty">1</td>
-                        <td class="nested-date">05/06/2026</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </td>
-              </tr>
-
-              <!-- Row 12 -->
-              <tr>
-                <td class="res-cell-sr">12</td>
-                <td class="res-cell-reqby">ARP</td>
-                <td class="res-cell-plant">BOILER</td>
-                <td class="res-cell-just">Required for Boiler 2 Mill C HAG</td>
-                <td class="res-cell-cat">MAINTENANCE</td>
-                <td class="res-cell-desc">
-                  <table class="nested-res-table">
-                    <thead>
-                      <tr>
-                        <th class="res-cell-sr">Sr</th>
-                        <th>Item</th>
-                        <th class="nested-qty">Qty</th>
-                        <th class="nested-date">Req.Date</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td class="res-cell-sr">1</td>
-                        <td>4C6363115D/PROX.SENSOR NJ40+U1+N,P+F</td>
-                        <td class="nested-qty">1</td>
-                        <td class="nested-date">05/06/2026</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </td>
-              </tr>
-
-              <!-- Row 13 -->
-              <tr>
-                <td class="res-cell-sr">13</td>
-                <td class="res-cell-reqby">KSR</td>
-                <td class="res-cell-plant">MG</td>
-                <td class="res-cell-just">For implementation of scheme B-501395</td>
-                <td class="res-cell-cat">SCHEME</td>
-                <td class="res-cell-desc">
-                  <table class="nested-res-table">
-                    <thead>
-                      <tr>
-                        <th class="res-cell-sr">Sr</th>
-                        <th>Item</th>
-                        <th class="nested-qty">Qty</th>
-                        <th class="nested-date">Req.Date</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td class="res-cell-sr">1</td>
-                        <td>4C4758057D/Smart TT Universal ip,24VDC</td>
-                        <td class="nested-qty">1</td>
-                        <td class="nested-date">05/06/2026</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </td>
-              </tr>
-
-              <!-- Row 14 -->
-              <tr>
-                <td class="res-cell-sr">14</td>
-                <td class="res-cell-reqby">ARP</td>
-                <td class="res-cell-plant">BOILER</td>
-                <td class="res-cell-just">Required for Boiler 1,2,3,CPP,CPSU maintenance</td>
-                <td class="res-cell-cat">MAINTENANCE</td>
-                <td class="res-cell-desc">
-                  <table class="nested-res-table">
-                    <thead>
-                      <tr>
-                        <th class="res-cell-sr">Sr</th>
-                        <th>Item</th>
-                        <th class="nested-qty">Qty</th>
-                        <th class="nested-date">Req.Date</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td class="res-cell-sr">1</td>
-                        <td>4C0132101D/DIAPHRAGM GASKET, CL2</td>
-                        <td class="nested-qty">2</td>
-                        <td class="nested-date">05/06/2026</td>
+                        <td>1</td>
+                        <td>11/06/2026</td>
                       </tr>
                     </tbody>
                   </table>
@@ -862,13 +386,12 @@
 
   <!-- ─── MATERIAL REQUISITION SLIP MODAL ─── -->
   <div id="mrs-slip-modal" class="gnfc-modal-overlay">
-    <div class="gnfc-modal-shell gnfc-modal-shell--wide delete-confirm-shell">
+    <div class="gnfc-modal-shell--lg delete-confirm-shell">
 
       <!-- Header -->
       <div class="gnfc-modal-header">
         <div>
           <h2 class="gnfc-modal-title">Material Requisition Slip</h2>
-          <p class="gnfc-modal-subtitle">Track and return issued department material</p>
         </div>
         <button class="gnfc-modal-close" id="close-mrs-slip-modal">
           <i class="ph ph-x"></i>
@@ -878,42 +401,42 @@
       <!-- Body -->
       <div class="gnfc-modal-body">
 
-        <div class="table-responsive">
-          <table class="gnfc-table">
+        <div class="user-table-wrapper assign-table-scroll">
+          <table class="user-table">
             <thead>
               <tr>
-                <th class="mrs-w-40 mrs-text-center">Sr</th>
-                <th class="mrs-w-70 mrs-text-center">Plant</th>
+                <th class="mrs-w-40 ">Sr</th>
+                <th class="mrs-w-70 ">Plant</th>
                 <th>Description</th>
-                <th class="mrs-w-60 mrs-text-center">Qty</th>
-                <th class="mrs-w-60 mrs-text-center">Days</th>
-                <th class="mrs-w-120 mrs-p-0">
+                <th class="mrs-w-60 ">Qty</th>
+                <th class="mrs-w-60 ">Days</th>
+                <th class="w-120px p-0px">
                   <div class="table-header-stack">
                     <div class="stack-top">Receiver</div>
                     <div class="stack-bottom">Ecno</div>
                   </div>
                 </th>
-                <th class="mrs-w-110 mrs-text-center">Request Date</th>
-                <th class="mrs-w-100 mrs-text-center">Issued By</th>
-                <th class="mrs-w-110 mrs-text-center">Duedate</th>
+                <th class="mrs-w-110 ">Request Date</th>
+                <th class="w-100px ">Issued By</th>
+                <th class="mrs-w-110 ">Duedate</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="mrs-text-center mrs-font-bold">1</td>
-                <td class="mrs-text-center mrs-font-semibold">AA</td>
+                <td>1</td>
+                <td>AA</td>
                 <td>Laptop with charger</td>
-                <td class="mrs-text-center">1</td>
-                <td class="mrs-text-center">60</td>
-                <td class="mrs-p-0">
+                <td>1</td>
+                <td>60</td>
+                <td class="p-0px">
                   <div class="table-cell-stack">
                     <div class="stack-top">DAB</div>
                     <div class="stack-bottom">10870</div>
                   </div>
                 </td>
-                <td class="mrs-text-center">20/05/2024</td>
-                <td class="mrs-text-center mrs-font-semibold">PHS</td>
-                <td class="mrs-text-center mrs-font-bold color-red">19/07/2024</td>
+                <td>20/05/2024</td>
+                <td>PHS</td>
+                <td class=" color-red">19/07/2024</td>
               </tr>
             </tbody>
           </table>
@@ -931,13 +454,12 @@
 
   <!-- ─── PARAMETER IN-LINE REQUEST MODAL ─── -->
   <div id="param-request-modal" class="gnfc-modal-overlay">
-    <div class="gnfc-modal-shell gnfc-modal-shell--wide delete-confirm-shell">
+    <div class="gnfc-modal-shell--lg delete-confirm-shell">
 
       <!-- Header -->
       <div class="gnfc-modal-header">
         <div>
           <h2 class="gnfc-modal-title">Parameter In-Line Request</h2>
-          <p class="gnfc-modal-subtitle">Review active bypass requests and take action</p>
         </div>
         <button class="gnfc-modal-close" id="close-param-request-modal">
           <i class="ph ph-x"></i>
@@ -947,20 +469,20 @@
       <!-- Body -->
       <div class="gnfc-modal-body">
 
-        <div class="table-responsive">
-          <table class="gnfc-table">
+        <div class="user-table-wrapper assign-table-scroll">
+          <table class="user-table">
             <thead>
               <tr>
-                <th class="mrs-w-120 mrs-text-center">PLANT</th>
-                <th class="mrs-w-120 mrs-text-center">TAG NO</th>
+                <th class="w-120px ">PLANT</th>
+                <th class="w-120px ">TAG NO</th>
                 <th>ACTION</th>
                 <th class="mrs-w-250">IN-LINE REQUEST</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="mrs-text-center mrs-font-bold">BOILER</td>
-                <td class="mrs-text-center mrs-font-semibold color-blue">2FT1501C</td>
+                <td>BOILER</td>
+                <td class="  color-blue">2FT1501C</td>
                 <td>
                   <div class="param-action-details">
                     <strong class="color-red">BYPASS</strong><br>
@@ -973,7 +495,7 @@
                 <td>
                   <div class="param-request-status">
                     <span class="status-indicator-dot"></span>
-                    <span class="mrs-font-semibold">13/06/2026 11:02:00(NIR)</span>
+                    <span>13/06/2026 11:02:00(NIR)</span>
                   </div>
                 </td>
               </tr>
@@ -992,13 +514,12 @@
 
   <!-- ─── PENDING INSPECTIONS MODAL ─── -->
   <div id="pending-inspections-modal" class="gnfc-modal-overlay">
-    <div class="gnfc-modal-shell gnfc-modal-shell--medium delete-confirm-shell">
+    <div class="gnfc-modal-shell--lg">
 
       <!-- Header -->
       <div class="gnfc-modal-header">
         <div>
           <h2 class="gnfc-modal-title">Pending Inspections</h2>
-          <p class="gnfc-modal-subtitle">Spare Procurement & Planning overview</p>
         </div>
         <button class="gnfc-modal-close" id="close-pending-inspections-modal">
           <i class="ph ph-x"></i>
@@ -1007,22 +528,22 @@
 
       <!-- Body -->
       <div class="gnfc-modal-body">
-        <div class="table-responsive">
-          <table class="gnfc-table">
+        <div class="user-table-wrapper assign-table-scroll">
+          <table class="user-table">
             <thead>
               <tr>
-                <th class="mrs-w-100 mrs-text-center">SAPPRNO</th>
-                <th class="mrs-w-110 mrs-text-center">PONO</th>
-                <th class="mrs-w-100 mrs-text-center">PODATE</th>
+                <th class="w-100px ">SAPPRNO</th>
+                <th class="mrs-w-110 ">PONO</th>
+                <th class="w-100px ">PODATE</th>
                 <th>DESCRIPTION</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="mrs-text-center mrs-font-semibold">10141661</td>
-                <td class="mrs-text-center mrs-font-semibold color-orange">6200024729</td>
-                <td class="mrs-text-center">04/02/2026</td>
-                <td class="mrs-font-medium">SS flexible hose for DFA plant and GT</td>
+                <td>10141661</td>
+                <td class="  color-orange">6200024729</td>
+                <td>04/02/2026</td>
+                <td>SS flexible hose for DFA plant and GT</td>
               </tr>
             </tbody>
           </table>
@@ -1034,6 +555,526 @@
         <button class="gnfc-modal-btn gnfc-modal-btn-secondary" id="btn-close-pending-inspections-modal">Close</button>
       </div>
 
+    </div>
+  </div>
+
+  <!-- Assigned Logbook Jobs Modal -->
+  <div id="assigned-logbook-modal" class="gnfc-modal-overlay">
+    <div class="gnfc-modal-shell--lg">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title">Assigned Technician Logbook Jobs</h2>
+        </div>
+        <button class="gnfc-modal-close" id="close-assigned-logbook-modal" aria-label="Close modal">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+      <div class="gnfc-modal-body">
+        <div class="user-table-wrapper assign-table-scroll">
+          <table class="user-table" id="assigned-logbook-table" style="min-width: 1260px;">
+            <thead>
+              <tr>
+                <th class="user-table-center" style="width: 50px;">Sr No</th>
+                <th style="width: 110px;">Plant</th>
+                <th style="width: 100px;">Area</th>
+                <th style="width: 100px;">Tag No</th>
+                <th style="width: auto;">Job</th>
+                <th style="width: 150px;">Type of Job</th>
+                <th class="user-table-center" style="width: 80px;">Tech</th>
+                <th style="width: 100px;">Assigned By</th>
+                <th style="width: 100px;">Date</th>
+                <th class="user-table-center" style="width: 80px;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="assigned-logbook-tbody">
+              <tr>
+                <td>01</td>
+                <td>BOILER-3</td>
+                <td>ASH</td>
+                <td class=" color-blue">TAG-005</td>
+                <td>Both GBTV Actuators not fully open during startup check Both GBTV Actuators not fully open during startup check</td>
+                <td >DEFECT MAINTENANCE</td>
+                <td>BDR</td>
+                <td>ENG-01</td>
+                <td>27/03/2026</td>
+                <td class="user-table-center"><a href="pages/technician_logbook/plant_detail.html" class="assign-go-btn">Go <i class="ph-bold ph-arrow-right"></i></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button class="gnfc-modal-btn gnfc-modal-btn-secondary" id="btn-close-assigned-logbook-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Log Book Remarks Ack (For Technician) -->
+  <div id="logbook-remarks-ack-modal" class="gnfc-modal-overlay js-alert-modal">
+    <div class="gnfc-modal-shell--lg">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title">Log Book Remarks Ack</h2>
+        </div>
+        <button class="gnfc-modal-close js-close-alert-modal" aria-label="Close modal"><i class="ph ph-x"></i></button>
+      </div>
+      <div class="gnfc-modal-body">
+        <div class="user-table-wrapper assign-table-scroll">
+          <table class="user-table" style="min-width: 1260px;">
+            <thead>
+              <tr>
+                <th style="width: 60px;">Sr No</th>
+                <th style="width: 90px;">Plant</th>
+                <th style="width: 90px;">Area</th>
+                <th style="width: 90px;">Tag No</th>
+                <th style="width: 250px;">Remarks</th>
+                <th style="width: 70px;">Tech</th>
+                <th style="width: 90px;">Date</th>
+                <th style="width: 280px;">Feedback</th>
+                <th style="width: 65px;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01</td>
+                <td>BOILER-3</td>
+                <td>ASH</td>
+                <td class=" color-blue">TAG-005</td>
+                <td>Check actuator limit switch feedback</td>
+                <td>BDR</td>
+                <td>27/03/2026</td>
+                <td><input type="text" class="gnfc-modal-input" placeholder="Enter feedback..."></td>
+                <td class="user-table-center"><a href="pages/technician_logbook/plant_detail.html" class="assign-go-btn">Go <i class="ph-bold ph-arrow-right"></i></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button type="button" class="gnfc-modal-btn gnfc-modal-btn-secondary js-close-alert-modal">Close</button>
+        <button type="button" class="gnfc-modal-btn gnfc-modal-btn-primary js-submit-feedback-modal">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Log Book Remarks Ack/Modify/Document (Engineer and Above) -->
+  <div id="logbook-remarks-eng-modal" class="gnfc-modal-overlay js-alert-modal">
+    <div class="gnfc-modal-shell--lg">
+      <div class="gnfc-modal-header">
+        
+          <h2 class="gnfc-modal-title">Log Book Remarks Ack / Modify / Document</h2>
+        <button class="gnfc-modal-close js-close-alert-modal" aria-label="Close modal"><i class="ph ph-x"></i></button>
+      </div>
+      <div class="gnfc-modal-body">
+        <div class="user-table-wrapper assign-table-scroll">
+          <table class="user-table" style="min-width: 1260px; ">
+            <thead>
+              <tr>
+                <th style="width: 60px;">Sr No</th>
+                <th style="width: 90px;">Plant</th>
+                <th style="width: 90px;">Area</th>
+                <th style="width: 90px;">Tag No</th>
+                <th style="width: 300px;">Remarks</th>
+                <th style="width: 90px;">Engineer</th>
+                <th style="width: 90px;">Date</th>
+                <th style="width: 280px;">Feedback</th>
+                <th style="width: 65px;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01</td>
+                <td>BOILER-2</td>
+                <td>FD FAN</td>
+                <td class=" color-blue">TAG-019</td>
+                <td>Positioner tuned and documented</td>
+                <td>ENG-01</td>
+                <td>27/03/2026</td>
+                <td><input type="text" class="gnfc-modal-input" placeholder="Enter feedback..."></td>
+                <td class="user-table-center"><a href="pages/officer_logbook/plant_detail.html" class="assign-go-btn">Go <i class="ph-bold ph-arrow-right"></i></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button type="button" class="gnfc-modal-btn gnfc-modal-btn-secondary js-close-alert-modal">Close</button>
+        <button type="button" class="gnfc-modal-btn gnfc-modal-btn-primary js-submit-feedback-modal">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Nos. of Pending Job (Engineer and Above) -->
+  <div id="pending-job-modal" class="gnfc-modal-overlay js-alert-modal">
+    <div class="gnfc-modal-shell--lg">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title">Nos. of Pending Job</h2>
+        </div>
+        <button class="gnfc-modal-close js-close-alert-modal" aria-label="Close modal"><i class="ph ph-x"></i></button>
+      </div>
+      <div class="gnfc-modal-body">
+        <div class="user-table-wrapper assign-table-scroll">
+          <table class="user-table" style="min-width: 1260px;">
+            <thead>
+              <tr>
+                <th style="width: 60px;">Sr No</th>
+                <th style="width: 110px;">Plant</th>
+                <th style="width: 110px;">Area</th>
+                <th style="width: 110px;">Tag No</th>
+                <th style="width: 300px;">Job Description</th>
+                <th style="width: 90px;">Type</th>
+                <th style="width: 140px;">Pending Since</th>
+                <th style="width: 65px;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01</td>
+                <td>BOILER-3</td>
+                <td>ASH</td>
+                <td class=" color-blue">TAG-005</td>
+                <td>GBTV Actuator stroke calibration pending</td>
+                <td>DEFECT</td>
+                <td>25/03/2026</td>
+                <td class="user-table-center"><a href="pages/officer_logbook/plant_detail.html" class="assign-go-btn">Go <i class="ph-bold ph-arrow-right"></i></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button class="gnfc-modal-btn gnfc-modal-btn-secondary js-close-alert-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Nos. reviewed rpt of ISO/OHSAS/CPCB/PM Job -->
+  <div id="iso-reviewed-rpt-modal" class="gnfc-modal-overlay js-alert-modal">
+    <div class="gnfc-modal-shell--lg">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title">Nos. Reviewed Rpt of ISO / CPCB / PM Job</h2>
+        </div>
+        <button class="gnfc-modal-close js-close-alert-modal" aria-label="Close modal"><i class="ph ph-x"></i></button>
+      </div>
+      <div class="gnfc-modal-body">
+        <div class="user-table-wrapper assign-table-scroll">
+          <table class="user-table" style="min-width: 1260px;">
+            <thead>
+              <tr>
+                <th style="width: 60px;">Sr No</th>
+                <th style="width: 110px;">Category</th>
+                <th style="width: 110px;">Plant</th>
+                <th style="width: 110px;">Area</th>
+                <th style="width: 300px;">Report Title</th>
+                <th style="width: 110px;">Reviewed By</th>
+                <th style="width: 110px;">Date</th>
+                <th style="width: 65px;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01</td>
+                <td class=" color-blue">CPCB</td>
+                <td>BOILER-3</td>
+                <td>STACK</td>
+                <td>Monthly CEMS analyzer calibration report</td>
+                <td>ENG-01</td>
+                <td>27/03/2026</td>
+                <td class="user-table-center"><a href="pages/technician_logbook/all_report.html" class="assign-go-btn">Go <i class="ph-bold ph-arrow-right"></i></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button class="gnfc-modal-btn gnfc-modal-btn-secondary js-close-alert-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Nos. of JOB Planner Due job -->
+  <div id="job-planner-due-modal" class="gnfc-modal-overlay js-alert-modal">
+    <div class="gnfc-modal-shell--lg">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title">Nos. of JOB Planner Due Job</h2>
+        </div>
+        <button class="gnfc-modal-close js-close-alert-modal" aria-label="Close modal"><i class="ph ph-x"></i></button>
+      </div>
+      <div class="gnfc-modal-body">
+        <div class="user-table-wrapper assign-table-scroll">
+          <table class="user-table" style="min-width: 1260px;">
+            <thead>
+              <tr>
+                <th style="width: 60px;">Sr No</th>
+                <th style="width: 110px;">Plant</th>
+                <th style="width: 110px;">Area</th>
+                <th style="width: 110px;">Tag No</th>
+                <th style="width: 300px;">Planned Job</th>
+                <th style="width: 120px;">Frequency</th>
+                <th style="width: 90px;">Due Date</th>
+                <th style="width: 65px;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01</td>
+                <td>BOILER-2</td>
+                <td>ID FAN</td>
+                <td class=" color-blue">TAG-033</td>
+                <td>Vibration sensor health &amp; cable gland check</td>
+                <td>Monthly</td>
+                <td>28/03/2026</td>
+                <td class="user-table-center"><a href="pages/technician_logbook/plant_detail.html" class="assign-go-btn">Go <i class="ph-bold ph-arrow-right"></i></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button class="gnfc-modal-btn gnfc-modal-btn-secondary js-close-alert-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Nos. of S/D JOB list, Area wise -->
+  <div id="sd-job-list-modal" class="gnfc-modal-overlay js-alert-modal">
+    <div class="gnfc-modal-shell--lg">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title">Nos. of S/D JOB List (Area Wise)</h2>
+        </div>
+        <button class="gnfc-modal-close js-close-alert-modal" aria-label="Close modal"><i class="ph ph-x"></i></button>
+      </div>
+      <div class="gnfc-modal-body">
+        <div class="user-table-wrapper assign-table-scroll">
+          <table class="user-table" style="min-width: 1260px;">
+            <thead>
+              <tr>
+                <th style="width: 60px;">Sr No</th>
+                <th style="width: 110px;">Plant</th>
+                <th style="width: 110px;">Area</th>
+                <th style="width: 110px;">Tag No</th>
+                <th style="width: 320px;">Shutdown Job Description</th>
+                <th style="width: 100px;">Priority</th>
+                <th style="width: 130px;">Target S/D</th>
+                <th style="width: 65px;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01</td>
+                <td>BOILER-3</td>
+                <td>ASH</td>
+                <td class=" color-blue">TAG-005</td>
+                <td>Replace both GBTV actuator torque switches</td>
+                <td>High</td>
+                <td>Next S/D</td>
+                <td class="user-table-center"><a href="pages/technician_logbook/plant_detail.html" class="assign-go-btn">Go <i class="ph-bold ph-arrow-right"></i></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button class="gnfc-modal-btn gnfc-modal-btn-secondary js-close-alert-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Due Date Reached — Job Planner -->
+  <div id="job-planner-due-reached-modal" class="gnfc-modal-overlay js-alert-modal">
+    <div class="gnfc-modal-shell--lg">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title">Job Planner — Due Date Reached</h2>
+        </div>
+        <button class="gnfc-modal-close js-close-alert-modal" aria-label="Close modal"><i class="ph ph-x"></i></button>
+      </div>
+      <div class="gnfc-modal-body">
+        <div class="user-table-wrapper assign-table-scroll">
+          <table class="user-table" style="min-width: 1260px;">
+            <thead>
+              <tr>
+                <th style="width: 60px;">Sr</th>
+                <th style="width: 120px;">Tag No</th>
+                <th style="width: 360px;">Description</th>
+                <th style="width: 120px;">Due Date</th>
+                <th style="width: 90px;">Last Done</th>
+                <th style="width: 100px;">Freq (Days)</th>
+                <th style="width: 65px;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01</td>
+                <td class="user-table-bold color-blue">PT-104A</td>
+                <td>Header pressure transmitter zero &amp; span verification</td>
+                <td class="color-red">10/12/2026</td>
+                <td>11/09/2026</td>
+                <td>90</td>
+                <td class="user-table-center"><a href="pages/joblist/jobplaner.html" class="assign-go-btn">Go <i class="ph-bold ph-arrow-right"></i></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button class="gnfc-modal-btn gnfc-modal-btn-secondary js-close-alert-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Calibration Pending Checked -->
+  <div id="calibration-pending-checked-modal" class="gnfc-modal-overlay js-alert-modal">
+    <div class="gnfc-modal-shell--lg">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title">Calibration Pending Checked</h2>
+        </div>
+        <button class="gnfc-modal-close js-close-alert-modal" aria-label="Close modal"><i class="ph ph-x"></i></button>
+      </div>
+      <div class="gnfc-modal-body">
+        <div class="user-table-wrapper assign-table-scroll">
+          <table class="user-table" style="min-width: 1260px;">
+            <thead>
+              <tr>
+                <th style="width: 60px;">Sr</th>
+                <th style="width: 120px;">Tag No</th>
+                <th style="width: 130px;">PM Date</th>
+                <th style="width: 150px;">Tech Name</th>
+                <th style="width: 130px;">Checked By</th>
+                <th style="width: 140px;">Approved Date</th>
+                <th style="width: 90px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01</td>
+                <td class="color-blue ">FT-112</td>
+                <td class="color-red ">11/12/2026</td>
+                <td>BDR</td>
+                <td class=" color-red">Pending</td>
+                <td></td>
+                <td class="user-table-center"><a href="pages/iso/calibration_register/calibration_history.html" class="assign-go-btn">Go <i class="ph-bold ph-arrow-right"></i></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button class="gnfc-modal-btn gnfc-modal-btn-secondary js-close-alert-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. PM Details Pending Verify -->
+  <div id="pm-details-pending-verify-modal" class="gnfc-modal-overlay js-alert-modal">
+    <div class="gnfc-modal-shell--lg">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title">PM Details — Pending Verify</h2>
+        </div>
+        <button class="gnfc-modal-close js-close-alert-modal" aria-label="Close modal"><i class="ph ph-x"></i></button>
+      </div>
+      <div class="gnfc-modal-body">
+        <div class="user-table-wrapper assign-table-scroll">
+          <table class="user-table" style="min-width: 1260px;">
+            <thead>
+              <tr>
+                <th style="width: 60px;">Sr</th>
+                <th style="width: 110px;">Tag No</th>
+                <th style="width: 120px;">Job Date</th>
+                <th style="width: 120px;">Tech Name</th>
+                <th style="width: 110px;">Checked By</th>
+                <th style="width: 120px;">Checked Date</th>
+                <th style="width: 210px;">Tech Remark</th>
+                <th style="width: 210px;">Eng Remark</th>
+                <th style="width: 65px;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01</td>
+                <td class="user-table-bold color-blue">PT-201</td>
+                <td class="color-red">12/12/2026</td>
+                <td>KBD</td>
+                <td></td>
+                <td></td>
+                <td>Zero &amp; span checked OK</td>
+                <td>Awaiting engineer verification</td>
+                <td class="user-table-center"><a href="pages/plant/pmmaster/pm_detail_tx.html" class="assign-go-btn">Go <i class="ph-bold ph-arrow-right"></i></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button class="gnfc-modal-btn gnfc-modal-btn-secondary js-close-alert-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. Instrument Workshop — Due Date Reached -->
+  <div id="inst-ws-due-reached-modal" class="gnfc-modal-overlay js-alert-modal">
+    <div class="gnfc-modal-shell--lg">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title">Instrument Workshop — Due Date Reached</h2>
+        </div>
+        <button class="gnfc-modal-close js-close-alert-modal" aria-label="Close modal"><i class="ph ph-x"></i></button>
+      </div>
+      <div class="gnfc-modal-body">
+        <div class="user-table-wrapper assign-table-scroll">
+          <table class="user-table" style="min-width: 1260px;">
+            <thead>
+              <tr>
+                <th style="width: 60px;">No</th>
+                <th style="width: 200px;">Item</th>
+                <th style="width: 100px;">Plant</th>
+                <th style="width: 130px;">Inst C/N</th>
+                <th class="mrs-p-0" style="width: 120px;">
+                  <div class="table-header-stack">
+                    <div class="stack-top">Make</div>
+                    <div class="stack-bottom">Model No</div>
+                  </div>
+                </th>
+                <th style="width: 120px;">Sr No</th>
+                <th style="width: 130px;">Last Calibrated</th>
+                <th style="width: 110px;">Cal Due Date</th>
+                <th style="width: 200px;">Remark</th>
+                <th style="width: 70px;">By</th>
+                <th style="width: 100px;">Cal Report</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01</td>
+                <td>Multifunction Process Calibrator</td>
+                <td>INST W/S</td>
+                <td class="user-table-bold color-blue">INST/CAL/014</td>
+                <td class="mrs-p-0">
+                  <div class="table-cell-stack">
+                    <div class="stack-top">FLUKE</div>
+                    <div class="stack-bottom">754</div>
+                  </div>
+                </td>
+                <td>SN-4482190</td>
+                <td>10/12/2025</td>
+                <td class="color-red">10/12/2026</td>
+                <td>Due for external NABL calibration</td>
+                <td>BDR</td>
+                <td class="user-table-center"><a href="pages/Instrument_work_shop/test_equipment.html" class="assign-go-btn">Go <i class="ph-bold ph-arrow-right"></i></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button class="gnfc-modal-btn gnfc-modal-btn-secondary js-close-alert-modal">Close</button>
+      </div>
     </div>
   </div>
 
@@ -1231,60 +1272,77 @@
         if (e.key === 'Escape' && $('#pending-inspections-modal').hasClass('is-open')) {
           closePendingInspectionsModal();
         }
+        if (e.key === 'Escape' && $('#assigned-logbook-modal').hasClass('is-open')) {
+          closeAssignedLogbookModal();
+        }
       });
 
-      // Automatically show Change Password Modal for demo purposes
-      // $('#changePasswordModal').addClass('is-open');
-      // $('body').css('overflow', 'hidden');
+      // Assigned Logbook Modal (static HTML rows)
+      const assignCount = $('#assigned-logbook-tbody tr').length;
+      $('#assign-logbook-count').text(assignCount);
+      $('#btn-open-assign-logbook').toggleClass('welcome-action-btn--alert', assignCount > 0);
 
-      // Handle Password Change Submission
-      // $('#submitPasswordChangeBtn').on('click', function () {
-      //   const email = $('#new-email').val();
-      //   const pwd = $('#new-password').val();
-      //   const confirmPwd = $('#confirm-password').val();
-        
-      //   let isValid = true;
+      const closeAssignedLogbookModal = () => {
+        $('#assigned-logbook-modal').removeClass('is-open');
+        $('body').css('overflow', '');
+      };
 
-      //   if (!email) {
-      //     $('#email-error').show();
-      //     isValid = false;
-      //   } else {
-      //     $('#email-error').hide();
-      //   }
+      $('#btn-open-assign-logbook').on('click', function () {
+        $('#assigned-logbook-modal').addClass('is-open');
+        $('body').css('overflow', 'hidden');
+      });
 
-      //   if (!pwd) {
-      //     $('#pwd-error').show();
-      //     isValid = false;
-      //   } else {
-      //     $('#pwd-error').hide();
-      //   }
+      $('#close-assigned-logbook-modal, #btn-close-assigned-logbook-modal').on('click', closeAssignedLogbookModal);
 
-      //   if (!confirmPwd) {
-      //     $('#confirm-pwd-error').show().text('This field is required.');
-      //     isValid = false;
-      //   } else if (pwd && pwd !== confirmPwd) {
-      //     $('#confirm-pwd-error').show().text('Passwords do not match.');
-      //     isValid = false;
-      //   } else {
-      //     $('#confirm-pwd-error').hide();
-      //   }
+      $('#assigned-logbook-modal').on('click', function (e) {
+        if (e.target === this) {
+          closeAssignedLogbookModal();
+        }
+      });
 
-      //   if (!isValid) return;
-        
-      //   // Close modal and allow scroll
-      //   $('#changePasswordModal').removeClass('is-open');
-      //   $('body').css('overflow', '');
-        
-      //   // SweetAlert Confirmation
-      //   Swal.fire({
-      //     icon: 'success',
-      //     title: 'Success!',
-      //     text: 'Your password has been successfully changed.',
-      //     confirmButtonColor: '#2563eb',
-      //     background: getComputedStyle(document.documentElement).getPropertyValue('--app-panel') || '#181b1f',
-      //     color: getComputedStyle(document.documentElement).getPropertyValue('--app-text') || '#f1f5f9'
-      //   });
-      // });
+      // Generic handler for static HTML alert modals
+      $('[data-count-for]').each(function () {
+        const modalId = $(this).data('count-for');
+        const rowCount = $('#' + modalId + ' tbody tr').length;
+        $(this).text(rowCount);
+      });
+
+      $('[data-open-alert-modal]').on('click', function () {
+        const modalId = $(this).data('open-alert-modal');
+        $('#' + modalId).addClass('is-open');
+        $('body').css('overflow', 'hidden');
+      });
+
+      $(document).on('click', '.js-close-alert-modal', function () {
+        $(this).closest('.js-alert-modal').removeClass('is-open');
+        $('body').css('overflow', '');
+      });
+
+      $(document).on('click', '.js-submit-feedback-modal', function () {
+        const $modal = $(this).closest('.js-alert-modal');
+        $modal.removeClass('is-open');
+        $('body').css('overflow', '');
+        Swal.fire({
+          icon: 'success',
+          title: 'Submitted!',
+          text: 'Your feedback has been submitted successfully.',
+          confirmButtonColor: '#2563eb'
+        });
+      });
+
+      $('.js-alert-modal').on('click', function (e) {
+        if (e.target === this) {
+          $(this).removeClass('is-open');
+          $('body').css('overflow', '');
+        }
+      });
+
+      $(document).on('keydown', function (e) {
+        if (e.key === 'Escape' && $('.js-alert-modal.is-open').length) {
+          $('.js-alert-modal.is-open').removeClass('is-open');
+          $('body').css('overflow', '');
+        }
+      });
 
       // Handle Cancel Button Click
       $('#cancelPasswordChangeBtn').on('click', function () {
@@ -1319,7 +1377,7 @@
 
           <div class="col-span-12">
             <label for="new-password" class="gnfc-modal-label">New Password <span class="gnfc-req-star">*</span></label>
-            <div style="position: relative;">
+            <div class="relative">
               <input type="password" id="new-password" name="new-password" placeholder="••••••••" class="gnfc-modal-input" required>
             </div>
             <p id="pwd-error" class="gnfc-modal-error-msg">This field is required.</p>
@@ -1327,7 +1385,7 @@
 
           <div class="col-span-12">
             <label for="confirm-password" class="gnfc-modal-label">Confirm Password <span class="gnfc-req-star">*</span></label>
-            <div style="position: relative;">
+            <div class="relative">
               <input type="password" id="confirm-password" name="confirm-password" placeholder="••••••••" class="gnfc-modal-input" required>
             </div>
             <p id="confirm-pwd-error" class="gnfc-modal-error-msg">This field is required.</p>

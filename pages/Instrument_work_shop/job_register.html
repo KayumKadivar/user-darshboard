@@ -46,9 +46,7 @@
       <div id="results-screen" class="results-section">
         <div class="inws-results-header-bar">
           <div class="inws-results-header-info">
-            <p>FFDNO : OHSDM - INST - 5.2</p>
             <h2>Instrument Lab Job Register</h2>
-            <div id="selected-plant-tag" class="inws-meta-tag">PLANTCODE : BOILER</div>
           </div>
           
           <div class="inws-results-header-actions">
@@ -128,7 +126,7 @@
                 <td class="p-0">
                   <div class="inws-split-cell">
                     <div class="inws-split-top">12/05/2026</div>
-                    <div class="inws-split-bottom" style="font-weight: 700;">URGENT</div>
+                    <div class="inws-split-bottom fw-700">URGENT</div>
                   </div>
                 </td>
                 <td class="p-0">
@@ -156,7 +154,7 @@
                 <td class="p-0">
                   <div class="inws-split-cell">
                     <div class="inws-split-top">07/05/2026</div>
-                    <div class="inws-split-bottom" style="font-weight: 700;">URGENT</div>
+                    <div class="inws-split-bottom fw-700">URGENT</div>
                   </div>
                 </td>
                 <td class="p-0">
@@ -184,7 +182,7 @@
                 <td class="p-0">
                   <div class="inws-split-cell">
                     <div class="inws-split-top">07/05/2026</div>
-                    <div class="inws-split-bottom" style="font-weight: 700;">URGENT</div>
+                    <div class="inws-split-bottom fw-700">URGENT</div>
                   </div>
                 </td>
                 <td class="p-0">
@@ -439,7 +437,7 @@
 
   <!-- Add Job Modal -->
   <div id="add-job-modal" class="gnfc-modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="iso-gnfc-modal gnfc-modal-shell--xl" style="border: none; overflow: hidden; border-radius: 8px;">
+    <div class="iso-gnfc-modal gnfc-modal-shell--xl inst-modal-shell">
       <div class="gnfc-modal-header">
         <div>
           <h3 class="gnfc-modal-title">INSTRUMENT LAB JOB REGISTER</h3>
@@ -447,51 +445,27 @@
         </div>
         <button type="button" data-close-modal="add-job-modal" class="gnfc-modal-close"><i class="ph-bold ph-x text-lg"></i></button>
       </div>
-      <form id="add-job-form" style="margin: 0;">
-        <div class="gnfc-modal-body gnfc-modal-body--tight" style="overflow-y: auto; max-height: 70vh; padding: 20px;">
+      <form id="add-job-form" class="m-0px">
+        <div class="gnfc-modal-body gnfc-modal-body--tight inst-modal-body-scroll">
           <div class="form-grid grid-cols-12">
 
-            <!-- JOB NO -->
-            <div class="col-span-4">
-              <label class="gnfc-modal-label" for="add-jobno">JOB NO</label>
-              <input type="text" id="add-jobno" class="gnfc-modal-input" placeholder="e.g. 17129">
+            <!-- SERIAL NO -->
+            <div class="col-span-6">
+              <label class="gnfc-modal-label" for="add-serialno">SERIAL NO:</label>
+              <input type="text" id="add-serialno" class="gnfc-modal-input">
             </div>
 
             <!-- PLANT -->
-            <div class="col-span-4">
+            <div class="col-span-6">
               <label class="gnfc-modal-label" for="add-plant">PLANT</label>
               <input type="text" id="add-plant" class="gnfc-modal-input readonly-input" value="BOILER" readonly>
-            </div>
-
-            <!-- Entered By -->
-            <div class="col-span-4">
-              <label class="gnfc-modal-label" for="add-enteredby">Entered By</label>
-              <input type="text" id="add-enteredby" class="gnfc-modal-input" placeholder="e.g. TRC">
-            </div>
-
-            <!-- DATE -->
-            <div class="col-span-4">
-              <label class="gnfc-modal-label" for="add-date">DATE</label>
-              <input type="text" id="add-date" class="gnfc-modal-input" value="27/5/2026" required>
-            </div>
-
-            <!-- INST NAME -->
-            <div class="col-span-4">
-              <label class="gnfc-modal-label" for="add-instname">INST NAME</label>
-              <input type="text" id="add-instname" class="gnfc-modal-input" placeholder="e.g. Flame ignitor JB" required>
-            </div>
-
-            <!-- SERIAL NO -->
-            <div class="col-span-4">
-              <label class="gnfc-modal-label" for="add-serialno">SERIAL NO</label>
-              <input type="text" id="add-serialno" class="gnfc-modal-input" placeholder="e.g. 2">
             </div>
 
             <!-- TYPE -->
             <div class="col-span-6">
               <label class="gnfc-modal-label" for="add-type">TYPE</label>
               <select id="add-type" class="gnfc-modal-input inws-form-cell-input">
-                <option value="" selected>-</option>
+                <option value="" selected></option>
                 <option value="OTHER">OTHER</option>
                 <option value="DCS">DCS</option>
                 <option value="ESD">ESD</option>
@@ -509,70 +483,93 @@
               </select>
             </div>
 
-            <!-- SUBTYPE -->
+            <!-- SUB TYPE -->
             <div class="col-span-6">
-              <label class="gnfc-modal-label" for="add-subtype">SUBTYPE</label>
-              <input type="text" id="add-subtype" class="gnfc-modal-input" placeholder="e.g. Flame ignitor JB">
+              <label class="gnfc-modal-label" for="add-subtype">SUB TYPE</label>
+              <input type="text" id="add-subtype" class="gnfc-modal-input">
+            </div>
+
+            <!-- DATE -->
+            <div class="col-span-6">
+              <label class="gnfc-modal-label" for="add-date">DATE</label>
+              <input type="text" id="add-date" class="gnfc-modal-input" value="1/12/2026" required>
+            </div>
+
+            <!-- INST NAME -->
+            <div class="col-span-6">
+              <label class="gnfc-modal-label" for="add-instname">INST NAME</label>
+              <input type="text" id="add-instname" class="gnfc-modal-input" required>
             </div>
 
             <!-- DEFECT -->
-            <div class="col-span-12">
+            <div class="col-span-9">
               <label class="gnfc-modal-label" for="add-defect">DEFECT</label>
-              <input type="text" id="add-defect" class="gnfc-modal-input" placeholder="Specify instrument defect description" required>
+              <input type="text" id="add-defect" class="gnfc-modal-input" required>
+            </div>
+
+            <!-- Select Priority -->
+            <div class="col-span-3">
+              <label class="gnfc-modal-label" for="add-priority">Select Priority</label>
+              <select id="add-priority" class="gnfc-modal-input inws-form-cell-input">
+                <option value="NORMAL" selected>NORMAL</option>
+                <option value="URGENT">URGENT</option>
+              </select>
             </div>
 
             <!-- TO BE FILLED BY INST LAB SECTION HEADER -->
-            <div class="col-span-12" style="background: var(--app-panel-alt); border: 1px solid var(--gnfc-modal-shell-border); border-radius: 4px; padding: 6px 12px; font-weight: 700; text-align: center; font-size: 12px; color: var(--typo-primary); text-transform: uppercase; margin-top: 10px; margin-bottom: 10px; letter-spacing: 0.05em;">
+            <div class="col-span-12 inst-modal-section-header">
               TO BE FILLED BY INST LAB
             </div>
 
             <!-- TECH -->
             <div class="col-span-6">
               <label class="gnfc-modal-label" for="add-tech">TECH</label>
-              <input type="text" id="add-tech" class="gnfc-modal-input" placeholder="e.g. ALD" required>
+              <input type="text" id="add-tech" class="gnfc-modal-input" required>
             </div>
 
             <!-- COMPLETED ON -->
             <div class="col-span-6">
               <label class="gnfc-modal-label" for="add-completed">COMPLETED ON</label>
-              <input type="text" id="add-completed" class="gnfc-modal-input" placeholder="e.g. 13/05/2026">
+              <input type="text" id="add-completed" class="gnfc-modal-input">
             </div>
 
             <!-- STATUS -->
             <div class="col-span-6">
               <label class="gnfc-modal-label" for="add-status">STATUS</label>
-              <input type="text" id="add-status" class="gnfc-modal-input" placeholder="e.g. OVER" required>
+              <input type="text" id="add-status" class="gnfc-modal-input" required>
             </div>
 
             <!-- DELIVERED BY -->
             <div class="col-span-6">
               <label class="gnfc-modal-label" for="add-delivered">DELIVERED BY</label>
-              <input type="text" id="add-delivered" class="gnfc-modal-input" placeholder="e.g. ARP">
+              <input type="text" id="add-delivered" class="gnfc-modal-input">
             </div>
 
             <!-- REMARK -->
             <div class="col-span-12">
               <label class="gnfc-modal-label" for="add-remark">REMARK</label>
-              <input type="text" id="add-remark" class="gnfc-modal-input" placeholder="Optional remark">
+              <textarea id="add-remark" class="gnfc-modal-input inws-textarea-min-80"></textarea>
             </div>
 
           </div>
         </div>
 
         <div class="gnfc-modal-footer">
-          <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-            <!-- Left side Totals -->
-            <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--typo-primary);">
-              <span>Total Record</span>
-              <input type="text" class="gnfc-modal-input" style="width: 40px; height: 32px; padding: 2px 4px; text-align: center; font-weight: 700;" value="1">
-              <span>/</span>
-              <input type="text" class="gnfc-modal-input" style="width: 40px; height: 32px; padding: 2px 4px; text-align: center; font-weight: 700;" value="11">
+          <div class="inst-modal-footer-row">
+            <!-- Left side Delete & Totals -->
+            <div class="flex items-center gap-12px">
+              <button type="button" id="btn-delete-job" class="gnfc-modal-btn m-0px inst-hidden" style="background-color: #ef4444; color: white; border: none;">Delete</button>
+              <div class="inst-modal-record-counter">
+                <span>Total Record</span>
+                <input type="text" class="gnfc-modal-input inst-modal-counter-input" value="1">
+                <span>/</span>
+                <input type="text" class="gnfc-modal-input inst-modal-counter-input" value="11">
+              </div>
             </div>
             <!-- Right side buttons -->
-            <div style="display: flex; gap: 8px;">
-              <button type="button" id="btn-delete-job" class="gnfc-modal-btn iso-gnfc-modal-1" style="margin: 0; display: none;">Delete</button>
-              <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary" style="margin: 0;">Save</button>
-              <button type="button" data-close-modal="add-job-modal" class="gnfc-modal-btn gnfc-modal-btn-secondary" style="margin: 0;">Cancel</button>
+            <div class="flex gap-8px">
+              <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary m-0px">Save</button>
+              <button type="button" data-close-modal="add-job-modal" class="gnfc-modal-btn gnfc-modal-btn-secondary m-0px">Cancel</button>
             </div>
           </div>
         </div>
