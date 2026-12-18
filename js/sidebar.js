@@ -55,7 +55,7 @@ $(function () {
           <span class="sidebar-text">Job List</span>
         </a>
 
-        <a href="#" class="sidebar-link" data-id="utility">
+        <a href="${basePath}pages/utility/utility.html" class="sidebar-link" data-id="utility">
           <i class="ph ph-bold ph-lightning"></i>
           <span class="sidebar-text">Utility</span>
         </a>
@@ -66,7 +66,7 @@ $(function () {
         </a>
 
            <!-- Plants -->
-        <a href="#" class="sidebar-link" data-id="spp">
+        <a href="${basePath}pages/spp/spp.html" class="sidebar-link" data-id="spp">
           <i class="ph ph-bold ph-plant"></i>
           <span class="sidebar-text">SPP</span>
         </a>

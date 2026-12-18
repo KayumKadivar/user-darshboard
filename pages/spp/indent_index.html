@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indent Index | GNFC Instrument Department</title>
+
+  <link rel="stylesheet" href="../../css/phosphor.css">
+  <link rel="stylesheet" href="../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/pages/style.css">
+  <link rel="stylesheet" href="../../css/modal-ui.css">
+  <link rel="stylesheet" href="spp.css">
+
+  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/theme-control.js"></script>
+  <script src="../../js/sidebar.js" defer></script>
+  <script src="../../js/header.js" defer></script>
+  <!-- Edit SAP PR NO and TRACKING NO Modal (for '>' button) -->
+  <div id="edit-pr-modal" class="gnfc-modal-overlay">
+    <div class="gnfc-modal-shell--medium">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title">Edit SAP PR NO and TRACKING NO</h2>
+          <p class="gnfc-modal-subtitle">Plant: <strong id="edit-modal-plant">BOILER</strong></p>
+        </div>
+        <button type="button" id="close-edit-modal" class="gnfc-modal-close" aria-label="Close">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+
+      <form id="edit-pr-form">
+        <div class="gnfc-modal-body gnfc-modal-body--tight flex flex-col gap-14px">
+          <div class="flex justify-between gap-12px">
+            <div style="font-size: 0.85rem; color: var(--typo-secondary);">Description : <strong id="edit-modal-desc" style="color: var(--app-text-strong);"></strong></div>
+            <div style="font-size: 0.85rem; color: var(--typo-secondary);">Date : <strong id="edit-modal-date" style="color: var(--app-text-strong);"></strong></div>
+          </div>
+
+          <div class="form-grid grid-cols-12 gap-12px">
+            <div class="col-span-6">
+              <label class="gnfc-modal-label text-none">SCHEME</label>
+              <input type="text" id="edit-modal-scheme" class="gnfc-modal-input" value="NO">
+            </div>
+            <div class="col-span-6">
+              <label class="gnfc-modal-label text-none">SCHEME NO</label>
+              <input type="text" id="edit-modal-scheme-no" class="gnfc-modal-input">
+            </div>
+            <div class="col-span-6">
+              <label class="gnfc-modal-label text-none">SAP PR NO</label>
+              <input type="text" id="edit-modal-pr-no" class="gnfc-modal-input" required>
+            </div>
+            <div class="col-span-6">
+              <label class="gnfc-modal-label text-none">TRACKING NO</label>
+              <div class="grid grid-cols-3 gap-6px">
+                <input type="text" class="gnfc-modal-input" value="IN" readonly>
+                <input type="text" id="edit-modal-track-code" class="gnfc-modal-input" value="BL26">
+                <input type="text" id="edit-modal-track-num" class="gnfc-modal-input" value="3773">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gnfc-modal-footer">
+          <button type="button" id="cancel-edit-modal" class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+          <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    window.activePage = 'spp';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="Indent Index" data-back="spp.html"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="spp-page-content">
+
+        <!-- Header & Year Controls -->
+        <section class="spp-hero">
+          <div>
+            <h1 class="spp-hero-title">Indent Index</h1>
+            <p class="spp-hero-subtitle">Plant: <strong id="indent-plant-name" style="color: var(--typo-blue);">BOILER</strong></p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <div style="display: inline-flex; align-items: center; gap: 6px; background: var(--app-panel-alt); border: 1px solid var(--app-border); border-radius: 10px; padding: 4px 6px;">
+              <button type="button" id="indent-prev-year" class="spp-action-pill" style="border: none; padding: 6px 10px;" title="Previous Year">
+                <i class="ph-bold ph-caret-left"></i>
+              </button>
+              <select id="indent-year-select" style="padding: 6px 10px; border-radius: 6px; border: 1px solid var(--app-border); background: var(--app-panel); color: var(--app-text-strong); font-weight: 600; font-size: 0.85rem; cursor: pointer;">
+                <option value="2020">2020</option>
+                <option value="2021">2021</option>
+                <option value="2022">2022</option>
+                <option value="2023">2023</option>
+                <option value="2024">2024</option>
+                <option value="2025">2025</option>
+                <option value="2026" selected>2026</option>
+                <option value="2027">2027</option>
+              </select>
+              <button type="button" id="indent-next-year" class="spp-action-pill" style="border: none; padding: 6px 10px;" title="Next Year">
+                <i class="ph-bold ph-caret-right"></i>
+              </button>
+            </div>
+            <a href="spp.html" class="spp-action-pill">
+              <i class="ph-bold ph-house"></i>
+              <span>SPP Home</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Quick Action Strip -->
+        <nav class="spp-action-strip" aria-label="Indent Actions">
+          <a href="new_indent.html" class="spp-action-pill"><i class="ph-bold ph-file-plus"></i><span>New Indent</span></a>
+          <a href="#closed-files" class="spp-action-pill"><i class="ph-bold ph-lock-simple"></i><span>Closed Files</span></a>
+          <a href="#spec-formats" class="spp-action-pill"><i class="ph-bold ph-file-text"></i><span>Spec Formats</span></a>
+          <a href="#indent-progress" class="spp-action-pill"><i class="ph-bold ph-chart-line-up"></i><span>Indent Progress</span></a>
+          <a href="#po-progress" class="spp-action-pill"><i class="ph-bold ph-truck"></i><span>PO Progress</span></a>
+          <a href="#mail" class="spp-action-pill"><i class="ph-bold ph-envelope"></i><span>Mail</span></a>
+        </nav>
+
+        <!-- Indent Index Table -->
+        <div style="overflow-x: auto;">
+          <table class="user-table">
+            <thead>
+              <tr>
+                <th>Sr</th>
+                <th>Date</th>
+                <th>By</th>
+                <th>SAP PR</th>
+                <th>Description</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>01/12</td>
+                <td>User A</td>
+                <td><button type="button" class="btn-add-sap-pr" data-desc="Sample Indent Item 1" data-date="01/12/2026" style="background: none; border: none; color: var(--typo-blue); font-weight: 600; cursor: pointer; text-decoration: underline;">Add</button></td>
+                <td>Sample Indent Item 1 — Spare Parts</td>
+                <td style="white-space: nowrap;">
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Procurement Detail"><i class="ph-bold ph-file-text"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Progress"><i class="ph-bold ph-chart-line-up"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Edit Indent"><i class="ph-bold ph-pencil-simple"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Bill Of Material" onclick="window.location.href='indent_bom.html'"><i class="ph-bold ph-list-bullets"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Specifications (Attachments)" onclick="window.location.href='indent_specs.html'"><i class="ph-bold ph-paperclip"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Internal Correspondence" onclick="window.location.href='indent_specs.html?title=Internal%20Correspondence'"><i class="ph-bold ph-envelope-simple"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="External Correspondence" onclick="window.location.href='indent_specs.html?title=External%20Correspondence'"><i class="ph-bold ph-paper-plane-tilt"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="PO Detail"><i class="ph-bold ph-receipt"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Info"><i class="ph-bold ph-info"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>02/12</td>
+                <td>User B</td>
+                <td><button type="button" class="btn-add-sap-pr" data-desc="Sample Indent Item 2" data-date="02/12/2026" style="background: none; border: none; color: var(--typo-blue); font-weight: 600; cursor: pointer; text-decoration: underline;">Add</button></td>
+                <td>Sample Indent Item 2 — Analyzer Spares</td>
+                <td style="white-space: nowrap;">
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Procurement Detail"><i class="ph-bold ph-file-text"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Progress"><i class="ph-bold ph-chart-line-up"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Edit Indent"><i class="ph-bold ph-pencil-simple"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Bill Of Material" onclick="window.location.href='indent_bom.html'"><i class="ph-bold ph-list-bullets"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Specifications (Attachments)" onclick="window.location.href='indent_specs.html'"><i class="ph-bold ph-paperclip"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Internal Correspondence" onclick="window.location.href='indent_specs.html?title=Internal%20Correspondence'"><i class="ph-bold ph-envelope-simple"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="External Correspondence" onclick="window.location.href='indent_specs.html?title=External%20Correspondence'"><i class="ph-bold ph-paper-plane-tilt"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="PO Detail"><i class="ph-bold ph-receipt"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Info"><i class="ph-bold ph-info"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>25/11</td>
+                <td>User C</td>
+                <td><button type="button" class="btn-edit-sap-pr" style="background: none; border: none; color: var(--typo-blue); font-weight: 700; cursor: pointer; margin-right: 4px;" title="Edit SAP PR NO and TRACKING NO">&gt;</button>PR-00001</td>
+                <td>Sample Indent Item 3 — Network Converter</td>
+                <td style="white-space: nowrap;">
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Procurement Detail"><i class="ph-bold ph-file-text"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Progress"><i class="ph-bold ph-chart-line-up"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Edit Indent"><i class="ph-bold ph-pencil-simple"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Bill Of Material (Print Preview)" onclick="window.location.href='bom_print_preview.html'"><i class="ph-bold ph-file-magnifying-glass" style="color: var(--typo-blue);"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Specifications (Attachments)" onclick="window.location.href='indent_specs.html'"><i class="ph-bold ph-paperclip"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Internal Correspondence" onclick="window.location.href='indent_specs.html?title=Internal%20Correspondence'"><i class="ph-bold ph-envelope-simple"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="External Correspondence" onclick="window.location.href='indent_specs.html?title=External%20Correspondence'"><i class="ph-bold ph-paper-plane-tilt"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="PO Detail"><i class="ph-bold ph-receipt"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Info"><i class="ph-bold ph-info"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>24/11</td>
+                <td>User A</td>
+                <td><button type="button" class="btn-add-sap-pr" data-desc="Sample Indent Item 4" data-date="24/11/2026" style="background: none; border: none; color: var(--typo-blue); font-weight: 600; cursor: pointer; text-decoration: underline;">Add</button></td>
+                <td>Sample Indent Item 4 — Control Valve Kit</td>
+                <td style="white-space: nowrap;">
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Procurement Detail"><i class="ph-bold ph-file-text"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Progress"><i class="ph-bold ph-chart-line-up"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Edit Indent"><i class="ph-bold ph-pencil-simple"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Bill Of Material" onclick="window.location.href='indent_bom.html'"><i class="ph-bold ph-list-bullets"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Specifications (Attachments)" onclick="window.location.href='indent_specs.html'"><i class="ph-bold ph-paperclip"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Internal Correspondence" onclick="window.location.href='indent_specs.html?title=Internal%20Correspondence'"><i class="ph-bold ph-envelope-simple"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="External Correspondence" onclick="window.location.href='indent_specs.html?title=External%20Correspondence'"><i class="ph-bold ph-paper-plane-tilt"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="PO Detail"><i class="ph-bold ph-receipt"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Info"><i class="ph-bold ph-info"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>17/11</td>
+                <td>User A</td>
+                <td><button type="button" class="btn-add-sap-pr" data-desc="Sample Indent Item 5" data-date="17/11/2026" style="background: none; border: none; color: var(--typo-blue); font-weight: 600; cursor: pointer; text-decoration: underline;">Add</button></td>
+                <td>Sample Indent Item 5 — Actuator Assembly</td>
+                <td style="white-space: nowrap;">
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Procurement Detail"><i class="ph-bold ph-file-text"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Progress"><i class="ph-bold ph-chart-line-up"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Edit Indent"><i class="ph-bold ph-pencil-simple"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Bill Of Material" onclick="window.location.href='indent_bom.html'"><i class="ph-bold ph-list-bullets"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Specifications (Attachments)" onclick="window.location.href='indent_specs.html'"><i class="ph-bold ph-paperclip"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Internal Correspondence" onclick="window.location.href='indent_specs.html?title=Internal%20Correspondence'"><i class="ph-bold ph-envelope-simple"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="External Correspondence" onclick="window.location.href='indent_specs.html?title=External%20Correspondence'"><i class="ph-bold ph-paper-plane-tilt"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="PO Detail"><i class="ph-bold ph-receipt"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Info"><i class="ph-bold ph-info"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>14/11</td>
+                <td>User B</td>
+                <td><button type="button" class="btn-edit-sap-pr" style="background: none; border: none; color: var(--typo-blue); font-weight: 700; cursor: pointer; margin-right: 4px;" title="Edit SAP PR NO and TRACKING NO">&gt;</button>PR-00002</td>
+                <td>Sample Indent Item 6 — Pneumatic Cylinder</td>
+                <td style="white-space: nowrap;">
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Procurement Detail"><i class="ph-bold ph-file-text"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Progress"><i class="ph-bold ph-chart-line-up"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Edit Indent"><i class="ph-bold ph-pencil-simple"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Bill Of Material (Print Preview)" onclick="window.location.href='bom_print_preview.html'"><i class="ph-bold ph-file-magnifying-glass" style="color: var(--typo-blue);"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Specifications (Attachments)" onclick="window.location.href='indent_specs.html'"><i class="ph-bold ph-paperclip"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Internal Correspondence" onclick="window.location.href='indent_specs.html?title=Internal%20Correspondence'"><i class="ph-bold ph-envelope-simple"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="External Correspondence" onclick="window.location.href='indent_specs.html?title=External%20Correspondence'"><i class="ph-bold ph-paper-plane-tilt"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="PO Detail"><i class="ph-bold ph-receipt"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Info"><i class="ph-bold ph-info"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td>13/11</td>
+                <td>User C</td>
+                <td><button type="button" class="btn-edit-sap-pr" style="background: none; border: none; color: var(--typo-blue); font-weight: 700; cursor: pointer; margin-right: 4px;" title="Edit SAP PR NO and TRACKING NO">&gt;</button>PR-00003</td>
+                <td>Sample Indent Item 7 — Display Adapter</td>
+                <td style="white-space: nowrap;">
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Procurement Detail"><i class="ph-bold ph-file-text"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Progress"><i class="ph-bold ph-chart-line-up"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Edit Indent"><i class="ph-bold ph-pencil-simple"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Bill Of Material (Print Preview)" onclick="window.location.href='bom_print_preview.html'"><i class="ph-bold ph-file-magnifying-glass" style="color: var(--typo-blue);"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Specifications (Attachments)" onclick="window.location.href='indent_specs.html'"><i class="ph-bold ph-paperclip"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Internal Correspondence" onclick="window.location.href='indent_specs.html?title=Internal%20Correspondence'"><i class="ph-bold ph-envelope-simple"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="External Correspondence" onclick="window.location.href='indent_specs.html?title=External%20Correspondence'"><i class="ph-bold ph-paper-plane-tilt"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="PO Detail"><i class="ph-bold ph-receipt"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Info"><i class="ph-bold ph-info"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td>03/11</td>
+                <td>User A</td>
+                <td><button type="button" class="btn-add-sap-pr" data-desc="Sample Indent Item 8" data-date="03/11/2026" style="background: none; border: none; color: var(--typo-blue); font-weight: 600; cursor: pointer; text-decoration: underline;">Add</button></td>
+                <td>Sample Indent Item 8 — Workstation Storage</td>
+                <td style="white-space: nowrap;">
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Procurement Detail"><i class="ph-bold ph-file-text"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Progress"><i class="ph-bold ph-chart-line-up"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Edit Indent"><i class="ph-bold ph-pencil-simple"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Bill Of Material" onclick="window.location.href='indent_bom.html'"><i class="ph-bold ph-list-bullets"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Specifications (Attachments)" onclick="window.location.href='indent_specs.html'"><i class="ph-bold ph-paperclip"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Internal Correspondence" onclick="window.location.href='indent_specs.html?title=Internal%20Correspondence'"><i class="ph-bold ph-envelope-simple"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="External Correspondence" onclick="window.location.href='indent_specs.html?title=External%20Correspondence'"><i class="ph-bold ph-paper-plane-tilt"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="PO Detail"><i class="ph-bold ph-receipt"></i></button>
+                  <button type="button" class="spp-action-pill" style="padding: 4px 7px;" title="Indent Info"><i class="ph-bold ph-info"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Add SAP PR / Edit Indent Modal -->
+  <div id="sap-pr-modal" class="gnfc-modal-overlay">
+    <div class="gnfc-modal-shell gnfc-modal-shell--wide">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title">Indent Request</h2>
+          <p class="gnfc-modal-subtitle">Plant: <strong id="sap-modal-plant">BOILER</strong></p>
+        </div>
+        <button type="button" id="close-sap-modal" class="gnfc-modal-close" aria-label="Close">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+
+      <form id="sap-pr-form">
+        <div class="gnfc-modal-body gnfc-modal-body--tight flex flex-col gap-14px">
+          <div class="flex justify-between gap-12px">
+            <div style="font-size: 0.85rem; color: var(--typo-secondary);">Description : <strong id="sap-modal-desc" style="color: var(--app-text-strong);"></strong></div>
+            <div style="font-size: 0.85rem; color: var(--typo-secondary);">Date : <strong id="sap-modal-date" style="color: var(--app-text-strong);"></strong></div>
+          </div>
+
+          <div class="form-grid grid-cols-12 gap-12px">
+            <div class="col-span-2">
+              <label class="gnfc-modal-label text-none">SCHEME</label>
+              <input type="text" id="sap-modal-scheme" class="gnfc-modal-input" value="NO">
+            </div>
+            <div class="col-span-3">
+              <label class="gnfc-modal-label text-none">SCHEME NO</label>
+              <input type="text" id="sap-modal-scheme-no" class="gnfc-modal-input">
+            </div>
+            <div class="col-span-3">
+              <label class="gnfc-modal-label text-none">SAP PR NO</label>
+              <input type="text" id="sap-modal-pr-no" class="gnfc-modal-input" required>
+            </div>
+            <div class="col-span-4">
+              <label class="gnfc-modal-label text-none">TRACKING NO</label>
+              <div class="grid grid-cols-3 gap-6px">
+                <input type="text" class="gnfc-modal-input" value="IN" readonly>
+                <input type="text" class="gnfc-modal-input" value="BL26">
+                <input type="text" class="gnfc-modal-input">
+              </div>
+            </div>
+          </div>
+
+          <div id="sap-close-section" class="flex items-end gap-12px pt-8px border-t">
+            <button type="button" id="btn-close-file" class="gnfc-modal-btn gnfc-modal-btn-danger">Closed</button>
+            <div class="flex-1">
+              <label class="gnfc-modal-label text-none" for="sap-close-reason">File close Reason (Min 6 char):</label>
+              <input type="text" id="sap-close-reason" class="gnfc-modal-input" minlength="6">
+            </div>
+          </div>
+        </div>
+
+        <div class="gnfc-modal-footer">
+          <button type="button" id="cancel-sap-modal" class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+          <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit SAP PR NO and TRACKING NO Modal (for '>' button) -->
+  <div id="edit-pr-modal" class="gnfc-modal-overlay">
+    <div class="gnfc-modal-shell">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title">Edit SAP PR NO and TRACKING NO</h2>
+          <p class="gnfc-modal-subtitle">Plant: <strong id="edit-modal-plant">BOILER</strong></p>
+        </div>
+        <button type="button" id="close-edit-modal" class="gnfc-modal-close" aria-label="Close">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+
+      <form id="edit-pr-form">
+        <div class="gnfc-modal-body gnfc-modal-body--tight flex flex-col gap-14px">
+          <div class="flex justify-between gap-12px">
+            <div style="font-size: 0.85rem; color: var(--typo-secondary);">Description : <strong id="edit-modal-desc" style="color: var(--app-text-strong);"></strong></div>
+            <div style="font-size: 0.85rem; color: var(--typo-secondary);">Date : <strong id="edit-modal-date" style="color: var(--app-text-strong);"></strong></div>
+          </div>
+
+          <div class="form-grid grid-cols-12 gap-12px">
+            <div class="col-span-6">
+              <label class="gnfc-modal-label text-none">SCHEME</label>
+              <input type="text" id="edit-modal-scheme" class="gnfc-modal-input" value="NO">
+            </div>
+            <div class="col-span-6">
+              <label class="gnfc-modal-label text-none">SCHEME NO</label>
+              <input type="text" id="edit-modal-scheme-no" class="gnfc-modal-input">
+            </div>
+            <div class="col-span-3">
+              <label class="gnfc-modal-label text-none">SAP PR NO</label>
+              <input type="text" id="edit-modal-pr-no" class="gnfc-modal-input" required>
+            </div>
+            <div class="col-span-4">
+              <label class="gnfc-modal-label text-none">TRACKING NO</label>
+              <div class="grid grid-cols-3 gap-6px">
+                <input type="text" class="gnfc-modal-input" value="IN" readonly>
+                <input type="text" id="edit-modal-track-code" class="gnfc-modal-input" value="BL26">
+                <input type="text" id="edit-modal-track-num" class="gnfc-modal-input" value="3773">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gnfc-modal-footer">
+          <button type="button" id="cancel-edit-modal" class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+          <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const plant = params.get('plant');
+      if (plant) {
+        document.getElementById('indent-plant-name').textContent = plant;
+        document.getElementById('sap-modal-plant').textContent = plant;
+        document.getElementById('edit-modal-plant').textContent = plant;
+      }
+
+      const yearSelect = document.getElementById('indent-year-select');
+      document.getElementById('indent-prev-year').addEventListener('click', function () {
+        const y = parseInt(yearSelect.value, 10) - 1;
+        if (yearSelect.querySelector('option[value="' + y + '"]')) yearSelect.value = y;
+      });
+      document.getElementById('indent-next-year').addEventListener('click', function () {
+        const y = parseInt(yearSelect.value, 10) + 1;
+        if (yearSelect.querySelector('option[value="' + y + '"]')) yearSelect.value = y;
+      });
+
+      const modal = document.getElementById('sap-pr-modal');
+      let activeCell = null;
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        activeCell = null;
+      }
+
+      const closeSection = document.getElementById('sap-close-section');
+
+      document.querySelectorAll('.btn-add-sap-pr').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const row = btn.closest('tr');
+          activeCell = btn.closest('td');
+          const desc = row.children[4].textContent.trim();
+          const date = row.children[1].textContent.trim() + '/2026';
+          document.getElementById('sap-modal-desc').textContent = desc;
+          document.getElementById('sap-modal-date').textContent = date;
+          document.getElementById('sap-modal-pr-no').value = '';
+          closeSection.style.display = 'flex';
+          modal.classList.add('is-open');
+        });
+      });
+
+      const editModal = document.getElementById('edit-pr-modal');
+      let activeEditCell = null;
+
+      function closeEditModal() {
+        editModal.classList.remove('is-open');
+        activeEditCell = null;
+      }
+
+      document.querySelectorAll('.btn-edit-sap-pr').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const row = btn.closest('tr');
+          activeEditCell = btn.closest('td');
+          const desc = row.children[4].textContent.trim();
+          const date = row.children[1].textContent.trim() + '/2026';
+          const prVal = activeEditCell.textContent.replace('>', '').trim();
+          document.getElementById('edit-modal-desc').textContent = desc;
+          document.getElementById('edit-modal-date').textContent = date;
+          document.getElementById('edit-modal-pr-no').value = prVal;
+          editModal.classList.add('is-open');
+        });
+      });
+
+      document.getElementById('close-edit-modal').addEventListener('click', closeEditModal);
+      document.getElementById('cancel-edit-modal').addEventListener('click', closeEditModal);
+      editModal.addEventListener('click', function (e) {
+        if (e.target === editModal) closeEditModal();
+      });
+
+      document.getElementById('edit-pr-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const prVal = document.getElementById('edit-modal-pr-no').value.trim();
+        if (activeEditCell && prVal) {
+          const arrowBtn = activeEditCell.querySelector('.btn-edit-sap-pr');
+          activeEditCell.innerHTML = '';
+          if (arrowBtn) activeEditCell.appendChild(arrowBtn);
+          activeEditCell.appendChild(document.createTextNode(prVal));
+        }
+        closeEditModal();
+      });
+
+      document.getElementById('close-sap-modal').addEventListener('click', closeModal);
+      document.getElementById('cancel-sap-modal').addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      document.getElementById('sap-pr-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const prVal = document.getElementById('sap-modal-pr-no').value.trim();
+        if (activeCell && prVal) {
+          activeCell.textContent = prVal;
+        }
+        closeModal();
+      });
+    })();
+  </script>
+</body>
+
+</html>

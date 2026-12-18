@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly OT Report | GNFC Instrument Web World</title>
+
+  <link rel="stylesheet" href="../../css/phosphor.css">
+  <link rel="stylesheet" href="../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/pages/style.css">
+  <link rel="stylesheet" href="utility.css">
+
+  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/theme-control.js"></script>
+  <script src="../../js/sidebar.js" defer></script>
+  <script src="../../js/header.js" defer></script>
+  <script>
+    window.activePage = 'utility';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="Monthly OT Report" data-back="utility.html"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="utility-page-content">
+
+        <!-- OT Report Header -->
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-bottom: 14px; border-bottom: 2px solid var(--app-border);">
+          <div>
+            <h1 style="margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--typo-blue);">MONTHLY OT REPORT</h1>
+          </div>
+          <div style="display: inline-flex; align-items: center; gap: 6px; background: var(--app-panel); border: 1px solid var(--app-border); border-radius: 10px; padding: 4px 6px;">
+            <button type="button" id="ot-prev-month" class="utility-quick-btn" style="border: none; padding: 6px 10px;" title="Previous Month">
+              <i class="ph-bold ph-caret-left"></i>
+            </button>
+            <select id="ot-month-select" style="padding: 6px 8px; border-radius: 6px; border: 1px solid var(--app-border); background: var(--app-panel-alt); color: var(--app-text-strong); font-weight: 600; font-size: 0.85rem; cursor: pointer;">
+              <option value="0">JAN</option><option value="1">FEB</option><option value="2">MAR</option>
+              <option value="3">APR</option><option value="4">MAY</option><option value="5">JUN</option>
+              <option value="6">JUL</option><option value="7">AUG</option><option value="8">SEP</option>
+              <option value="9">OCT</option><option value="10">NOV</option><option value="11" selected>DEC</option>
+            </select>
+            <select id="ot-year-select" style="padding: 6px 8px; border-radius: 6px; border: 1px solid var(--app-border); background: var(--app-panel-alt); color: var(--app-text-strong); font-weight: 600; font-size: 0.85rem; cursor: pointer;">
+              <option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option>
+              <option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option>
+              <option value="2026" selected>2026</option><option value="2027">2027</option>
+            </select>
+            <button type="button" id="ot-next-month" class="utility-quick-btn" style="border: none; padding: 6px 10px;" title="Next Month">
+              <i class="ph-bold ph-caret-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 1. Technician's OT Detail -->
+        <section style="display: flex; flex-direction: column; gap: 10px;">
+          <h2 style="margin: 0; font-size: 1rem; font-weight: 700; color: var(--typo-blue);">Technician's OT Detail</h2>
+          <div style="overflow-x: auto;">
+            <table class="user-table">
+              <thead>
+                <tr>
+                  <th>Sr</th>
+                  <th>Plant</th>
+                  <th>Total OT</th>
+                  <th>Reason</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="4" style="font-weight: 600; color: var(--typo-secondary);">Total: 0:0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 2. Officer's OT Detail -->
+        <section style="display: flex; flex-direction: column; gap: 10px;">
+          <h2 style="margin: 0; font-size: 1rem; font-weight: 700; color: var(--typo-blue);">Officer's OT Detail</h2>
+          <div style="overflow-x: auto;">
+            <table class="user-table">
+              <thead>
+                <tr>
+                  <th>Sr</th>
+                  <th>Plant</th>
+                  <th>Total OT</th>
+                  <th>Reason</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="4" style="font-weight: 600; color: var(--typo-secondary);">Total: 0:0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. Manager and Above OT Detail -->
+        <section style="display: flex; flex-direction: column; gap: 10px;">
+          <h2 style="margin: 0; font-size: 1rem; font-weight: 700; color: var(--typo-blue);">Manager and Above OT Detail</h2>
+          <div style="overflow-x: auto;">
+            <table class="user-table">
+              <thead>
+                <tr>
+                  <th>Sr</th>
+                  <th>Name</th>
+                  <th>Total OT</th>
+                  <th>Reason</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="4" style="font-weight: 600; color: var(--typo-secondary);">Total: 0:0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Grand Total -->
+        <div style="font-size: 0.95rem; font-weight: 700; color: var(--app-text-strong); padding-top: 6px; border-top: 1px solid var(--app-border);">
+          Total: 0:0
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const monthSelect = document.getElementById('ot-month-select');
+      const yearSelect = document.getElementById('ot-year-select');
+
+      document.getElementById('ot-prev-month').addEventListener('click', function () {
+        let m = parseInt(monthSelect.value, 10) - 1;
+        let y = parseInt(yearSelect.value, 10);
+        if (m < 0) { m = 11; y--; }
+        monthSelect.value = m;
+        if (yearSelect.querySelector('option[value="' + y + '"]')) {
+          yearSelect.value = y;
+        }
+      });
+
+      document.getElementById('ot-next-month').addEventListener('click', function () {
+        let m = parseInt(monthSelect.value, 10) + 1;
+        let y = parseInt(yearSelect.value, 10);
+        if (m > 11) { m = 0; y++; }
+        monthSelect.value = m;
+        if (yearSelect.querySelector('option[value="' + y + '"]')) {
+          yearSelect.value = y;
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>

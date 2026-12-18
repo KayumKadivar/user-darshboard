@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indent Bill Of Material — Print Preview</title>
+
+  <link rel="stylesheet" href="../../css/phosphor.css">
+  <link rel="stylesheet" href="../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/pages/style.css">
+  <link rel="stylesheet" href="spp.css">
+
+  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/theme-control.js"></script>
+  <script src="../../js/sidebar.js" defer></script>
+  <script src="../../js/header.js" defer></script>
+  <script>
+    window.activePage = 'spp';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="BOM Print Preview" data-back="indent_bom.html"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="spp-page-content">
+
+        <!-- Top GST & Print Controls (Hidden when printing) -->
+        <div class="print-toolbar">
+          <div class="print-toolbar-group">
+            <label for="gst-input">Enter GST:</label>
+            <input type="number" id="gst-input" value="18" min="0" max="100">
+            <span>%</span>
+            <button type="button" id="gst-go-btn" class="print-btn">Go</button>
+          </div>
+          <div class="print-toolbar-group">
+            <a href="indent_bom.html" class="print-btn print-btn--secondary">
+              <i class="ph-bold ph-arrow-left"></i> Back
+            </a>
+
+          </div>
+        </div>
+
+        <!-- Printable Document Sheet -->
+        <div class="print-sheet">
+          <div class="sheet-top">
+            <img src="../../assets/images/print_privie_logo.png" alt="GNFC Logo" class="sheet-logo">
+            <div class="sheet-title-block">
+              <h1>Indent Bill Of Material</h1>
+              <p id="sheet-plant">PLANT-A</p>
+            </div>
+          </div>
+
+          <div class="sheet-meta">
+            <div>
+              <div><strong>SAP.PR.NO :</strong> <span id="sheet-pr">-</span></div>
+              <div><strong>SUBJECT :</strong> <span id="sheet-subject">Sample Spare Parts Requirement</span></div>
+            </div>
+            <div>
+              <div><strong>INDENT DATE :</strong> <span id="sheet-indent-date">01/12/2026</span></div>
+              <div><strong>DATE :</strong> <span id="sheet-date">05/12/2026</span></div>
+            </div>
+          </div>
+
+          <table class="sheet-table">
+            <thead>
+              <tr>
+                <th>Sr</th>
+                <th>GNFC CODE</th>
+                <th>DESCRIPTION</th>
+                <th>UNIT</th>
+                <th>PR. STOCK</th>
+                <th>QTY.</th>
+                <th>PAST P.O. / P.O. DATE / P.O. PRICE</th>
+                <th>Estimated Unit Price (Rs)</th>
+              </tr>
+            </thead>
+            <tbody id="sheet-tbody">
+              <tr>
+                <td class="text-center">1</td>
+                <td>CODE-001</td>
+                <td style="white-space: pre-line;">Sample Instrument Assembly Type-A
+                  - Make: Vendor to specify
+                  - Model: Standard Series
+                  - Power Supply: 24V DC</td>
+                <td class="text-center">SET</td>
+                <td class="text-center">0</td>
+                <td class="text-center">2</td>
+                <td style="white-space: pre-line;">PO-00001
+                  15/06/2024
+                  12000</td>
+                <td class="gst-price-cell" data-unit-price="15000" data-qty="2">15000 + 18% GST = 17700<br><strong>Total
+                    = 35400</strong></td>
+              </tr>
+              <tr>
+                <td class="text-center">2</td>
+                <td>CODE-002</td>
+                <td style="white-space: pre-line;">Recommended Spare Kit for Above Assembly
+                  Includes standard seals and mounting accessories.</td>
+                <td class="text-center">SET</td>
+                <td class="text-center">0</td>
+                <td class="text-center">1</td>
+                <td style="white-space: pre-line;">-
+                  -
+                  -</td>
+                <td class="gst-price-cell" data-unit-price="5000" data-qty="1">5000 + 18% GST = 5900<br><strong>Total =
+                    5900</strong></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="sheet-remarks">
+            <strong>REMARK FOR VENDOR:</strong>
+            - Vendor should comply with each point of the enquiry specifications.
+            - Vendor to provide detailed catalogues and technical documentation for evaluation.
+            - Vendor to confirm standard warranty and delivery terms.
+          </div>
+
+          <div class="sheet-footer">
+            By : User A
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const gstInput = document.getElementById('gst-input');
+
+      function updateGstTotals() {
+        const gst = parseFloat(gstInput.value) || 0;
+        document.querySelectorAll('.gst-price-cell').forEach(cell => {
+          const unitPrice = parseFloat(cell.getAttribute('data-unit-price')) || 0;
+          const qty = parseFloat(cell.getAttribute('data-qty')) || 1;
+          const withGst = Math.round(unitPrice * (1 + gst / 100));
+          const total = withGst * qty;
+          cell.textContent = '';
+          cell.appendChild(document.createTextNode(unitPrice + ' + ' + gst + '% GST = ' + withGst));
+          cell.appendChild(document.createElement('br'));
+          const strong = document.createElement('strong');
+          strong.textContent = 'Total = ' + total;
+          cell.appendChild(strong);
+        });
+      }
+
+      document.getElementById('gst-go-btn').addEventListener('click', updateGstTotals);
+    })();
+  </script>
+</body>
+
+</html>

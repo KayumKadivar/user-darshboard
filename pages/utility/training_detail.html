@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Training Detail | GNFC Instrument Web World</title>
+
+  <link rel="stylesheet" href="../../css/phosphor.css">
+  <link rel="stylesheet" href="../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/pages/style.css">
+  <link rel="stylesheet" href="../../css/modal-ui.css">
+  <link rel="stylesheet" href="utility.css">
+
+  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/theme-control.js"></script>
+  <script src="../../js/sidebar.js" defer></script>
+  <script src="../../js/header.js" defer></script>
+  <script>
+    window.activePage = 'utility';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="Training Detail" data-back="utility.html"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="utility-page-content">
+
+        <!-- Header & Filter Bar -->
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-bottom: 14px; border-bottom: 2px solid var(--app-border);">
+          <div>
+            <h1 style="margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--typo-blue);">TRAINING DETAIL OF INSTRUMENT DEPARTMENT</h1>
+          </div>
+          <button type="button" id="btn-add-training" class="utility-quick-btn" style="border-color: var(--typo-blue); color: var(--typo-blue);">
+            <i class="ph-bold ph-plus"></i>
+            <span>Add</span>
+          </button>
+        </div>
+
+        <!-- Query / Filter Controls -->
+        <div style="display: flex; align-items: flex-end; flex-wrap: wrap; gap: 12px; background: var(--app-panel); border: 1px solid var(--app-border); border-radius: 10px; padding: 14px 16px;">
+          <div style="min-width: 200px;">
+            <label class="gnfc-modal-label" style="text-transform: none;" for="filter-training-type">Type of Training</label>
+            <select id="filter-training-type" class="gnfc-modal-input">
+              <option value="ALL">ALL</option>
+              <option value="FIRE AND SAFETY">FIRE AND SAFETY</option>
+              <option value="FIRST AID/MEDICAL">FIRST AID/MEDICAL</option>
+              <option value="ENVIRONMENT">ENVIRONMENT</option>
+              <option value="TECHNICAL">TECHNICAL</option>
+              <option value="SAP">SAP</option>
+              <option value="FINANCE">FINANCE</option>
+              <option value="UNIT LEVEL">UNIT LEVEL</option>
+              <option value="HRD">HRD</option>
+            </select>
+          </div>
+
+          <div style="width: 150px;">
+            <label class="gnfc-modal-label" style="text-transform: none;" for="filter-ecno">EC No</label>
+            <input type="text" id="filter-ecno" class="gnfc-modal-input" inputmode="numeric">
+          </div>
+
+          <div style="min-width: 200px;">
+            <label class="gnfc-modal-label" style="text-transform: none;" for="filter-name">Name</label>
+            <input type="text" id="filter-name" class="gnfc-modal-input">
+          </div>
+
+          <button type="button" id="btn-training-go" class="utility-quick-btn" style="height: 38px;">
+            <i class="ph-bold ph-magnifying-glass"></i>
+            <span>Go</span>
+          </button>
+
+          <span style="font-size: 0.78rem; color: var(--typo-secondary); margin-left: auto;">
+            ECNO must be numeric otherwise it will be ignored
+          </span>
+        </div>
+
+        <!-- Training Detail Table -->
+        <div style="overflow-x: auto;">
+          <table class="user-table">
+            <thead>
+              <tr>
+                <th>Sr</th>
+                <th>Name</th>
+                <th>Designation</th>
+                <th>ECNO</th>
+                <th>Mode / Type of Training</th>
+                <th>Subject</th>
+                <th>Duration</th>
+                <th>Place</th>
+                <th>By</th>
+              </tr>
+            </thead>
+            <tbody id="training-table-body">
+              <tr>
+                <td colspan="9" style="text-align: center; color: var(--typo-red); font-weight: 600;">NO RECORD FOUND</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Add Training Detail Modal -->
+  <div id="add-training-modal" class="gnfc-modal-overlay">
+    <div class="gnfc-modal-shell gnfc-modal-shell--medium">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title">GUJARAT NARMADA VALLEY FERTILIZERS COMPANY LTD</h2>
+          <p class="gnfc-modal-subtitle">Instrument Department Training Detail</p>
+        </div>
+        <button type="button" id="close-training-modal" class="gnfc-modal-close" aria-label="Close">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+
+      <form id="add-training-form">
+        <div class="gnfc-modal-body" style="display: flex; flex-direction: column; gap: 14px; padding: 20px;">
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+            <div>
+              <label class="gnfc-modal-label" style="text-transform: none;" for="tr-name">Name</label>
+              <input type="text" id="tr-name" class="gnfc-modal-input" required>
+            </div>
+            <div>
+              <label class="gnfc-modal-label" style="text-transform: none;" for="tr-ecno">EcNo</label>
+              <input type="text" id="tr-ecno" class="gnfc-modal-input" value="3101671" required>
+            </div>
+            <div>
+              <label class="gnfc-modal-label" style="text-transform: none;" for="tr-designation">Designation</label>
+              <input type="text" id="tr-designation" class="gnfc-modal-input" required>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+            <div>
+              <label class="gnfc-modal-label" style="text-transform: none;" for="tr-mode">Mode of Training</label>
+              <select id="tr-mode" class="gnfc-modal-input">
+                <option value="INHOUSE" selected>INHOUSE</option>
+                <option value="OUTSIDE">OUTSIDE</option>
+                <option value="FOREIGN">FOREIGN</option>
+              </select>
+            </div>
+            <div>
+              <label class="gnfc-modal-label" style="text-transform: none;" for="tr-place">Place of Training</label>
+              <input type="text" id="tr-place" class="gnfc-modal-input" required>
+            </div>
+            <div>
+              <label class="gnfc-modal-label" style="text-transform: none;" for="tr-type">Type of Training</label>
+              <select id="tr-type" class="gnfc-modal-input">
+                <option value="FIRE AND SAFETY" selected>FIRE AND SAFETY</option>
+                <option value="FIRST AID/MEDICAL">FIRST AID/MEDICAL</option>
+                <option value="ENVIRONMENT">ENVIRONMENT</option>
+                <option value="TECHNICAL">TECHNICAL</option>
+                <option value="SAP">SAP</option>
+                <option value="FINANCE">FINANCE</option>
+                <option value="UNIT LEVEL">UNIT LEVEL</option>
+                <option value="HRD">HRD</option>
+              </select>
+            </div>
+            <div>
+              <label class="gnfc-modal-label" style="text-transform: none;" for="tr-duration">Duration of Training From-To</label>
+              <input type="text" id="tr-duration" class="gnfc-modal-input" required>
+            </div>
+          </div>
+
+          <div>
+            <label class="gnfc-modal-label" style="text-transform: none;" for="tr-subject">Training Detail - Subject / Description</label>
+            <textarea id="tr-subject" class="gnfc-modal-input" rows="3" required></textarea>
+          </div>
+        </div>
+
+        <div class="gnfc-modal-footer">
+          <button type="button" id="cancel-training-modal" class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+          <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const records = [];
+      const tbody = document.getElementById('training-table-body');
+      const filterType = document.getElementById('filter-training-type');
+      const filterEcno = document.getElementById('filter-ecno');
+      const filterName = document.getElementById('filter-name');
+
+      function renderTable() {
+        const typeVal = filterType.value;
+        const ecnoRaw = filterEcno.value.trim();
+        const ecnoVal = /^\d+$/.test(ecnoRaw) ? ecnoRaw : '';
+        const nameVal = filterName.value.trim().toLowerCase();
+
+        const filtered = records.filter(r => {
+          if (typeVal !== 'ALL' && r.type !== typeVal) return false;
+          if (ecnoVal && !r.ecno.includes(ecnoVal)) return false;
+          if (nameVal && !r.name.toLowerCase().includes(nameVal)) return false;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; color: var(--typo-red); font-weight: 600;">NO RECORD FOUND</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((r, idx) =>
+          '<tr>' +
+          '<td>' + (idx + 1) + '</td>' +
+          '<td>' + r.name + '</td>' +
+          '<td>' + r.designation + '</td>' +
+          '<td>' + r.ecno + '</td>' +
+          '<td>' + r.mode + ' / ' + r.type + '</td>' +
+          '<td>' + r.subject + '</td>' +
+          '<td>' + r.duration + '</td>' +
+          '<td>' + r.place + '</td>' +
+          '<td>ENG_TESTER</td>' +
+          '</tr>'
+        ).join('');
+      }
+
+      document.getElementById('btn-training-go').addEventListener('click', renderTable);
+
+      const modal = document.getElementById('add-training-modal');
+      const openBtn = document.getElementById('btn-add-training');
+      const closeBtn = document.getElementById('close-training-modal');
+      const cancelBtn = document.getElementById('cancel-training-modal');
+      const form = document.getElementById('add-training-form');
+
+      function openModal() { modal.classList.add('is-open'); }
+      function closeModal() { modal.classList.remove('is-open'); }
+
+      openBtn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+      cancelBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        records.push({
+          name: document.getElementById('tr-name').value.trim(),
+          ecno: document.getElementById('tr-ecno').value.trim(),
+          designation: document.getElementById('tr-designation').value.trim(),
+          mode: document.getElementById('tr-mode').value,
+          place: document.getElementById('tr-place').value.trim(),
+          type: document.getElementById('tr-type').value,
+          duration: document.getElementById('tr-duration').value.trim(),
+          subject: document.getElementById('tr-subject').value.trim()
+        });
+        renderTable();
+        closeModal();
+        form.reset();
+        document.getElementById('tr-ecno').value = '3101671';
+      });
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Posting Area | GNFC Instrument Web World</title>
+
+  <link rel="stylesheet" href="../../css/phosphor.css">
+  <link rel="stylesheet" href="../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/pages/style.css">
+  <link rel="stylesheet" href="../../css/modal-ui.css">
+  <link rel="stylesheet" href="utility.css">
+
+  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/theme-control.js"></script>
+  <script src="../../js/sidebar.js" defer></script>
+  <script src="../../js/header.js" defer></script>
+  <script>
+    window.activePage = 'utility';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="Posting Area" data-back="utility.html"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="utility-page-content">
+
+        <!-- Header Bar -->
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-bottom: 14px; border-bottom: 2px solid var(--app-border);">
+          <div>
+            <h1 style="margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--typo-blue);">USER'S SUGGESTIONS/IDEAS/VIEWS AND FEEDBACK</h1>
+          </div>
+          <button type="button" id="btn-add-post" class="utility-quick-btn" style="border-color: var(--typo-blue); color: var(--typo-blue);">
+            <i class="ph-bold ph-plus"></i>
+            <span>Add</span>
+          </button>
+        </div>
+
+        <!-- Posting Area Table -->
+        <div style="overflow-x: auto;">
+          <table class="user-table">
+            <thead>
+              <tr>
+                <th>Sr</th>
+                <th>Description</th>
+                <th>By</th>
+                <th>Feedback</th>
+              </tr>
+            </thead>
+            <tbody id="posting-table-body">
+              <tr>
+                <td>1</td>
+                <td>Please Add Test</td>
+                <td>PMP<br><span style="font-size: 0.78rem; color: var(--typo-secondary);">10/03/2015</span></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>When adding tag to history keep eng. name as original at job entry time or provide facility to change name.</td>
+                <td>DVP<br><span style="font-size: 0.78rem; color: var(--typo-secondary);">01/01/2015</span></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Pl. increase present file upload size from 10MB.</td>
+                <td>DVP<br><span style="font-size: 0.78rem; color: var(--typo-secondary);">01/01/2015</span></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>While splitting BOM, currently we have to remove/cut/copy items one by one. There should be facility for remove/cut particular item directly by selecting it.</td>
+                <td>SAV<br><span style="font-size: 0.78rem; color: var(--typo-secondary);">17/01/2014</span></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>INDENT REQUESTED BY - (I),(II)---H(1)---(HL) IT IS COMING IIMS SOFT COPY IT IS REQUIRED TO COME IN PRINT HARD COPY ALSO.</td>
+                <td>JBM<br><span style="font-size: 0.78rem; color: var(--typo-secondary);">06/01/2014</span></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>NOT ABLE TO WRITE PREVIOUS DAY LOG BOOK</td>
+                <td>K.H.Gajera<br><span style="font-size: 0.78rem; color: var(--typo-secondary);">22/05/2013</span></td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Add Suggestion Modal -->
+  <div id="add-post-modal" class="gnfc-modal-overlay">
+    <div class="gnfc-modal-shell gnfc-modal-shell--wide">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title">Post Your Suggestions/Ideas/Views Here</h2>
+        </div>
+        <button type="button" id="close-post-modal" class="gnfc-modal-close" aria-label="Close">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+
+      <form id="add-post-form">
+        <div class="gnfc-modal-body" style="padding: 20px;">
+          <label class="gnfc-modal-label" style="text-transform: none;" for="post-description">Suggestion / Idea / View</label>
+          <textarea id="post-description" class="gnfc-modal-input" rows="5" required></textarea>
+        </div>
+
+        <div class="gnfc-modal-footer">
+          <button type="button" id="cancel-post-modal" class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+          <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const modal = document.getElementById('add-post-modal');
+      const openBtn = document.getElementById('btn-add-post');
+      const closeBtn = document.getElementById('close-post-modal');
+      const cancelBtn = document.getElementById('cancel-post-modal');
+      const form = document.getElementById('add-post-form');
+      const tbody = document.getElementById('posting-table-body');
+
+      function openModal() { modal.classList.add('is-open'); }
+      function closeModal() { modal.classList.remove('is-open'); }
+
+      openBtn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+      cancelBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const desc = document.getElementById('post-description').value.trim();
+        if (!desc) return;
+        const sr = tbody.querySelectorAll('tr').length + 1;
+        const tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td>' + sr + '</td>' +
+          '<td>' + desc + '</td>' +
+          '<td>ENG_TESTER<br><span style="font-size: 0.78rem; color: var(--typo-secondary);">17/12/2026</span></td>' +
+          '<td></td>';
+        tbody.appendChild(tr);
+        closeModal();
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+
+</html>

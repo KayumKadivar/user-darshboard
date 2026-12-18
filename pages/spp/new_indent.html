@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indent Request | GNFC Instrument Department</title>
+
+  <link rel="stylesheet" href="../../css/phosphor.css">
+  <link rel="stylesheet" href="../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/pages/style.css">
+  <link rel="stylesheet" href="../../css/modal-ui.css">
+  <link rel="stylesheet" href="spp.css">
+
+  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/theme-control.js"></script>
+  <script src="../../js/sidebar.js" defer></script>
+  <script src="../../js/header.js" defer></script>
+  <script>
+    window.activePage = 'spp';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="Indent Request" data-back="indent_index.html"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="spp-page-content">
+
+        <!-- Header -->
+        <section class="spp-hero">
+          <div>
+            <h1 class="spp-hero-title">Indent Request</h1>
+            <p class="spp-hero-subtitle">Plant: <strong id="new-indent-plant" style="color: var(--typo-blue);">BOILER</strong></p>
+          </div>
+          <div class="flex gap-10px">
+            <a href="indent_index.html" class="spp-action-pill"><i class="ph-bold ph-arrow-left"></i><span>Back</span></a>
+            <a href="spp.html" class="spp-action-pill"><i class="ph-bold ph-house"></i><span>SPP Home</span></a>
+          </div>
+        </section>
+
+        <form id="new-indent-form" class="flex flex-col gap-10px">
+
+          <!-- 1. Basic Info -->
+          <section class="spp-section-card">
+            <div class="form-grid grid-cols-12 gap-12px">
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">SAP PR NO</label>
+                <input type="text" class="gnfc-modal-input" readonly>
+              </div>
+              <div class="col-span-4">
+                <label class="gnfc-modal-label text-none">TRACKING NO</label>
+                <div class="grid grid-cols-3 gap-6px">
+                  <input type="text" class="gnfc-modal-input" value="IN" readonly>
+                  <select class="gnfc-modal-input">
+                    <option value=""></option>
+                    <option value="BL26">BL26</option>
+                    <option value="CPP226">CPP226</option>
+                    <option value="CPP126">CPP126</option>
+                  </select>
+                  <input type="text" class="gnfc-modal-input">
+                </div>
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">CAPITAL</label>
+                <select class="gnfc-modal-input">
+                  <option value=""></option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">DATE</label>
+                <input type="text" class="gnfc-modal-input" value="18/12/2026" readonly>
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">BY</label>
+                <input type="text" class="gnfc-modal-input" value="ENG_TESTER" readonly>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Subject, Description & Justifications -->
+          <section class="spp-section-card">
+            <div class="form-grid grid-cols-12 gap-14px">
+              <div class="col-span-6">
+                <label class="gnfc-modal-label text-none">SUBJECT</label>
+                <textarea class="gnfc-modal-input" rows="2"></textarea>
+              </div>
+              <div class="col-span-6">
+                <label class="gnfc-modal-label text-none">JUSTIFICATION OF INDENT</label>
+                <textarea class="gnfc-modal-input" rows="2"></textarea>
+              </div>
+              <div class="col-span-6">
+                <label class="gnfc-modal-label text-none">DESCRIPTION</label>
+                <textarea class="gnfc-modal-input" rows="3"></textarea>
+              </div>
+              <div class="col-span-6">
+                <label class="gnfc-modal-label text-none">JUSTIFICATION OF COST</label>
+                <textarea class="gnfc-modal-input" rows="3"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Vendor's Name / Address -->
+          <section class="spp-section-card">
+            <h2 class="spp-section-title">VENDOR'S NAME / ADDRESS</h2>
+            <div class="form-grid grid-cols-12 gap-12px">
+              <div class="col-span-6">
+                <label class="gnfc-modal-label text-none">Select Other Vendor</label>
+                <select class="gnfc-modal-input">
+                  <option value="">Select Other Vendor</option>
+                  <option>A B ENGINEERING.</option>
+                  <option>A L M engineering &amp; Instrumentation Pvt. Ltd.</option>
+                 
+                </select>
+              </div>
+              <div class="col-span-6">
+                <label class="gnfc-modal-label text-none">Select Approved Vendor</label>
+                <select class="gnfc-modal-input">
+                  <option value="">Select Approved Vendor</option>
+                  <option>AIR FILTER REGULATOR</option>
+                  <option>ANNUBAR FLOW MEASURMENT</option>
+                 
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-12px mt-8px">
+              <label class="gnfc-modal-label text-none">APPROVED VENDORS</label>
+              <label class="gnfc-modal-label text-none">OTHER VENDORS</label>
+            </div>
+            <div class="flex flex-col gap-6px">
+              <div class="flex items-center gap-10px">
+                <input type="text" class="gnfc-modal-input">
+                <input type="radio" name="vendor_select" value="1" checked>
+                <input type="text" class="gnfc-modal-input">
+              </div>
+              <div class="flex items-center gap-10px">
+                <input type="text" class="gnfc-modal-input">
+                <input type="radio" name="vendor_select" value="2">
+                <input type="text" class="gnfc-modal-input">
+              </div>
+              <div class="flex items-center gap-10px">
+                <input type="text" class="gnfc-modal-input">
+                <input type="radio" name="vendor_select" value="3">
+                <input type="text" class="gnfc-modal-input">
+              </div>
+              <div class="flex items-center gap-10px">
+                <input type="text" class="gnfc-modal-input">
+                <input type="radio" name="vendor_select" value="4">
+                <input type="text" class="gnfc-modal-input">
+              </div>
+              <div class="flex items-center gap-10px">
+                <input type="text" class="gnfc-modal-input">
+                <input type="radio" name="vendor_select" value="5">
+                <input type="text" class="gnfc-modal-input">
+              </div>
+              <div class="flex items-center gap-10px">
+                <input type="text" class="gnfc-modal-input">
+                <input type="radio" name="vendor_select" value="6">
+                <input type="text" class="gnfc-modal-input">
+              </div>
+              <div class="flex items-center gap-10px">
+                <input type="text" class="gnfc-modal-input">
+                <input type="radio" name="vendor_select" value="7">
+                <input type="text" class="gnfc-modal-input">
+              </div>
+              <div class="flex items-center gap-10px">
+                <input type="text" class="gnfc-modal-input">
+                <input type="radio" name="vendor_select" value="8">
+                <input type="text" class="gnfc-modal-input">
+              </div>
+              <div class="flex items-center gap-10px">
+                <input type="text" class="gnfc-modal-input">
+                <input type="radio" name="vendor_select" value="9">
+                <input type="text" class="gnfc-modal-input">
+              </div>
+              <div class="flex items-center gap-10px">
+                <input type="text" class="gnfc-modal-input">
+                <input type="radio" name="vendor_select" value="10">
+                <input type="text" class="gnfc-modal-input">
+              </div>
+            </div>
+
+            <div class="mt-8px">
+              <label class="gnfc-modal-label text-none">REMARKS FOR MM: (DELETION OF APPROVED VENDORS / ADDITION OF OTHER VENDOR / BUDGET / PBG)</label>
+              <textarea class="gnfc-modal-input" rows="2"></textarea>
+            </div>
+          </section>
+
+          <!-- 4. Budget, Category & Delivery -->
+          <section class="spp-section-card">
+            <div class="form-grid grid-cols-12 gap-12px">
+              <div class="col-span-3">
+                <label class="gnfc-modal-label text-none">FUND CENTRE CODE</label>
+                <input type="text" class="gnfc-modal-input">
+              </div>
+              <div class="col-span-3">
+                <label class="gnfc-modal-label text-none">STORE LOCATION</label>
+                <input type="text" class="gnfc-modal-input">
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">MAINTENANCE / MODIFICATION</label>
+                <select class="gnfc-modal-input">
+                  <option value=""></option>
+                  <option value="MAINTENANCE">MAINTENANCE</option>
+                  <option value="MODIFICATION">MODIFICATION</option>
+                  <option value="DEVELOPMENT">DEVELOPMENT</option>
+                </select>
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">SCHEME</label>
+                <select class="gnfc-modal-input">
+                  <option value=""></option>
+                  <option value="YES">YES</option>
+                  <option value="NO">NO</option>
+                </select>
+              </div>
+            
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">PROPRIETORY</label>
+                <select class="gnfc-modal-input">
+                  <option value=""></option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                  <option value="Single Preferred">Single Preferred</option>
+                </select>
+              </div>
+                <div class="col-span-3">
+                <label class="gnfc-modal-label text-none">SCHEME NO</label>
+                <input type="text" class="gnfc-modal-input">
+              </div>
+              
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">Material Category</label>
+                <select class="gnfc-modal-input">
+                  <option value=""></option>
+                  <option value="Condition (Procurement based on consumption)">Condition (Procurement based on consumption)</option>
+                </select>
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">DELIVERY</label>
+                <select class="gnfc-modal-input">
+                  <option value=""></option>
+                  <option value="NORMAL">NORMAL</option>
+                  <option value="SHUTDOWN">SHUTDOWN</option>
+                  <option value="URGENT">URGENT</option>
+                </select>
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">APPROX. COST</label>
+                <input type="number" class="gnfc-modal-input" value="0">
+              </div>
+             
+            </div>
+          </section>
+
+          <!-- 5. Through Approvals -->
+          <section class="spp-section-card">
+            <h2 class="spp-section-title">THROUGH ==&gt;</h2>
+            <div class="form-grid grid-cols-12 gap-12px">
+              <div class="col-span-2"><label class="gnfc-modal-label text-none">SIE/M/SM</label><select class="gnfc-modal-input"><option value=""></option></select></div>
+              <div class="col-span-1"><label class="gnfc-modal-label text-none">SM</label><select class="gnfc-modal-input"><option value=""></option></select></div>
+              <div class="col-span-2"><label class="gnfc-modal-label text-none">CM/AGM</label><select class="gnfc-modal-input"><option value=""></option></select></div>
+              <div class="col-span-1"><label class="gnfc-modal-label text-none">AGM</label><select class="gnfc-modal-input"><option value=""></option></select></div>
+              <div class="col-span-2"><label class="gnfc-modal-label text-none">SPP(AGM)</label><select class="gnfc-modal-input"><option value=""></option></select></div>
+              <div class="col-span-2"><label class="gnfc-modal-label text-none">SPP(M/SM)</label><select class="gnfc-modal-input"><option value=""></option></select></div>
+              <div class="col-span-2"><label class="gnfc-modal-label text-none">PURCHASE</label><select class="gnfc-modal-input"><option value=""></option></select></div>
+            </div>
+          </section>
+
+          <!-- Submit / Cancel -->
+          <div class="flex justify-end gap-12px">
+            <a href="indent_index.html" class="gnfc-modal-btn gnfc-modal-btn-secondary text-none">Cancel</a>
+            <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary">Save Indent</button>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const plant = params.get('plant');
+      if (plant) {
+        document.getElementById('new-indent-plant').textContent = plant;
+      }
+
+      document.getElementById('new-indent-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        window.location.href = 'indent_index.html';
+      });
+    })();
+  </script>
+</body>
+
+</html>

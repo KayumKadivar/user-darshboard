@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Department Tour Detail | GNFC Instrument Web World</title>
+
+  <link rel="stylesheet" href="../../css/phosphor.css">
+  <link rel="stylesheet" href="../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/pages/style.css">
+  <link rel="stylesheet" href="../../css/modal-ui.css">
+  <link rel="stylesheet" href="utility.css">
+
+  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/theme-control.js"></script>
+  <script src="../../js/sidebar.js" defer></script>
+  <script src="../../js/header.js" defer></script>
+  <script>
+    window.activePage = 'utility';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="Department Tour Detail" data-back="utility.html"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="utility-page-content">
+
+        <!-- Tour Report Header -->
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-bottom: 14px; border-bottom: 2px solid var(--app-border);">
+          <div>
+            <h1 style="margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--typo-blue);">TOUR REPORT</h1>
+            <p style="margin: 4px 0 0; font-size: 0.875rem; color: var(--typo-secondary);">
+              Month: <strong id="tour-month-label" style="color: var(--app-text-strong);">DEC 2026</strong>
+            </p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="display: inline-flex; align-items: center; gap: 6px; background: var(--app-panel); border: 1px solid var(--app-border); border-radius: 10px; padding: 4px 6px;">
+              <button type="button" id="tour-prev-month" class="utility-quick-btn" style="border: none; padding: 6px 10px;" title="Previous Month">
+                <i class="ph-bold ph-caret-left"></i>
+              </button>
+              <select id="tour-month-select" style="padding: 6px 8px; border-radius: 6px; border: 1px solid var(--app-border); background: var(--app-panel-alt); color: var(--app-text-strong); font-weight: 600; font-size: 0.85rem; cursor: pointer;">
+                <option value="0">JAN</option><option value="1">FEB</option><option value="2">MAR</option>
+                <option value="3">APR</option><option value="4">MAY</option><option value="5">JUN</option>
+                <option value="6">JUL</option><option value="7">AUG</option><option value="8">SEP</option>
+                <option value="9">OCT</option><option value="10">NOV</option><option value="11" selected>DEC</option>
+              </select>
+              <select id="tour-year-select" style="padding: 6px 8px; border-radius: 6px; border: 1px solid var(--app-border); background: var(--app-panel-alt); color: var(--app-text-strong); font-weight: 600; font-size: 0.85rem; cursor: pointer;">
+                <option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option>
+                <option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option>
+                <option value="2026" selected>2026</option><option value="2027">2027</option>
+              </select>
+              <button type="button" id="tour-next-month" class="utility-quick-btn" style="border: none; padding: 6px 10px;" title="Next Month">
+                <i class="ph-bold ph-caret-right"></i>
+              </button>
+            </div>
+            <button type="button" id="btn-add-tour" class="utility-quick-btn" style="border-color: var(--typo-blue); color: var(--typo-blue);">
+              <i class="ph-bold ph-plus"></i>
+              <span>Add</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tour Report Table -->
+        <div style="overflow-x: auto;">
+          <table class="user-table">
+            <thead>
+              <tr>
+                <th>Sr</th>
+                <th>Name / Ecno</th>
+                <th>Des.</th>
+                <th>Period / Total Days</th>
+                <th>Purpose</th>
+                <th>Company / Place</th>
+              </tr>
+            </thead>
+            <tbody id="tour-table-body">
+              <tr>
+                <td colspan="6" style="text-align: center; color: var(--typo-secondary);">No tour records for this month. Click + Add to create one.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Add Tour Detail Modal -->
+  <div id="add-tour-modal" class="gnfc-modal-overlay">
+    <div class="gnfc-modal-shell gnfc-modal-shell--medium">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title">Tour Detail</h2>
+        </div>
+        <button type="button" id="close-tour-modal" class="gnfc-modal-close" aria-label="Close">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+
+      <form id="add-tour-form">
+        <div class="gnfc-modal-body" style="display: flex; flex-direction: column; gap: 14px; padding: 20px;">
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+            <div>
+              <label class="gnfc-modal-label" style="text-transform: none;" for="tour-period">Period</label>
+              <input type="text" id="tour-period" class="gnfc-modal-input" required>
+            </div>
+            <div>
+              <label class="gnfc-modal-label" style="text-transform: none;" for="tour-days">Total Days</label>
+              <input type="number" id="tour-days" class="gnfc-modal-input" min="1" value="1" required>
+            </div>
+            <div>
+              <label class="gnfc-modal-label" style="text-transform: none;" for="tour-company">Company</label>
+              <input type="text" id="tour-company" class="gnfc-modal-input" required>
+            </div>
+            <div>
+              <label class="gnfc-modal-label" style="text-transform: none;" for="tour-place">Place</label>
+              <input type="text" id="tour-place" class="gnfc-modal-input" required>
+            </div>
+          </div>
+
+          <div>
+            <label class="gnfc-modal-label" style="text-transform: none;" for="tour-purpose">Purpose</label>
+            <textarea id="tour-purpose" class="gnfc-modal-input" rows="3" required></textarea>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px;">
+            <div>
+              <label class="gnfc-modal-label" style="text-transform: none;" for="tour-plant">Select Plant</label>
+              <select id="tour-plant" class="gnfc-modal-input">
+                <option value="ACETIC ACID">ACETIC ACID</option>
+                <option value="ETHYLE ACETATE">ETHYLE ACETATE</option>
+                <option value="AMMONIA">AMMONIA</option>
+                <option value="ASGP">ASGP</option>
+                <option value="ANPF">ANPF</option>
+                <option value="BAGGING">BAGGING</option>
+                <option value="BOILER">BOILER</option>
+                <option value="CPSU">CPSU</option>
+                <option value="CMS">CMS</option>
+                <option value="DM">DM</option>
+                <option value="FORMIC ACID">FORMIC ACID</option>
+                <option value="INST WS">INST WS</option>
+                <option value="METHANOL-1">METHANOL-1</option>
+                <option value="METHANOL-2">METHANOL-2</option>
+                <option value="NITRO PHOSPHATE">NITRO PHOSPHATE</option>
+                <option value="STORE">STORE</option>
+                <option value="UREA">UREA</option>
+                <option value="SPP">SPP</option>
+                <option value="ANITDI">ANITDI</option>
+              </select>
+            </div>
+            <div>
+              <label class="gnfc-modal-label" style="text-transform: none;" for="tour-month">Month</label>
+              <select id="tour-month" class="gnfc-modal-input">
+                <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                <option value="7">7</option><option value="8">8</option><option value="9">9</option>
+                <option value="10">10</option><option value="11">11</option><option value="12" selected>12</option>
+              </select>
+            </div>
+            <div>
+              <label class="gnfc-modal-label" style="text-transform: none;" for="tour-year">Year</label>
+              <select id="tour-year" class="gnfc-modal-input">
+                <option value="2024">2024</option>
+                <option value="2025">2025</option>
+                <option value="2026" selected>2026</option>
+                <option value="2027">2027</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="gnfc-modal-footer">
+          <button type="button" id="cancel-tour-modal" class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+          <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const monthSelect = document.getElementById('tour-month-select');
+      const yearSelect = document.getElementById('tour-year-select');
+
+      document.getElementById('tour-prev-month').addEventListener('click', function () {
+        let m = parseInt(monthSelect.value, 10) - 1;
+        let y = parseInt(yearSelect.value, 10);
+        if (m < 0) { m = 11; y--; }
+        monthSelect.value = m;
+        if (yearSelect.querySelector('option[value="' + y + '"]')) {
+          yearSelect.value = y;
+        }
+      });
+
+      document.getElementById('tour-next-month').addEventListener('click', function () {
+        let m = parseInt(monthSelect.value, 10) + 1;
+        let y = parseInt(yearSelect.value, 10);
+        if (m > 11) { m = 0; y++; }
+        monthSelect.value = m;
+        if (yearSelect.querySelector('option[value="' + y + '"]')) {
+          yearSelect.value = y;
+        }
+      });
+
+      const modal = document.getElementById('add-tour-modal');
+      const openBtn = document.getElementById('btn-add-tour');
+      const closeBtn = document.getElementById('close-tour-modal');
+      const cancelBtn = document.getElementById('cancel-tour-modal');
+      const form = document.getElementById('add-tour-form');
+      const tbody = document.getElementById('tour-table-body');
+      let rowCount = 0;
+
+      function openModal() { modal.classList.add('is-open'); }
+      function closeModal() { modal.classList.remove('is-open'); }
+
+      openBtn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+      cancelBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (rowCount === 0) tbody.innerHTML = '';
+        rowCount++;
+        const tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td>' + rowCount + '</td>' +
+          '<td>ENG_TESTER / 10856</td>' +
+          '<td>ENG</td>' +
+          '<td>' + document.getElementById('tour-period').value + ' (' + document.getElementById('tour-days').value + ' Days)</td>' +
+          '<td>' + document.getElementById('tour-purpose').value + '</td>' +
+          '<td>' + document.getElementById('tour-company').value + ' / ' + document.getElementById('tour-place').value + '</td>';
+        tbody.appendChild(tr);
+        closeModal();
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indent Specifications | GNFC Instrument Department</title>
+
+  <link rel="stylesheet" href="../../css/phosphor.css">
+  <link rel="stylesheet" href="../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/pages/style.css">
+  <link rel="stylesheet" href="../../css/modal-ui.css">
+  <link rel="stylesheet" href="spp.css">
+
+  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/theme-control.js"></script>
+  <script src="../../js/sidebar.js" defer></script>
+  <script src="../../js/header.js" defer></script>
+  <script>
+    window.activePage = 'spp';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="Indent Specifications" data-back="indent_index.html"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="spp-page-content">
+
+        <!-- Header & Meta Info -->
+        <section class="spp-hero">
+          <div>
+            <h1 id="spec-page-title" class="spp-hero-title">Indent Specifications</h1>
+            <p class="spp-hero-subtitle">
+              Plant: <strong id="spec-plant" style="color: var(--typo-blue);">BOILER</strong> &nbsp;|&nbsp;
+              Date: <strong>03/12/2026</strong> &nbsp;|&nbsp;
+              Tracking No: <strong>IN-BL26-</strong>
+            </p>
+            <p class="spp-hero-subtitle">Item: <strong id="spec-item">Sample Indent Item 1</strong></p>
+          </div>
+          <div class="flex gap-10px">
+            <a href="indent_index.html" class="spp-action-pill"><i class="ph-bold ph-arrow-left"></i><span>Back</span></a>
+            <a href="spp.html" class="spp-action-pill"><i class="ph-bold ph-house"></i><span>SPP Home</span></a>
+          </div>
+        </section>
+
+        <!-- Action Bar -->
+        <div class="flex items-center justify-between flex-wrap gap-10px">
+          <div class="flex items-center gap-10px">
+            <button type="button" id="btn-not-applicable" class="spp-action-pill">
+              <i class="ph-bold ph-prohibit"></i><span>Not Applicable</span>
+            </button>
+            <button type="button" id="btn-attach-file" class="spp-action-pill" style="border-color: var(--typo-blue); color: var(--typo-blue);">
+              <i class="ph-bold ph-folder-plus"></i><span>Attach File(s)</span>
+            </button>
+          </div>
+          <button type="button" id="btn-spec-trash" class="spp-action-pill" style="color: var(--typo-red); border-color: rgba(242, 73, 92, 0.35);">
+            <i class="ph-bold ph-trash"></i><span>Deleted Files</span>
+          </button>
+        </div>
+
+        <!-- Specifications Table -->
+        <div style="overflow-x: auto;">
+          <table class="user-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Size</th>
+                <th>Last Modified</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="spec-tbody">
+              <tr>
+                <td>
+                  <a href="#doc" class="flex items-center gap-8px text-none" style="color: var(--typo-blue); font-weight: 500;">
+                    <i class="ph-bold ph-file-xls" style="color: var(--typo-green);"></i>
+                    <span>sample_spec_doc.xlsx</span>
+                  </a>
+                </td>
+                <td>XLSX File</td>
+                <td>120kb</td>
+                <td>24/01/2026 User A 11:26:20</td>
+                <td>
+                  <div class="flex gap-6px">
+                    <button type="button" class="spp-action-pill btn-view-comment" data-doc="sample_spec_doc.xlsx" data-by="User A" data-comment="Sample specification document for review." style="padding: 4px 8px;" title="View Comment">
+                      <i class="ph-bold ph-chat-text"></i>
+                    </button>
+                    <button type="button" class="spp-action-pill btn-delete-spec" style="padding: 4px 8px; color: var(--typo-red);" title="Delete">
+                      <i class="ph-bold ph-x"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Attach File(s) Modal -->
+  <div id="attach-file-modal" class="gnfc-modal-overlay">
+    <div class="gnfc-modal-shell gnfc-modal-shell--wide">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title">Indent Specifications</h2>
+          <p class="gnfc-modal-subtitle">Save File(s)</p>
+        </div>
+        <button type="button" id="close-attach-modal" class="gnfc-modal-close" aria-label="Close">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+
+      <form id="attach-file-form">
+        <div class="gnfc-modal-body gnfc-modal-body--tight flex flex-col gap-12px">
+          <div class="form-grid grid-cols-12 gap-12px">
+            <div class="col-span-6"><label class="gnfc-modal-label text-none">File</label></div>
+            <div class="col-span-6"><label class="gnfc-modal-label text-none">Comment</label></div>
+          </div>
+
+          <div id="attach-rows" class="flex flex-col gap-8px">
+            <div class="form-grid grid-cols-12 gap-12px attach-row">
+              <div class="col-span-6"><input type="file" class="gnfc-modal-input"></div>
+              <div class="col-span-6"><input type="text" class="gnfc-modal-input"></div>
+            </div>
+            <div class="form-grid grid-cols-12 gap-12px attach-row">
+              <div class="col-span-6"><input type="file" class="gnfc-modal-input"></div>
+              <div class="col-span-6"><input type="text" class="gnfc-modal-input"></div>
+            </div>
+            <div class="form-grid grid-cols-12 gap-12px attach-row">
+              <div class="col-span-6"><input type="file" class="gnfc-modal-input"></div>
+              <div class="col-span-6"><input type="text" class="gnfc-modal-input"></div>
+            </div>
+            <div class="form-grid grid-cols-12 gap-12px attach-row">
+              <div class="col-span-6"><input type="file" class="gnfc-modal-input"></div>
+              <div class="col-span-6"><input type="text" class="gnfc-modal-input"></div>
+            </div>
+          </div>
+
+          <div>
+            <button type="button" id="btn-more-files" class="gnfc-modal-btn gnfc-modal-btn-secondary">More..</button>
+          </div>
+        </div>
+
+        <div class="gnfc-modal-footer">
+          <button type="button" id="cancel-attach-modal" class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+          <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Comment Modal -->
+  <div id="spec-comment-modal" class="gnfc-modal-overlay">
+    <div class="gnfc-modal-shell gnfc-modal-shell--medium">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title" id="comment-modal-title">Indent Specifications</h2>
+          <p class="gnfc-modal-subtitle">Document Name: <strong id="comment-doc-name"></strong> &nbsp;|&nbsp; By: <strong id="comment-doc-by"></strong></p>
+        </div>
+        <button type="button" id="close-comment-modal" class="gnfc-modal-close" aria-label="Close">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+      <div class="gnfc-modal-body gnfc-modal-body--tight">
+        <label class="gnfc-modal-label text-none" for="comment-text-view">Comment :</label>
+        <textarea id="comment-text-view" class="gnfc-modal-input" rows="5" readonly></textarea>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button type="button" id="close-comment-footer" class="gnfc-modal-btn gnfc-modal-btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Indent Recycle Bin Modal -->
+  <div id="spec-recycle-modal" class="gnfc-modal-overlay">
+    <div class="gnfc-modal-shell gnfc-modal-shell--wide">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title">Indent Recycle Bin !!!</h2>
+          <p class="gnfc-modal-subtitle">Deleted Attachments</p>
+        </div>
+        <button type="button" id="close-recycle-modal" class="gnfc-modal-close" aria-label="Close">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+      <div class="gnfc-modal-body gnfc-modal-body--tight">
+        <div style="overflow-x: auto;">
+          <table class="user-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Size Kb</th>
+                <th>Date Modified</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>sample_deleted_1.xls</td>
+                <td>Microsoft Excel Worksheet</td>
+                <td>47</td>
+                <td>14/12/2025</td>
+              </tr>
+              <tr>
+                <td>sample_deleted_2.xls</td>
+                <td>Microsoft Excel Worksheet</td>
+                <td>58</td>
+                <td>12/02/2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button type="button" id="close-recycle-footer" class="gnfc-modal-btn gnfc-modal-btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const customTitle = params.get('title');
+      if (customTitle) {
+        document.getElementById('spec-page-title').textContent = customTitle;
+        document.getElementById('comment-modal-title').textContent = customTitle;
+      }
+
+      const modal = document.getElementById('attach-file-modal');
+      function closeModal() { modal.classList.remove('is-open'); }
+
+      document.getElementById('btn-attach-file').addEventListener('click', function () {
+        modal.classList.add('is-open');
+      });
+      document.getElementById('close-attach-modal').addEventListener('click', closeModal);
+      document.getElementById('cancel-attach-modal').addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      document.getElementById('btn-more-files').addEventListener('click', function () {
+        const container = document.getElementById('attach-rows');
+        const clone = container.querySelector('.attach-row').cloneNode(true);
+        clone.querySelectorAll('input').forEach(i => { i.value = ''; });
+        container.appendChild(clone);
+      });
+
+      document.getElementById('attach-file-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        closeModal();
+      });
+
+      const commentModal = document.getElementById('spec-comment-modal');
+      function closeComment() { commentModal.classList.remove('is-open'); }
+      document.querySelectorAll('.btn-view-comment').forEach(btn => {
+        btn.addEventListener('click', function () {
+          document.getElementById('comment-doc-name').textContent = btn.getAttribute('data-doc');
+          document.getElementById('comment-doc-by').textContent = btn.getAttribute('data-by');
+          document.getElementById('comment-text-view').value = btn.getAttribute('data-comment');
+          commentModal.classList.add('is-open');
+        });
+      });
+      document.getElementById('close-comment-modal').addEventListener('click', closeComment);
+      document.getElementById('close-comment-footer').addEventListener('click', closeComment);
+      commentModal.addEventListener('click', function (e) { if (e.target === commentModal) closeComment(); });
+
+      const recycleModal = document.getElementById('spec-recycle-modal');
+      function closeRecycle() { recycleModal.classList.remove('is-open'); }
+      document.getElementById('btn-spec-trash').addEventListener('click', function () {
+        recycleModal.classList.add('is-open');
+      });
+      document.getElementById('close-recycle-modal').addEventListener('click', closeRecycle);
+      document.getElementById('close-recycle-footer').addEventListener('click', closeRecycle);
+      recycleModal.addEventListener('click', function (e) { if (e.target === recycleModal) closeRecycle(); });
+    })();
+  </script>
+</body>
+
+</html>

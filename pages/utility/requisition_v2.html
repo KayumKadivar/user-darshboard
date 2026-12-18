@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Material Requisition Slip (Tabbed) | GNFC Instrument Web World</title>
+
+  <link rel="stylesheet" href="../../css/phosphor.css">
+  <link rel="stylesheet" href="../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/pages/style.css">
+  <link rel="stylesheet" href="../../css/modal-ui.css">
+  <link rel="stylesheet" href="utility.css">
+
+  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/theme-control.js"></script>
+  <script src="../../js/sidebar.js" defer></script>
+  <script src="../../js/header.js" defer></script>
+  <script>
+    window.activePage = 'utility';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="Material Requisition Slip" data-back="utility.html"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="utility-page-content">
+
+        <!-- Top Toolbar (Flat Document Style) -->
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-bottom: 14px; border-bottom: 2px solid var(--app-border);">
+          <div>
+            <h1 style="margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--app-text-strong);">
+              INST. DEPT. GNFC LTD. — MATERIAL REQUISITION SLIP
+            </h1>
+            <p style="margin: 4px 0 0; font-size: 0.875rem; color: var(--typo-secondary);">
+              Plant: <strong id="req-plant-name" style="color: var(--typo-blue);">BOILER</strong>
+            </p>
+          </div>
+          <div class="utility-quick-links">
+            <a href="requisition.html" class="utility-quick-btn">
+              <i class="ph-bold ph-cards"></i>
+              <span>Card View</span>
+            </a>
+            <button type="button" class="utility-quick-btn" id="btn-add-requisition">
+              <i class="ph-bold ph-plus"></i>
+              <span>Add</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 1. REQUEST TO YOUR PLANT -->
+        <section id="sec-request-to-plant" style="display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <h2 style="margin: 0; font-size: 1rem; font-weight: 700; color: #5794F2;">Request To Your Plant (2)</h2>
+            <span style="font-size: 0.8rem; color: var(--typo-secondary);">You can change Days.</span>
+          </div>
+          <div style="overflow-x: auto;">
+            <table class="user-table">
+              <thead>
+                <tr>
+                  <th>Sr</th>
+                  <th>Description</th>
+                  <th>Qty</th>
+                  <th>Days</th>
+                  <th>Receiver (Ecno)</th>
+                  <th>Request Date</th>
+                  <th>Issued</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>4000010970 SEAL KIT BCP125 ACTUATOR</td>
+                  <td>1</td>
+                  <td><a href="#days" style="color: var(--typo-blue); font-weight: 600;">120</a></td>
+                  <td>PHS / 8800</td>
+                  <td>29/05/2026</td>
+                  <td><input type="checkbox" aria-label="Issued"> <span style="color: var(--typo-red); font-weight: 700;">✕</span></td>
+                </tr>
+          
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 2. MATERIAL RETURN -->
+        <section id="sec-material-return" style="display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; ">
+            <h2 style="margin: 0; font-size: 1rem; font-weight: 700; color: #5794F2;">Material Return (1)</h2>
+          </div>
+          <div style="overflow-x: auto;">
+            <table class="user-table">
+              <thead>
+                <tr>
+                  <th>Sr</th>
+                  <th>Description</th>
+                  <th>Qty</th>
+                  <th>Days</th>
+                  <th>Receiver (Ecno)</th>
+                  <th>Return Date</th>
+                  <th>Return By</th>
+                  <th>Received</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>3/2 SOV code:- 4000200530 for F1301</td>
+                  <td>2</td>
+                  <td>400</td>
+                  <td>MAJ / 10630</td>
+                  <td>28/02/2026</td>
+                  <td>MAJ</td>
+                  <td><input type="checkbox" aria-label="Received"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. MATERIAL ISSUED FROM OTHER PLANTS -->
+        <section id="sec-issued-from-other" style="display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <h2 style="margin: 0; font-size: 1rem; font-weight: 700; color: #5794F2;">Material Issued From Other Plants (5)</h2>
+          </div>
+          <div style="overflow-x: auto;">
+            <table class="user-table">
+              <thead>
+                <tr>
+                  <th>Sr</th>
+                  <th>Plant</th>
+                  <th>Description</th>
+                  <th>Qty</th>
+                  <th>Days</th>
+                  <th>Receiver (Ecno)</th>
+                  <th>Request Date</th>
+                  <th>Issued By</th>
+                  <th>Duedate</th>
+                  <th>Return</th>
+                </tr>
+              </thead>
+              <tbody>
+
+                <tr>
+                  <td>4</td>
+                  <td>AMM</td>
+                  <td>RS 485 TO RS 232 CONVERTOR</td>
+                  <td>1</td>
+                  <td>5</td>
+                  <td>ARP / 10856</td>
+                  <td>16/05/2026</td>
+                  <td></td>
+                  <td></td>
+                  <td><span style="color: var(--typo-red); font-weight: 700;">✕</span></td>
+                </tr>
+        
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 4. MATERIAL ISSUED TO OTHER PLANTS -->
+        <section id="sec-issued-to-other" style="display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <h2 style="margin: 0; font-size: 1rem; font-weight: 700; color: #5794F2;">Material Issued To Other Plants (1)</h2>
+            <span style="font-size: 0.8rem; color: var(--typo-secondary);">You can change Days to extend duedate.</span>
+          </div>
+          <div style="overflow-x: auto;">
+            <table class="user-table">
+              <thead>
+                <tr>
+                  <th>Sr</th>
+                  <th>Plant</th>
+                  <th>Description</th>
+                  <th>Qty</th>
+                  <th>Days</th>
+                  <th>Receiver (Ecno)</th>
+                  <th>Request Date</th>
+                  <th>Issued By</th>
+                  <th>Duedate</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>AMM</td>
+                  <td>3/2 SOV code:- 4000200530 for F1301</td>
+                  <td>2</td>
+                  <td><a href="#days" style="color: var(--typo-blue); font-weight: 600;">400</a></td>
+                  <td>MAJ / 10630</td>
+                  <td>01/10/2025</td>
+                  <td>ARP</td>
+                  <td>11/11/2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Add Material Requisition Modal -->
+  <div id="add-requisition-modal" class="gnfc-modal-overlay">
+    <div class="gnfc-modal-shell">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title">INST. DEPT. GNFC LTD.</h2>
+          <p class="gnfc-modal-subtitle">Material Requisition Slip</p>
+        </div>
+        <button type="button" id="close-add-modal" class="gnfc-modal-close" aria-label="Close">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+
+      <form id="add-requisition-form">
+        <div class="gnfc-modal-body" style="display: flex; flex-direction: column; gap: 14px; padding: 20px;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
+            <div>
+              <label class="gnfc-modal-label" style="text-transform: none;" for="modal-target-plant">Plant</label>
+              <select id="modal-target-plant" class="gnfc-modal-input">
+                <option value="ACETIC ACID">ACETIC ACID</option>
+                <option value="ETHYLE ACETATE">ETHYLE ACETATE</option>
+                <option value="AMMONIA">AMMONIA</option>
+                <option value="ASGP">ASGP</option>
+                <option value="ANPF">ANPF</option>
+                <option value="BAGGING">BAGGING</option>
+                <option value="BOILER">BOILER</option>
+                <option value="CPSU">CPSU</option>
+                <option value="CMS">CMS</option>
+                <option value="DM">DM</option>
+                <option value="FORMIC ACID">FORMIC ACID</option>
+                <option value="INST WS">INST WS</option>
+                <option value="METHANOL-1">METHANOL-1</option>
+                <option value="METHANOL-2">METHANOL-2</option>
+                <option value="NITRO PHOSPHATE">NITRO PHOSPHATE</option>
+                <option value="STORE">STORE</option>
+                <option value="UREA">UREA</option>
+                <option value="SPP">SPP</option>
+                <option value="ANITDI">ANITDI</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="gnfc-modal-label" style="text-transform: none;" for="modal-receiver">Name Of Receiver</label>
+              <input type="text" id="modal-receiver" class="gnfc-modal-input" value="ENG_TESTER">
+            </div>
+
+            <div>
+              <label class="gnfc-modal-label" style="text-transform: none;" for="modal-date">Date</label>
+              <input type="text" id="modal-date" class="gnfc-modal-input" value="16/12/2026" readonly>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;">
+            <div>
+              <label class="gnfc-modal-label" style="text-transform: none;" for="modal-current-plant">Current Plant</label>
+              <input type="text" id="modal-current-plant" class="gnfc-modal-input" value="BOILER" readonly>
+            </div>
+
+            <div>
+              <label class="gnfc-modal-label" style="text-transform: none;" for="modal-days">For The Days</label>
+              <input type="number" id="modal-days" class="gnfc-modal-input" min="1" placeholder="Enter days">
+            </div>
+
+            <div>
+              <label class="gnfc-modal-label" style="text-transform: none;" for="modal-due-date">Due Date</label>
+              <input type="date" id="modal-due-date" class="gnfc-modal-input">
+            </div>
+
+            <div>
+              <label class="gnfc-modal-label" style="text-transform: none;" for="modal-qty">Qty *</label>
+              <input type="text" id="modal-qty" class="gnfc-modal-input" min="1" value="1" required>
+            </div>
+          </div>
+
+          <div>
+            <label class="gnfc-modal-label" style="text-transform: none;" for="modal-desc">Item Description *</label>
+            <textarea id="modal-desc" class="gnfc-modal-input" rows="3" placeholder="Enter item description..." required></textarea>
+          </div>
+        </div>
+
+        <div class="gnfc-modal-footer">
+          <button type="button" id="cancel-add-modal" class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+          <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const plant = params.get('plant') || 'BOILER';
+      document.getElementById('req-plant-name').textContent = plant;
+      document.getElementById('modal-current-plant').value = plant;
+
+      const modal = document.getElementById('add-requisition-modal');
+      const openBtn = document.getElementById('btn-add-requisition');
+      const closeBtn = document.getElementById('close-add-modal');
+      const cancelBtn = document.getElementById('cancel-add-modal');
+      const form = document.getElementById('add-requisition-form');
+
+      function openModal() {
+        modal.classList.add('is-open');
+      }
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+      }
+
+      openBtn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+      cancelBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        closeModal();
+        form.reset();
+        document.getElementById('modal-current-plant').value = plant;
+      });
+    })();
+  </script>
+</body>
+
+</html>
