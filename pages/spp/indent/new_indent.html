@@ -6,18 +6,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Indent Request | GNFC Instrument Department</title>
 
-  <link rel="stylesheet" href="../../css/phosphor.css">
-  <link rel="stylesheet" href="../../css/theme-vars.css">
-  <link rel="stylesheet" href="../../css/utilities.css">
-  <link rel="stylesheet" href="../../css/common.css">
-  <link rel="stylesheet" href="../../css/pages/style.css">
-  <link rel="stylesheet" href="../../css/modal-ui.css">
-  <link rel="stylesheet" href="spp.css">
+  <link rel="stylesheet" href="../../../css/phosphor.css">
+  <link rel="stylesheet" href="../../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../../css/utilities.css">
+  <link rel="stylesheet" href="../../../css/common.css">
+  <link rel="stylesheet" href="../../../css/pages/style.css">
+  <link rel="stylesheet" href="../../../css/modal-ui.css">
+  <link rel="stylesheet" href="../spp.css">
 
-  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
-  <script src="../../js/theme-control.js"></script>
-  <script src="../../js/sidebar.js" defer></script>
-  <script src="../../js/header.js" defer></script>
+  <script src="../../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../../js/theme-control.js"></script>
+  <script src="../../../js/sidebar.js" defer></script>
+  <script src="../../../js/header.js" defer></script>
+  <script src="../spp-preview-modal.js" defer></script>
   <script>
     window.activePage = 'spp';
   </script>
@@ -38,12 +39,11 @@
         <!-- Header -->
         <section class="spp-hero">
           <div>
-            <h1 class="spp-hero-title">Indent Request</h1>
+            <h1 id="indent-form-title" class="spp-hero-title">Indent Request</h1>
             <p class="spp-hero-subtitle">Plant: <strong id="new-indent-plant" style="color: var(--typo-blue);">BOILER</strong></p>
           </div>
           <div class="flex gap-10px">
-            <a href="indent_index.html" class="spp-action-pill"><i class="ph-bold ph-arrow-left"></i><span>Back</span></a>
-            <a href="spp.html" class="spp-action-pill"><i class="ph-bold ph-house"></i><span>SPP Home</span></a>
+            <a href="../spp.html" class="spp-action-pill"><i class="ph-bold ph-house"></i><span>SPP Home</span></a>
           </div>
         </section>
 
@@ -264,6 +264,30 @@
             </div>
           </section>
 
+          <!-- Edit-Mode Extra Action Row (Fig 11.10) -->
+          <section id="edit-indent-links" class="spp-section-card" style="display: none;">
+            <div class="flex items-center justify-between flex-wrap gap-10px">
+              <div class="flex items-center flex-wrap gap-10px">
+                <a href="indent_specs.html" class="spp-action-pill">
+                  <i class="ph-bold ph-paperclip" style="color: var(--typo-blue);"></i>
+                  <span>Indent Specifications (Attach)</span>
+                </a>
+                <a href="indent_bom.html" class="spp-action-pill">
+                  <i class="ph-bold ph-list-bullets" style="color: var(--typo-green);"></i>
+                  <span>Indent Bill Of Material</span>
+                </a>
+                <a href="spec_formats.html" class="spp-action-pill">
+                  <i class="ph-bold ph-file-text" style="color: var(--typo-purple);"></i>
+                  <span>Standard Spec Formats</span>
+                </a>
+              </div>
+              <a href="indent_print_preview.html" class="spp-action-pill">
+                <i class="ph-bold ph-printer" style="color: var(--typo-orange);"></i>
+                <span>Print Preview</span>
+              </a>
+            </div>
+          </section>
+
           <!-- 5. Through Approvals -->
           <section class="spp-section-card">
             <h2 class="spp-section-title">THROUGH ==&gt;</h2>
@@ -278,10 +302,15 @@
             </div>
           </section>
 
-          <!-- Submit / Cancel -->
-          <div class="flex justify-end gap-12px">
-            <a href="indent_index.html" class="gnfc-modal-btn gnfc-modal-btn-secondary text-none">Cancel</a>
-            <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary">Save Indent</button>
+          <!-- Submit / Cancel / Delete -->
+          <div class="flex justify-between items-center gap-12px">
+            <div>
+              <button type="button" id="btn-delete-indent" class="gnfc-modal-btn gnfc-modal-btn-danger" style="display: none;">Delete</button>
+            </div>
+            <div class="flex gap-12px">
+              <a href="indent_index.html" class="gnfc-modal-btn gnfc-modal-btn-secondary text-none">Cancel</a>
+              <button type="submit" id="btn-save-indent" class="gnfc-modal-btn gnfc-modal-btn-primary">Save Indent</button>
+            </div>
           </div>
 
         </form>
@@ -294,9 +323,23 @@
     (function () {
       const params = new URLSearchParams(window.location.search);
       const plant = params.get('plant');
+      const mode = params.get('mode');
       if (plant) {
         document.getElementById('new-indent-plant').textContent = plant;
       }
+
+      if (mode === 'edit') {
+        document.getElementById('indent-form-title').textContent = 'Edit Indent Request';
+        document.getElementById('edit-indent-links').style.display = 'block';
+        document.getElementById('btn-delete-indent').style.display = 'inline-flex';
+        document.getElementById('btn-save-indent').textContent = 'Save';
+      }
+
+      document.getElementById('btn-delete-indent').addEventListener('click', function () {
+        if (confirm('Are you sure you want to delete this indent request?')) {
+          window.location.href = 'indent_index.html';
+        }
+      });
 
       document.getElementById('new-indent-form').addEventListener('submit', function (e) {
         e.preventDefault();
@@ -304,6 +347,26 @@
       });
     })();
   </script>
+  <!-- Print Preview Modal (Static HTML) -->
+  <div id="spp-print-preview-modal" class="gnfc-modal-overlay">
+    <div class="gnfc-modal-shell gnfc-modal-shell--wide spp-preview-shell">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title" id="spp-preview-title">Print Preview</h2>
+        </div>
+        <button type="button" class="gnfc-modal-close" id="spp-preview-close" aria-label="Close">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+      <div class="gnfc-modal-body spp-preview-body">
+        <iframe id="spp-preview-frame" class="spp-preview-iframe" title="Print Preview"></iframe>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button type="button" class="gnfc-modal-btn gnfc-modal-btn-secondary" id="spp-preview-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
 </body>
 
 </html>

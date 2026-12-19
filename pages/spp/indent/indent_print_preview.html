@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indent Request — Print Preview</title>
+
+  <link rel="stylesheet" href="../../../css/phosphor.css">
+  <link rel="stylesheet" href="../../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../../css/utilities.css">
+  <link rel="stylesheet" href="../../../css/common.css">
+  <link rel="stylesheet" href="../../../css/pages/style.css">
+  <link rel="stylesheet" href="../spp.css">
+
+  <script src="../../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../../js/theme-control.js"></script>
+  <script src="../../../js/sidebar.js" defer></script>
+  <script src="../../../js/header.js" defer></script>
+  <script src="../spp-preview-modal.js"></script>
+  <script>
+    window.activePage = 'spp';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="Indent Request Print Preview" data-back="indent_index.html"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="spp-page-content">
+
+        <!-- Top Controls (Hidden when printing) -->
+        <div class="print-toolbar">
+          <div class="print-toolbar-group">
+            <span>Indent Request Print Preview</span>
+          </div>
+          <div class="print-toolbar-group">
+            <a href="indent_index.html" class="print-btn print-btn--secondary">
+              <i class="ph-bold ph-arrow-left"></i> Back
+            </a>
+          </div>
+        </div>
+
+        <!-- Printable Document Sheet -->
+        <div class="print-sheet">
+          <div class="sheet-top">
+            <img src="../../../assets/images/print_privie_logo.png" alt="GNFC Logo" class="sheet-logo">
+            <div class="sheet-title-block">
+              <h1>Indent Request</h1>
+              <p id="sheet-plant">BOILER</p>
+              <p style="font-size: 0.78rem; font-weight: 500;">SPP</p>
+            </div>
+          </div>
+
+          <table class="sheet-table" style="margin-bottom: 14px;">
+            <thead>
+              <tr>
+                <th>SAP PR NO</th>
+                <th>TRACKING NO</th>
+                <th>CAPITAL</th>
+                <th>DATE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="text-align: center;" id="sheet-pr">PR-00001</td>
+                <td style="text-align: center;">IN-BL26-3773</td>
+                <td style="text-align: center;">No</td>
+                <td style="text-align: center;">25/11/2026</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <table class="sheet-table" style="margin-bottom: 14px;">
+            <thead>
+              <tr>
+                <th style="width: 45%;">DESCRIPTION</th>
+                <th style="width: 55%;">JUSTIFICATION</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>DP TRANSMITTER FOR BHEL BOILER NG BURNER FLOW.</td>
+                <td>EXISTING TRANSMITTER'S ADJUSTABLE SPAN RANGE IS HIGH. DUE TO THIS ITS ZERO IS DRIFTING VERY FREQUENTLY.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <table class="sheet-table" style="margin-bottom: 14px;">
+            <thead>
+              <tr>
+                <th style="text-align: left;">VENDOR'S NAME / ADDRESS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>EMERSON PROCESS MANAGEMENT INDIA PVT LTD</td>
+              </tr>
+              <tr>
+                <td>ABB INDIA LIMITED</td>
+              </tr>
+              <tr>
+                <td>YOKOGAWA INDIA LTD.</td>
+              </tr>
+              <tr>
+                <td>FUJI ELECTRIC INDIA PVT LTD.</td>
+              </tr>
+              <tr>
+                <td>MEASUREMENT &amp; CONTROL (HONEYWELL MAKE)</td>
+              </tr>
+              <tr>
+                <td>SIEMENS LTD.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <table class="sheet-table">
+            <thead>
+              <tr>
+                <th>SIE/M/SM</th>
+                <th>SM</th>
+                <th>CM/AGM</th>
+                <th>AGM</th>
+                <th>SPP(AGM)</th>
+                <th>SPP(M/SM)</th>
+                <th>PURCHASE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="text-align: center;">PMP</td>
+                <td style="text-align: center;">N.A</td>
+                <td style="text-align: center;">RTP</td>
+                <td style="text-align: center;">RKP</td>
+                <td style="text-align: center;">RTP</td>
+                <td style="text-align: center;">HDP</td>
+                <td style="text-align: center;">SMS</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="sheet-footer">
+            GNFC Instrument Department — Spares Planning &amp; Procurement
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const plant = params.get('plant');
+      const pr = params.get('pr');
+      if (plant) document.getElementById('sheet-plant').textContent = plant;
+      if (pr) document.getElementById('sheet-pr').textContent = pr;
+    })();
+  </script>
+</body>
+
+</html>

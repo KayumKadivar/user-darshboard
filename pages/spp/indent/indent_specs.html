@@ -6,18 +6,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Indent Specifications | GNFC Instrument Department</title>
 
-  <link rel="stylesheet" href="../../css/phosphor.css">
-  <link rel="stylesheet" href="../../css/theme-vars.css">
-  <link rel="stylesheet" href="../../css/utilities.css">
-  <link rel="stylesheet" href="../../css/common.css">
-  <link rel="stylesheet" href="../../css/pages/style.css">
-  <link rel="stylesheet" href="../../css/modal-ui.css">
-  <link rel="stylesheet" href="spp.css">
+  <link rel="stylesheet" href="../../../css/phosphor.css">
+  <link rel="stylesheet" href="../../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../../css/utilities.css">
+  <link rel="stylesheet" href="../../../css/common.css">
+  <link rel="stylesheet" href="../../../css/pages/style.css">
+  <link rel="stylesheet" href="../../../css/modal-ui.css">
+  <link rel="stylesheet" href="../spp.css">
 
-  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
-  <script src="../../js/theme-control.js"></script>
-  <script src="../../js/sidebar.js" defer></script>
-  <script src="../../js/header.js" defer></script>
+  <script src="../../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../../js/vendor/sweetalert2.all.min.js"></script>
+  <script src="../../../js/theme-control.js"></script>
+  <script src="../../../js/sidebar.js" defer></script>
+  <script src="../../../js/header.js" defer></script>
+  <script src="../spp-table-sort.js" defer></script>
   <script>
     window.activePage = 'spp';
   </script>
@@ -44,25 +46,24 @@
               Date: <strong>03/12/2026</strong> &nbsp;|&nbsp;
               Tracking No: <strong>IN-BL26-</strong>
             </p>
-            <p class="spp-hero-subtitle">Item: <strong id="spec-item">Sample Indent Item 1</strong></p>
+            <p class="spp-hero-subtitle">Item: Sample Indent Item 1</p>
           </div>
           <div class="flex gap-10px">
-            <a href="indent_index.html" class="spp-action-pill"><i class="ph-bold ph-arrow-left"></i><span>Back</span></a>
-            <a href="spp.html" class="spp-action-pill"><i class="ph-bold ph-house"></i><span>SPP Home</span></a>
+            <a href="../spp.html" class="spp-action-pill"><i class="ph-bold ph-house"></i><span>SPP Home</span></a>
           </div>
         </section>
 
         <!-- Action Bar -->
         <div class="flex items-center justify-between flex-wrap gap-10px">
-          <div class="flex items-center gap-10px">
+          <div class="flex items-center gap-8px">
+            <button type="button" id="btn-attach-file" class="spp-action-pill spp-action-pill--primary">
+              <i class="ph-bold ph-folder-plus"></i><span>Attach File(s)</span>
+            </button>
             <button type="button" id="btn-not-applicable" class="spp-action-pill">
               <i class="ph-bold ph-prohibit"></i><span>Not Applicable</span>
             </button>
-            <button type="button" id="btn-attach-file" class="spp-action-pill" style="border-color: var(--typo-blue); color: var(--typo-blue);">
-              <i class="ph-bold ph-folder-plus"></i><span>Attach File(s)</span>
-            </button>
           </div>
-          <button type="button" id="btn-spec-trash" class="spp-action-pill" style="color: var(--typo-red); border-color: rgba(242, 73, 92, 0.35);">
+          <button type="button" id="btn-spec-trash" class="spp-action-pill spp-action-pill--danger">
             <i class="ph-bold ph-trash"></i><span>Deleted Files</span>
           </button>
         </div>
@@ -76,7 +77,8 @@
                 <th>Type</th>
                 <th>Size</th>
                 <th>Last Modified</th>
-                <th>Action</th>
+                <th>Comment</th>
+                <th class="spp-actions-col">Action</th>
               </tr>
             </thead>
             <tbody id="spec-tbody">
@@ -90,13 +92,11 @@
                 <td>XLSX File</td>
                 <td>120kb</td>
                 <td>24/01/2026 User A 11:26:20</td>
-                <td>
-                  <div class="flex gap-6px">
-                    <button type="button" class="spp-action-pill btn-view-comment" data-doc="sample_spec_doc.xlsx" data-by="User A" data-comment="Sample specification document for review." style="padding: 4px 8px;" title="View Comment">
-                      <i class="ph-bold ph-chat-text"></i>
-                    </button>
-                    <button type="button" class="spp-action-pill btn-delete-spec" style="padding: 4px 8px; color: var(--typo-red);" title="Delete">
-                      <i class="ph-bold ph-x"></i>
+                <td>Sample specification document for review.</td>
+                <td class="spp-actions-col">
+                  <div class="spp-action-icons">
+                    <button type="button" class="spp-action-pill spp-action-danger btn-delete-spec" title="Delete">
+                      <i class="ph-bold ph-trash"></i>
                     </button>
                   </div>
                 </td>
@@ -204,20 +204,35 @@
                 <th>Type</th>
                 <th>Size Kb</th>
                 <th>Date Modified</th>
+                <th class="spp-actions-col">Action</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody id="recycle-tbody">
               <tr>
                 <td>sample_deleted_1.xls</td>
                 <td>Microsoft Excel Worksheet</td>
                 <td>47</td>
                 <td>14/12/2025</td>
+                <td class="spp-actions-col">
+                  <div class="spp-action-icons">
+                    <button type="button" class="spp-action-pill spp-action-danger btn-perm-delete" data-file="sample_deleted_1.xls" title="Delete Permanently">
+                      <i class="ph-bold ph-trash"></i>
+                    </button>
+                  </div>
+                </td>
               </tr>
               <tr>
                 <td>sample_deleted_2.xls</td>
                 <td>Microsoft Excel Worksheet</td>
                 <td>58</td>
                 <td>12/02/2026</td>
+                <td class="spp-actions-col">
+                  <div class="spp-action-icons">
+                    <button type="button" class="spp-action-pill spp-action-danger btn-perm-delete" data-file="sample_deleted_2.xls" title="Delete Permanently">
+                      <i class="ph-bold ph-trash"></i>
+                    </button>
+                  </div>
+                </td>
               </tr>
             </tbody>
           </table>
@@ -284,6 +299,83 @@
       document.getElementById('close-recycle-modal').addEventListener('click', closeRecycle);
       document.getElementById('close-recycle-footer').addEventListener('click', closeRecycle);
       recycleModal.addEventListener('click', function (e) { if (e.target === recycleModal) closeRecycle(); });
+
+      // Theme-aware SweetAlert2 delete confirmation helpers
+      function getSwalColors() {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        return {
+          background: isLight ? '#ffffff' : '#181b1f',
+          color: isLight ? '#1f2937' : '#f1f5f9'
+        };
+      }
+
+      // Permanent Delete in Indent Recycle Bin modal
+      document.querySelectorAll('.btn-perm-delete').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const row = btn.closest('tr');
+          const fileName = btn.getAttribute('data-file') || 'this file';
+          const theme = getSwalColors();
+
+          Swal.fire({
+            title: 'Delete Permanently?',
+            text: '"' + fileName + '" will be permanently deleted from Recycle Bin.',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#F2495C',
+            cancelButtonColor: '#475569',
+            confirmButtonText: 'Yes, Delete',
+            cancelButtonText: 'Cancel',
+            background: theme.background,
+            color: theme.color
+          }).then(result => {
+            if (result.isConfirmed) {
+              Swal.fire({
+                title: 'Deleted!',
+                text: '"' + fileName + '" has been permanently deleted.',
+                icon: 'success',
+                timer: 1400,
+                showConfirmButton: false,
+                background: theme.background,
+                color: theme.color
+              });
+            }
+          });
+        });
+      });
+
+      // Delete confirmation on main specifications table
+      document.querySelectorAll('.btn-delete-spec').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const row = btn.closest('tr');
+          const fileName = row.children[0].textContent.trim() || 'this file';
+          const theme = getSwalColors();
+
+          Swal.fire({
+            title: 'Delete Attachment?',
+            text: 'Move "' + fileName + '" to Indent Recycle Bin?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#F2495C',
+            cancelButtonColor: '#475569',
+            confirmButtonText: 'Yes, Delete',
+            cancelButtonText: 'Cancel',
+            background: theme.background,
+            color: theme.color
+          }).then(result => {
+            if (result.isConfirmed) {
+              Swal.fire({
+                title: 'Deleted!',
+                text: '"' + fileName + '" moved to Recycle Bin.',
+                icon: 'success',
+                timer: 1400,
+                showConfirmButton: false,
+                background: theme.background,
+                color: theme.color
+              });
+            }
+          });
+        });
+      });
     })();
   </script>
 </body>

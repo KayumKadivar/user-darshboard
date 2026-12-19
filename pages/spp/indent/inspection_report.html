@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inspection Report | GNFC Instrument Department</title>
+
+  <link rel="stylesheet" href="../../../css/phosphor.css">
+  <link rel="stylesheet" href="../../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../../css/utilities.css">
+  <link rel="stylesheet" href="../../../css/common.css">
+  <link rel="stylesheet" href="../../../css/pages/style.css">
+  <link rel="stylesheet" href="../../../css/modal-ui.css">
+  <link rel="stylesheet" href="../spp.css">
+
+  <script src="../../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../../js/theme-control.js"></script>
+  <script src="../../../js/sidebar.js" defer></script>
+  <script src="../../../js/header.js" defer></script>
+  <script>
+    window.activePage = 'spp';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="Inspection Report" data-back="indent_index.html"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="spp-page-content">
+
+        <!-- Header -->
+        <section class="spp-hero">
+          <div>
+            <h1 class="spp-hero-title">Inspection Report</h1>
+            <p class="spp-hero-subtitle">Plant: <strong id="insp-plant-name" style="color: var(--typo-blue);">ACETIC ACID</strong></p>
+          </div>
+          <div class="flex gap-10px" style="flex-wrap: wrap;">
+            <a href="../spp.html" class="spp-action-pill"><i class="ph-bold ph-house"></i><span>SPP Home</span></a>
+          </div>
+        </section>
+
+        <form id="inspection-form" class="flex flex-col gap-10px">
+
+          <!-- Record Navigation & Meta -->
+          <section class="spp-section-card">
+            <div class="flex justify-between items-center gap-12px mb-12px" style="flex-wrap: wrap;">
+              <div style="font-size: 0.88rem; font-weight: 700; color: var(--app-text-strong);">
+                INSPECTION RECORD NO: <span id="insp-rec-no" style="color: var(--typo-blue);">1</span> / Total: 1
+              </div>
+              <div class="flex gap-8px">
+                <button type="button" class="spp-action-pill" style="padding: 5px 10px;" title="Previous Record"><i class="ph-bold ph-caret-left"></i><span>Prev</span></button>
+                <button type="button" class="spp-action-pill" style="padding: 5px 10px;" title="Next Record"><span>Next</span><i class="ph-bold ph-caret-right"></i></button>
+              </div>
+            </div>
+
+            <div class="form-grid grid-cols-12 gap-12px">
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">TRACKING NO</label>
+                <input type="text" class="gnfc-modal-input" value="IN-AA26-3649" readonly>
+              </div>
+              <div class="col-span-3">
+                <label class="gnfc-modal-label text-none">P.O. NO / DATE</label>
+                <input type="text" class="gnfc-modal-input" value="BKN/450006762 (04/12/2026)" readonly>
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">INDENT DATE</label>
+                <input type="text" class="gnfc-modal-input" value="25/11/2026" readonly>
+              </div>
+              <div class="col-span-1">
+                <label class="gnfc-modal-label text-none">DATE</label>
+                <input type="text" class="gnfc-modal-input" value="19/12/2026" readonly>
+              </div>
+              <div class="col-span-1">
+                <label class="gnfc-modal-label text-none">BY</label>
+                <input type="text" class="gnfc-modal-input" value="BJL" readonly>
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">INSPECTED ON</label>
+                <input type="text" class="gnfc-modal-input" value="12/12/2026">
+              </div>
+              <div class="col-span-1">
+                <label class="gnfc-modal-label text-none">INSP. BY</label>
+                <select class="gnfc-modal-input">
+                  <option value="BJL" selected>BJL</option>
+                  <option value="JBM">JBM</option>
+                  <option value="RVS">RVS</option>
+                </select>
+              </div>
+
+              <div class="col-span-7">
+                <label class="gnfc-modal-label text-none">SUPPLIER</label>
+                <input type="text" class="gnfc-modal-input" value="M/S RIDDHI ELECTRIC, ANKLESHWAR" readonly>
+              </div>
+              <div class="col-span-5">
+                <label class="gnfc-modal-label text-none">SUPPLIER CODE</label>
+                <input type="text" class="gnfc-modal-input" value="RIDDHI ELECTRICAL / 103719" readonly>
+              </div>
+            </div>
+          </section>
+
+          <!-- Static Items Table -->
+          <section class="spp-section-card">
+            <div class="flex justify-between items-center mb-10px">
+              <h2 class="spp-section-title" style="border: none; padding: 0;"><i class="ph-bold ph-list-checks"></i><span>Inspection Items</span></h2>
+              <div class="flex gap-8px">
+                <button type="button" id="btn-add-insp-row" class="spp-action-pill" style="padding: 5px 10px;"><i class="ph-bold ph-plus"></i><span>Add Row</span></button>
+                <button type="button" id="btn-rem-insp-row" class="spp-action-pill" style="padding: 5px 10px;"><i class="ph-bold ph-minus"></i><span>Remove Last</span></button>
+              </div>
+            </div>
+
+            <div style="overflow-x: auto;">
+              <table class="user-table">
+                <thead>
+                  <tr>
+                    <th style="width: 50px;">Sr</th>
+                    <th style="width: 170px;">Item Code</th>
+                    <th>Description</th>
+                    <th style="width: 90px;">Qty</th>
+                    <th style="width: 120px;">Qty Received</th>
+                    <th style="width: 120px;">Qty Accepted</th>
+                  </tr>
+                </thead>
+                <tbody id="insp-tbody">
+                  <tr>
+                    <td>1</td>
+                    <td><input type="text" class="gnfc-modal-input" value="475881127D"></td>
+                    <td><input type="text" class="gnfc-modal-input" value="PVC TRUFF WITH COVER, 45MMW X 100MMH IN 1MTR PIECE"></td>
+                    <td><input type="number" class="gnfc-modal-input" value="5"></td>
+                    <td><input type="number" class="gnfc-modal-input" value="5"></td>
+                    <td><input type="number" class="gnfc-modal-input" value="5"></td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td><input type="text" class="gnfc-modal-input" value="475881128D"></td>
+                    <td><input type="text" class="gnfc-modal-input" value="PVC TRUFF WITH COVER, 75MMW X 100MMH"></td>
+                    <td><input type="number" class="gnfc-modal-input" value="5"></td>
+                    <td><input type="number" class="gnfc-modal-input" value="5"></td>
+                    <td><input type="number" class="gnfc-modal-input" value="5"></td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td><input type="text" class="gnfc-modal-input" value="475881129D"></td>
+                    <td><input type="text" class="gnfc-modal-input" value="PVC TRUFF WITH COVER, 100MMW X 100MMH"></td>
+                    <td><input type="number" class="gnfc-modal-input" value="5"></td>
+                    <td><input type="number" class="gnfc-modal-input" value="5"></td>
+                    <td><input type="number" class="gnfc-modal-input" value="5"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Inspection Checklist -->
+          <section class="spp-section-card">
+            <h2 class="spp-section-title"><i class="ph-bold ph-check-square-offset"></i><span>Inspection Checklist</span></h2>
+            <div style="overflow-x: auto;">
+              <table class="user-table">
+                <tbody>
+                  <tr>
+                    <th style="text-align: left; width: 22%;">PHYSICAL INSPECTION</th>
+                    <td style="width: 28%;">
+                      <label style="margin-right: 14px;"><input type="radio" name="phys_insp" checked> OK</label>
+                      <label><input type="radio" name="phys_insp"> NOT OK</label>
+                    </td>
+                    <th style="text-align: left; width: 22%;">VERIFICATION AS PER SPEC.</th>
+                    <td style="width: 28%;">
+                      <label style="margin-right: 14px;"><input type="radio" name="verif_spec" checked> OK</label>
+                      <label><input type="radio" name="verif_spec"> NOT OK</label>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th style="text-align: left;">DIMENSIONAL CHECK</th>
+                    <td>
+                      <label style="margin-right: 14px;"><input type="radio" name="dim_chk" checked> OK</label>
+                      <label><input type="radio" name="dim_chk"> NOT OK</label>
+                    </td>
+                    <th style="text-align: left;">TEST / MATERIAL CERTIFICATES</th>
+                    <td>
+                      <label style="margin-right: 12px;"><input type="radio" name="test_cert"> RECEIVED</label>
+                      <label style="margin-right: 12px;"><input type="radio" name="test_cert"> NOT RECEIVED</label>
+                      <label><input type="radio" name="test_cert" checked> NOT ASKED</label>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th style="text-align: left;">FUNCTIONAL CHECK</th>
+                    <td>
+                      <label style="margin-right: 12px;"><input type="radio" name="func_chk"> OK</label>
+                      <label style="margin-right: 12px;"><input type="radio" name="func_chk"> NOT OK</label>
+                      <label><input type="radio" name="func_chk" checked> NOT REQUIRED</label>
+                    </td>
+                    <th style="text-align: left;">MATERIAL ACCEPTED</th>
+                    <td>
+                      <label style="margin-right: 12px;"><input type="radio" name="mat_acc" checked> OK</label>
+                      <label style="margin-right: 12px;"><input type="radio" name="mat_acc"> NOT OK</label>
+                      <label style="margin-right: 12px;"><input type="radio" name="mat_acc"> PARTLY ACCEPTED</label>
+                      <label><input type="radio" name="mat_acc"> WITH DISCREPANCY</label>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th style="text-align: left;">INSTRUMENT MANUAL</th>
+                    <td colspan="3">
+                      <label style="margin-right: 12px;"><input type="radio" name="inst_man"> RECEIVED</label>
+                      <label style="margin-right: 12px;"><input type="radio" name="inst_man"> NOT RECEIVED</label>
+                      <label><input type="radio" name="inst_man" checked> NOT ASKED</label>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="mt-12px">
+              <label class="gnfc-modal-label text-none">INSPECTION REMARKS</label>
+              <textarea class="gnfc-modal-input" rows="2" placeholder="Enter inspection remarks..."></textarea>
+            </div>
+          </section>
+
+          <div class="flex justify-end gap-10px">
+            <a href="indent_index.html" class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</a>
+            <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary">Save</button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const tbody = document.getElementById('insp-tbody');
+      document.getElementById('btn-add-insp-row').addEventListener('click', function () {
+        const idx = tbody.children.length + 1;
+        const tr = document.createElement('tr');
+        tr.innerHTML = '<td>' + idx + '</td>' +
+          '<td><input type="text" class="gnfc-modal-input"></td>' +
+          '<td><input type="text" class="gnfc-modal-input"></td>' +
+          '<td><input type="number" class="gnfc-modal-input"></td>' +
+          '<td><input type="number" class="gnfc-modal-input"></td>' +
+          '<td><input type="number" class="gnfc-modal-input"></td>';
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('btn-rem-insp-row').addEventListener('click', function () {
+        if (tbody.children.length > 1) tbody.removeChild(tbody.lastElementChild);
+      });
+
+      document.getElementById('inspection-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        alert('Inspection report saved successfully.');
+        window.location.href = 'indent_index.html';
+      });
+    })();
+  </script>
+</body>
+
+</html>

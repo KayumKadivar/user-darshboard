@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Procurement Detail | GNFC Instrument Department</title>
+
+  <link rel="stylesheet" href="../../../css/phosphor.css">
+  <link rel="stylesheet" href="../../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../../css/utilities.css">
+  <link rel="stylesheet" href="../../../css/common.css">
+  <link rel="stylesheet" href="../../../css/pages/style.css">
+  <link rel="stylesheet" href="../../../css/modal-ui.css">
+  <link rel="stylesheet" href="../spp.css">
+
+  <script src="../../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../../js/theme-control.js"></script>
+  <script src="../../../js/sidebar.js" defer></script>
+  <script src="../../../js/header.js" defer></script>
+  <script>
+    window.activePage = 'spp';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="Procurement Detail" data-back="indent_index.html"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="spp-page-content">
+
+        <!-- Unified Header & Action Toolbar -->
+        <section class="spp-index-header">
+          <div class="spp-index-top">
+            <div class="spp-index-heading">
+              <h1 class="spp-hero-title">Procurement Detail</h1>
+              <span class="spp-plant-badge">
+                <i class="ph-bold ph-factory"></i>
+                <span id="proc-plant-name">ACETIC ACID</span>
+              </span>
+            </div>
+            <div class="spp-index-controls">
+              <a href="../spp.html" class="spp-action-pill">
+                <i class="ph-bold ph-house"></i><span>SPP Home</span>
+              </a>
+            </div>
+          </div>
+
+          <nav class="spp-index-toolbar" aria-label="Procurement Actions">
+            <div class="spp-toolbar-group">
+              <button type="button" id="btn-open-history" class="spp-action-pill spp-action-pill--blue">
+                <i class="ph-bold ph-clock-counter-clockwise"></i><span>File History</span>
+              </button>
+              <button type="button" id="btn-open-remark" class="spp-action-pill spp-action-pill--orange">
+                <i class="ph-bold ph-note-pencil"></i><span>Remarks</span>
+              </button>
+              <a href="inspection_report.html" class="spp-action-pill spp-action-pill--green">
+                <i class="ph-bold ph-clipboard-text"></i><span>Inspection</span>
+              </a>
+              <a href="technical_recommendation.html" class="spp-action-pill spp-action-pill--purple">
+                <i class="ph-bold ph-checks"></i><span>Technical Recommendation (TR)</span>
+              </a>
+            </div>
+          </nav>
+        </section>
+
+        <form id="procurement-form" class="flex flex-col gap-10px">
+
+          <!-- 1. Indent Summary (Auto-imported) -->
+          <section class="spp-section-card">
+            <h2 class="spp-section-title"><i class="ph-bold ph-file-text"></i><span>Indent Summary</span></h2>
+            <div class="form-grid grid-cols-12 gap-12px">
+              <div class="col-span-1">
+                <label class="gnfc-modal-label text-none">DEPT</label>
+                <input type="text" class="gnfc-modal-input" value="INST" readonly>
+              </div>
+              <div class="col-span-1">
+                <label class="gnfc-modal-label text-none">PLANT</label>
+                <input type="text" id="proc-plant-code" class="gnfc-modal-input" value="AA" readonly>
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">SAP PR NO</label>
+                <input type="text" id="proc-pr-no" class="gnfc-modal-input" value="PR-00001" readonly>
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">INDENT DATE</label>
+                <input type="text" class="gnfc-modal-input" value="25/11/2026" readonly>
+              </div>
+              <div class="col-span-3">
+                <label class="gnfc-modal-label text-none">INDENT DESCRIPTION</label>
+                <input type="text" id="proc-desc" class="gnfc-modal-input" value="Sample Indent Item 3 — Network Converter" readonly>
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">DATE</label>
+                <input type="text" class="gnfc-modal-input" value="19/12/2026" readonly>
+              </div>
+              <div class="col-span-1">
+                <label class="gnfc-modal-label text-none">BY</label>
+                <input type="text" class="gnfc-modal-input" value="JBM" readonly>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Classification & Purchase Order Info -->
+          <section class="spp-section-card">
+            <h2 class="spp-section-title"><i class="ph-bold ph-shopping-cart"></i><span>PO &amp; Supplier Details</span></h2>
+            <div class="form-grid grid-cols-12 gap-12px">
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">MAINT. / MODIF.</label>
+                <input type="text" class="gnfc-modal-input" value="MODIFICATION">
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">PROPRIETARY</label>
+                <select class="gnfc-modal-input">
+                  <option value="No" selected>No</option>
+                  <option value="Yes">Yes</option>
+                </select>
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">SUPPLIER TYPE</label>
+                <select id="proc-supplier-type" class="gnfc-modal-input">
+                  <option value="IND" selected>IND</option>
+                  <option value="IMP">IMP</option>
+                </select>
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">DELIVERY</label>
+                <select class="gnfc-modal-input">
+                  <option value="NORMAL">NORMAL</option>
+                  <option value="URGENT" selected>URGENT</option>
+                  <option value="SHUTDOWN">SHUTDOWN</option>
+                </select>
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">PURCHASE GROUP</label>
+                <input type="text" class="gnfc-modal-input" value="DKU">
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">GROUP</label>
+                <select class="gnfc-modal-input">
+                  <option value="PAM" selected>PAM</option>
+                  <option value="SKT">SKT</option>
+                  <option value="BIS">BIS</option>
+                  <option value="PBG">PBG</option>
+                </select>
+              </div>
+
+              <div class="col-span-3">
+                <label class="gnfc-modal-label text-none">P.O. NO</label>
+                <input type="text" class="gnfc-modal-input" value="BKN/450006762">
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">P.O. DATE</label>
+                <input type="text" class="gnfc-modal-input" value="04/12/2026" placeholder="DD/MM/YYYY">
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">DUE DATE</label>
+                <input type="text" class="gnfc-modal-input" value="19/12/2026" placeholder="DD/MM/YYYY">
+              </div>
+              <div class="col-span-5">
+                <label class="gnfc-modal-label text-none">VENDOR / CODE</label>
+                <input type="text" class="gnfc-modal-input" value="RIDDHI ELECTRICAL / 103719">
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Value & Quantity Summary -->
+          <section class="spp-section-card">
+            <h2 class="spp-section-title"><i class="ph-bold ph-currency-inr"></i><span>PO Value &amp; Item Quantity</span></h2>
+            <div class="form-grid grid-cols-12 gap-12px">
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">P.O. VALUE (Rs)</label>
+                <input type="number" step="0.01" id="proc-po-val" class="gnfc-modal-input" value="2909">
+              </div>
+              <div class="col-span-1">
+                <label class="gnfc-modal-label text-none">TAX (%)</label>
+                <input type="number" step="0.01" id="proc-tax" class="gnfc-modal-input" value="18">
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">TOT. P.O. VALUE (Rs)</label>
+                <input type="text" id="proc-tot-po-val" class="gnfc-modal-input" value="3432.62" readonly>
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">TOT ITEM</label>
+                <input type="number" class="gnfc-modal-input" value="15">
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">ITEM ACCEPTED</label>
+                <input type="number" class="gnfc-modal-input" value="15">
+              </div>
+              <div class="col-span-1">
+                <label class="gnfc-modal-label text-none">REJECTED</label>
+                <input type="number" class="gnfc-modal-input" value="0">
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">PENDING</label>
+                <input type="number" class="gnfc-modal-input" value="0">
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. File Movement & Receipt / Inspection Status -->
+          <section class="spp-section-card">
+            <h2 class="spp-section-title"><i class="ph-bold ph-truck"></i><span>File Movement &amp; Receipt / Inspection</span></h2>
+            <div class="form-grid grid-cols-12 gap-12px">
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">FROM</label>
+                <select class="gnfc-modal-input">
+                  <option value="">-- Select --</option>
+                  <option value="SPP">SPP</option>
+                  <option value="PUR">PUR</option>
+                  <option value="INST">INST</option>
+                </select>
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">FROM DATE</label>
+                <input type="text" class="gnfc-modal-input" placeholder="DD/MM/YYYY">
+              </div>
+              <div class="col-span-4">
+                <label class="gnfc-modal-label text-none">MOVEMENT COMMENTS</label>
+                <input type="text" class="gnfc-modal-input" placeholder="Enter comment">
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">TO</label>
+                <select class="gnfc-modal-input">
+                  <option value="">-- Select --</option>
+                  <option value="SPP">SPP</option>
+                  <option value="PUR">PUR</option>
+                  <option value="INST">INST</option>
+                </select>
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">TO DATE</label>
+                <input type="text" class="gnfc-modal-input" placeholder="DD/MM/YYYY">
+              </div>
+
+              <div class="col-span-3">
+                <label class="gnfc-modal-label text-none">MIR NO / DATE</label>
+                <input type="text" class="gnfc-modal-input" value="5-238208 / 10-12-2026 (15)">
+              </div>
+              <div class="col-span-3">
+                <label class="gnfc-modal-label text-none">DR NO / DATE</label>
+                <input type="text" class="gnfc-modal-input">
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">INSPECTED</label>
+                <input type="text" class="gnfc-modal-input" value="Yes" readonly>
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">INSP. REMINDER DATE</label>
+                <input type="text" class="gnfc-modal-input" value="15/12/2026">
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">REMINDER</label>
+                <select class="gnfc-modal-input">
+                  <option value="No" selected>No</option>
+                  <option value="Yes">Yes</option>
+                </select>
+              </div>
+
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">INT. RECD. ON</label>
+                <input type="text" class="gnfc-modal-input" value="10/12/2026">
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">INSP. BY</label>
+                <input type="text" class="gnfc-modal-input" value="BJL" readonly>
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">INSP. DATE</label>
+                <input type="text" class="gnfc-modal-input" value="12/12/2026" readonly>
+              </div>
+              <div class="col-span-6">
+                <label class="gnfc-modal-label text-none">INSP. REMARK</label>
+                <input type="text" class="gnfc-modal-input" value="REPEAT PO WAS PLACED." readonly>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. Comments, Budget & File Close -->
+          <section class="spp-section-card">
+            <h2 class="spp-section-title"><i class="ph-bold ph-lock-simple"></i><span>Comments, Accounts &amp; File Status</span></h2>
+            <div class="form-grid grid-cols-12 gap-12px">
+              <div class="col-span-12">
+                <label class="gnfc-modal-label text-none">PURCHASE COMMENT</label>
+                <input type="text" class="gnfc-modal-input">
+              </div>
+              <div class="col-span-4">
+                <label class="gnfc-modal-label text-none">FINAL RECOMMENDATION</label>
+                <input type="text" class="gnfc-modal-input" readonly>
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">FUND CENTER</label>
+                <input type="text" class="gnfc-modal-input" value="107405" readonly>
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">ACC. CODE</label>
+                <input type="text" class="gnfc-modal-input" value="263106" readonly>
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none">BGT. VALUE</label>
+                <input type="text" class="gnfc-modal-input">
+              </div>
+              <div class="col-span-2 flex items-center gap-8px" style="padding-top: 22px;">
+                <input type="checkbox" id="proc-file-closed">
+                <label for="proc-file-closed" style="font-size: 0.84rem; font-weight: 600; color: var(--app-text-strong); cursor: pointer;">FILE CLOSED</label>
+              </div>
+              <div class="col-span-12">
+                <label class="gnfc-modal-label text-none">REASON TO CLOSE FILE</label>
+                <input type="text" id="proc-close-reason" class="gnfc-modal-input" placeholder="Required if closing file (min 6 chars)">
+              </div>
+              <div class="col-span-12">
+                <label class="gnfc-modal-label text-none">REMARK</label>
+                <textarea class="gnfc-modal-input" rows="3" placeholder="Use Remarks button to append read-only remark history" readonly></textarea>
+              </div>
+            </div>
+          </section>
+
+          <!-- Footer Actions -->
+          <div class="flex justify-between items-center gap-12px" style="flex-wrap: wrap;">
+            <button type="button" id="btn-split-po" class="gnfc-modal-btn gnfc-modal-btn-secondary">
+              <i class="ph-bold ph-copy"></i>&nbsp;AddNew (Split PO)
+            </button>
+            <div class="flex gap-10px">
+              <a href="indent_index.html" class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</a>
+              <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary">Save</button>
+            </div>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- File Movement History Modal -->
+  <div id="history-modal" class="gnfc-modal-overlay">
+    <div class="gnfc-modal-shell gnfc-modal-shell--wide">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title">File Movement History</h2>
+          <p class="gnfc-modal-subtitle">SAP PR: <strong id="hist-pr-no">PR-00001</strong></p>
+        </div>
+        <button type="button" id="close-history-modal" class="gnfc-modal-close" aria-label="Close">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+      <div class="gnfc-modal-body gnfc-modal-body--tight">
+        <div style="overflow-x: auto;">
+          <table class="user-table">
+            <thead>
+              <tr>
+                <th>Sr</th>
+                <th>From</th>
+                <th>From Date</th>
+                <th>To</th>
+                <th>To Date</th>
+                <th>Comments</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>INST</td>
+                <td>26/11/2026</td>
+                <td>SPP</td>
+                <td>27/11/2026</td>
+                <td>Indent forwarded for PR creation</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>SPP</td>
+                <td>28/11/2026</td>
+                <td>PUR</td>
+                <td>29/11/2026</td>
+                <td>Sent to Purchase department with TR &amp; BOM</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>PUR</td>
+                <td>04/12/2026</td>
+                <td>SPP</td>
+                <td>05/12/2026</td>
+                <td>PO placed — BKN/450006762</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button type="button" id="ok-history-modal" class="gnfc-modal-btn gnfc-modal-btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Remark Append Modal -->
+  <div id="remark-modal" class="gnfc-modal-overlay">
+    <div class="gnfc-modal-shell gnfc-modal-shell--medium">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title">Remarks (Append Only)</h2>
+          <p class="gnfc-modal-subtitle">Existing remarks cannot be edited</p>
+        </div>
+        <button type="button" id="close-remark-modal" class="gnfc-modal-close" aria-label="Close">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+      <div class="gnfc-modal-body gnfc-modal-body--tight flex flex-col gap-12px">
+        <table class="user-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>By</th>
+              <th>Remark</th>
+            </tr>
+          </thead>
+          <tbody id="remark-tbody">
+            <tr>
+              <td>01/12/2026</td>
+              <td>JBM</td>
+              <td>Follow up with vendor for early dispatch.</td>
+            </tr>
+            <tr>
+              <td>05/12/2026</td>
+              <td>RVS</td>
+              <td>PO copy mailed to store and plant user.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div>
+          <label class="gnfc-modal-label text-none" for="new-remark-text">ADD NEW REMARK</label>
+          <textarea id="new-remark-text" class="gnfc-modal-input" rows="2" placeholder="Write remark to append..."></textarea>
+        </div>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button type="button" id="cancel-remark-modal" class="gnfc-modal-btn gnfc-modal-btn-secondary">Close</button>
+        <button type="button" id="append-remark-btn" class="gnfc-modal-btn gnfc-modal-btn-primary">Append</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const plant = params.get('plant');
+      if (plant) document.getElementById('proc-plant-name').textContent = plant;
+
+      const poVal = document.getElementById('proc-po-val');
+      const tax = document.getElementById('proc-tax');
+      const totVal = document.getElementById('proc-tot-po-val');
+      const supType = document.getElementById('proc-supplier-type');
+
+      function calcTotal() {
+        const base = parseFloat(poVal.value) || 0;
+        const t = parseFloat(tax.value) || 0;
+        totVal.value = (base + (base * t) / 100).toFixed(2);
+      }
+
+      poVal.addEventListener('input', calcTotal);
+      tax.addEventListener('input', calcTotal);
+      supType.addEventListener('change', function () {
+        tax.value = supType.value === 'IMP' ? '0' : '18';
+        calcTotal();
+      });
+
+      const historyModal = document.getElementById('history-modal');
+      document.getElementById('btn-open-history').addEventListener('click', () => historyModal.classList.add('is-open'));
+      document.getElementById('close-history-modal').addEventListener('click', () => historyModal.classList.remove('is-open'));
+      document.getElementById('ok-history-modal').addEventListener('click', () => historyModal.classList.remove('is-open'));
+      historyModal.addEventListener('click', (e) => { if (e.target === historyModal) historyModal.classList.remove('is-open'); });
+
+      const remarkModal = document.getElementById('remark-modal');
+      document.getElementById('btn-open-remark').addEventListener('click', () => remarkModal.classList.add('is-open'));
+      document.getElementById('close-remark-modal').addEventListener('click', () => remarkModal.classList.remove('is-open'));
+      document.getElementById('cancel-remark-modal').addEventListener('click', () => remarkModal.classList.remove('is-open'));
+      remarkModal.addEventListener('click', (e) => { if (e.target === remarkModal) remarkModal.classList.remove('is-open'); });
+
+      document.getElementById('append-remark-btn').addEventListener('click', function () {
+        const txt = document.getElementById('new-remark-text').value.trim();
+        if (!txt) return;
+        const tr = document.createElement('tr');
+        tr.innerHTML = '<td>19/12/2026</td><td>ADMIN</td><td></td>';
+        tr.children[2].textContent = txt;
+        document.getElementById('remark-tbody').appendChild(tr);
+        document.getElementById('new-remark-text').value = '';
+      });
+
+      document.getElementById('btn-split-po').addEventListener('click', function () {
+        alert('Duplicate PO record created for PO Splitting.');
+      });
+
+      document.getElementById('procurement-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (document.getElementById('proc-file-closed').checked && document.getElementById('proc-close-reason').value.trim().length < 6) {
+          alert('Please enter File Close Reason (minimum 6 characters).');
+          return;
+        }
+        alert('Procurement details saved successfully.');
+        window.location.href = 'indent_index.html';
+      });
+    })();
+  </script>
+</body>
+
+</html>

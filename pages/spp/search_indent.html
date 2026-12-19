@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Indent | GNFC Instrument Department</title>
+
+  <link rel="stylesheet" href="../../css/phosphor.css">
+  <link rel="stylesheet" href="../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/pages/style.css">
+  <link rel="stylesheet" href="../../css/modal-ui.css">
+  <link rel="stylesheet" href="spp.css">
+
+  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/theme-control.js"></script>
+  <script src="../../js/sidebar.js" defer></script>
+  <script src="../../js/header.js" defer></script>
+  <script>
+    window.activePage = 'spp';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="Search Indent" data-back="spp.html"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="spp-page-content">
+
+        <section class="spp-hero">
+          <div>
+            <h1 class="spp-hero-title">Search / Indent / SPP</h1>
+            <p class="spp-hero-subtitle">Search procurement records by SAP PR No, PO No, Description, Vendor, or Date range</p>
+          </div>
+          <div class="flex gap-10px">
+            <a href="spp.html" class="spp-action-pill"><i class="ph-bold ph-house"></i><span>SPP Home</span></a>
+          </div>
+        </section>
+
+        <section class="spp-section-card">
+          <h2 class="spp-section-title"><i class="ph-bold ph-magnifying-glass"></i><span>Search By</span></h2>
+          <div class="form-grid grid-cols-12 gap-12px">
+            <div class="col-span-6">
+              <label class="gnfc-modal-label text-none">SAP PR NO</label>
+              <div class="flex gap-8px">
+                <input type="text" id="srch-pr" class="gnfc-modal-input" placeholder="e.g. PR-00001">
+                <button type="button" class="gnfc-modal-btn gnfc-modal-btn-primary" id="btn-go-pr">Go</button>
+              </div>
+            </div>
+            <div class="col-span-6">
+              <label class="gnfc-modal-label text-none">PO NO</label>
+              <div class="flex gap-8px">
+                <input type="text" id="srch-po" class="gnfc-modal-input" placeholder="e.g. BKN/450006762">
+                <button type="button" class="gnfc-modal-btn gnfc-modal-btn-primary" id="btn-go-po">Go</button>
+              </div>
+            </div>
+            <div class="col-span-6">
+              <label class="gnfc-modal-label text-none">DESCRIPTION</label>
+              <div class="flex gap-8px">
+                <input type="text" id="srch-desc" class="gnfc-modal-input" placeholder='e.g. "VALVE"'>
+                <button type="button" class="gnfc-modal-btn gnfc-modal-btn-primary" id="btn-go-desc">Go</button>
+              </div>
+            </div>
+            <div class="col-span-6">
+              <label class="gnfc-modal-label text-none">VENDOR</label>
+              <div class="flex gap-8px">
+                <input type="text" id="srch-vendor" class="gnfc-modal-input" placeholder='e.g. "EMER"'>
+                <button type="button" class="gnfc-modal-btn gnfc-modal-btn-primary" id="btn-go-vendor">Go</button>
+              </div>
+            </div>
+            <div class="col-span-5">
+              <label class="gnfc-modal-label text-none">START DATE</label>
+              <input type="date" id="srch-start" class="gnfc-modal-input">
+            </div>
+            <div class="col-span-5">
+              <label class="gnfc-modal-label text-none">END DATE</label>
+              <input type="date" id="srch-end" class="gnfc-modal-input">
+            </div>
+            <div class="col-span-2 flex items-end gap-8px">
+              <button type="button" class="gnfc-modal-btn gnfc-modal-btn-primary" id="btn-go-date" style="width: 100%;">Go</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="spp-section-card">
+          <div class="flex justify-between items-center mb-10px">
+            <h2 class="spp-section-title" style="border: none; padding: 0;"><i class="ph-bold ph-list"></i><span>Search Results</span></h2>
+            <button type="button" class="spp-action-pill" id="btn-reset-search" style="padding: 5px 10px;"><i class="ph-bold ph-arrow-counter-clockwise"></i><span>Show All</span></button>
+          </div>
+          <div style="overflow-x: auto;">
+            <table class="user-table" id="search-results-table">
+              <thead>
+                <tr>
+                  <th>Plant</th>
+                  <th>Date</th>
+                  <th>SAP PR No</th>
+                  <th>PO No</th>
+                  <th>Description</th>
+                  <th>Vendor</th>
+                  <th class="spp-actions-col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>ACETIC ACID</td>
+                  <td>01/12/2026</td>
+                  <td>PR-00001</td>
+                  <td>BKN/450006762</td>
+                  <td>Control Valve Spare Kit — PV38242</td>
+                  <td>MIL Controls</td>
+                  <td class="spp-actions-col">
+                    <div class="spp-action-icons">
+                      <a href="indent/procurement_detail.html" class="spp-action-pill" title="Open Procurement Detail"><i class="ph-bold ph-arrow-square-out"></i></a>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>FORMIC ACID</td>
+                  <td>22/11/2026</td>
+                  <td>PR-00002</td>
+                  <td>JKS/450006778</td>
+                  <td>PVC Truff with Cover</td>
+                  <td>RIDDHI ELECTRICAL</td>
+                  <td class="spp-actions-col">
+                    <div class="spp-action-icons">
+                      <a href="indent/procurement_detail.html" class="spp-action-pill" title="Open Procurement Detail"><i class="ph-bold ph-arrow-square-out"></i></a>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>METHANOL-I</td>
+                  <td>14/11/2026</td>
+                  <td>PR-00003</td>
+                  <td>JKS/450006535</td>
+                  <td>Pressure Transmitter — Emerson Rosemount</td>
+                  <td>EMERSON PROCESS</td>
+                  <td class="spp-actions-col">
+                    <div class="spp-action-icons">
+                      <a href="indent/procurement_detail.html" class="spp-action-pill" title="Open Procurement Detail"><i class="ph-bold ph-arrow-square-out"></i></a>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>BOILER</td>
+                  <td>03/11/2026</td>
+                  <td>PR-00004</td>
+                  <td>BKN/450006801</td>
+                  <td>Butterfly Valve Actuator Assembly</td>
+                  <td>ASTEC INST. PVT. LTD.</td>
+                  <td class="spp-actions-col">
+                    <div class="spp-action-icons">
+                      <a href="indent/procurement_detail.html" class="spp-action-pill" title="Open Procurement Detail"><i class="ph-bold ph-arrow-square-out"></i></a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const rows = document.querySelectorAll('#search-results-table tbody tr');
+      function filterTable(colIdx, query) {
+        const q = query.trim().toLowerCase();
+        rows.forEach(function (tr) {
+          const text = tr.children[colIdx].textContent.toLowerCase();
+          tr.style.display = (!q || text.includes(q)) ? '' : 'none';
+        });
+      }
+
+      document.getElementById('btn-go-pr').addEventListener('click', () => filterTable(2, document.getElementById('srch-pr').value));
+      document.getElementById('btn-go-po').addEventListener('click', () => filterTable(3, document.getElementById('srch-po').value));
+      document.getElementById('btn-go-desc').addEventListener('click', () => filterTable(4, document.getElementById('srch-desc').value));
+      document.getElementById('btn-go-vendor').addEventListener('click', () => filterTable(5, document.getElementById('srch-vendor').value));
+      document.getElementById('btn-go-date').addEventListener('click', () => rows.forEach(tr => tr.style.display = ''));
+      document.getElementById('btn-reset-search').addEventListener('click', function () {
+        document.getElementById('srch-pr').value = '';
+        document.getElementById('srch-po').value = '';
+        document.getElementById('srch-desc').value = '';
+        document.getElementById('srch-vendor').value = '';
+        rows.forEach(tr => tr.style.display = '');
+      });
+    })();
+  </script>
+</body>
+
+</html>
