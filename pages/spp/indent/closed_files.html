@@ -19,6 +19,7 @@
   <script src="../../../js/sidebar.js" defer></script>
   <script src="../../../js/header.js" defer></script>
   <script src="../spp-table-sort.js" defer></script>
+  <script src="../spp-preview-modal.js" defer></script>
   <script>
     window.activePage = 'spp';
   </script>
@@ -36,53 +37,88 @@
     <div class="dashboard-content dashboard-scroll">
       <div class="spp-page-content">
 
-        <section class="spp-hero">
-          <div>
-            <h1 class="spp-hero-title">Closed Files (Read-Only)</h1>
-            <p class="spp-hero-subtitle">Plant: <strong id="cf-plant-name" style="color: var(--typo-blue);">ACETIC ACID</strong></p>
-          </div>
-          <div class="flex gap-10px" style="flex-wrap: wrap;">
-            <a href="../spp.html" class="spp-action-pill"><i class="ph-bold ph-house"></i><span>SPP Home</span></a>
+        <!-- Unified Header -->
+        <section class="spp-index-header">
+          <div class="spp-index-top">
+            <div class="spp-index-heading">
+              <h1 class="spp-hero-title">Indent Index — Closed Files</h1>
+            </div>
+            <div class="spp-index-controls">
+              <div class="spp-year-stepper">
+                <button type="button" id="cf-prev-year" class="spp-year-btn" title="Previous Year">
+                  <i class="ph-bold ph-caret-left"></i>
+                </button>
+                <select id="cf-year-select" class="spp-year-select" aria-label="Select Year">
+                  <option value="2023">2023</option>
+                  <option value="2024">2024</option>
+                  <option value="2025" selected>2025</option>
+                  <option value="2026">2026</option>
+                </select>
+                <button type="button" id="cf-next-year" class="spp-year-btn" title="Next Year">
+                  <i class="ph-bold ph-caret-right"></i>
+                </button>
+              </div>
+              <a href="indent_index.html" class="spp-action-pill spp-action-pill--green" title="Return to Main Indent Index">
+                <i class="ph-bold ph-arrow-u-up-left"></i><span>Main Index</span>
+              </a>
+              <a href="../spp.html" class="spp-action-pill">
+                <i class="ph-bold ph-house"></i><span>SPP Home</span>
+              </a>
+            </div>
           </div>
         </section>
 
+        <!-- Closed Files Table (Static HTML, Read-Only, Dummy Data) -->
         <div style="overflow-x: auto;">
           <table class="user-table">
             <thead>
               <tr>
                 <th>Sr</th>
-                <th>Indent Date</th>
+                <th>Date</th>
                 <th>By</th>
                 <th>SAP PR</th>
                 <th>Description</th>
-                <th>Closed Reason</th>
-                <th class="spp-actions-col">Action</th>
+                <th class="spp-actions-col">Actions</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>1</td>
-                <td>15/09/2026</td>
+                <td>11/08/2025</td>
                 <td>User A</td>
-                <td>PR-09811</td>
-                <td>Obsolete Pressure Gauge Spare Assembly</td>
-                <td>Requirement cancelled — model discontinued</td>
+                <td>PR-00101</td>
+                <td>Sample Closed Indent Item 1 — Spare Parts</td>
                 <td class="spp-actions-col">
                   <div class="spp-action-icons">
-                    <a href="procurement_detail.html" class="spp-action-pill" title="View Closed File (Read-Only)"><i class="ph-bold ph-eye"></i></a>
+                    <button type="button" class="spp-action-pill" title="Procurement (Closed — Read-Only)" style="opacity: 0.45;" disabled><i class="ph-bold ph-file-text"></i></button>
+                    <button type="button" class="spp-action-pill" title="Indent Request (Print Preview)" onclick="window.location.href='indent_print_preview.html'"><i class="ph-bold ph-file-magnifying-glass" style="color: var(--typo-blue);"></i></button>
+                    <button type="button" class="spp-action-pill" title="Indent Bill Of Material (Print Preview)" onclick="window.location.href='bom_print_preview.html'"><i class="ph-bold ph-file-magnifying-glass" style="color: var(--typo-blue);"></i></button>
+                    <button type="button" class="spp-action-pill" title="Indent Specifications (Attachments)" onclick="window.location.href='indent_specs.html'"><i class="ph-bold ph-paperclip"></i></button>
+                    <button type="button" class="spp-action-pill" title="Internal Correspondence" onclick="window.location.href='indent_specs.html'"><i class="ph-bold ph-envelope-simple"></i></button>
+                    <button type="button" class="spp-action-pill" title="External Correspondence" onclick="window.location.href='indent_specs.html'"><i class="ph-bold ph-paper-plane-tilt"></i></button>
+                    <button type="button" class="spp-action-pill" title="Technical Recommendation (Print Preview)" style="color: var(--typo-teal); font-size: 0.72rem; font-weight: 800; gap: 2px;" onclick="window.location.href='tr_print_preview.html'">TR<i class="ph-bold ph-magnifying-glass" style="font-size: 0.65rem;"></i></button>
+                    <button type="button" class="spp-action-pill" title="Purchase Bill Of Material (Print Preview)" style="color: var(--typo-teal); font-size: 0.68rem; font-weight: 800; gap: 2px;" onclick="window.location.href='bom_print_preview.html'">BOM<i class="ph-bold ph-magnifying-glass" style="font-size: 0.65rem;"></i></button>
+                    <button type="button" class="spp-action-pill" title="Inspection PO Not Placed" style="opacity: 0.45;" disabled><i class="ph-bold ph-info"></i></button>
                   </div>
                 </td>
               </tr>
               <tr>
                 <td>2</td>
-                <td>02/10/2026</td>
+                <td>16/06/2025</td>
                 <td>User B</td>
-                <td>PR-09845</td>
-                <td>Duplicate Transmitter Mounting Bracket</td>
-                <td>Duplicate indent raised by mistake</td>
+                <td>PR-00102</td>
+                <td>Sample Closed Indent Item 2 — Backup Battery</td>
                 <td class="spp-actions-col">
                   <div class="spp-action-icons">
-                    <a href="procurement_detail.html" class="spp-action-pill" title="View Closed File (Read-Only)"><i class="ph-bold ph-eye"></i></a>
+                    <button type="button" class="spp-action-pill" title="Procurement (Closed — Read-Only)" style="opacity: 0.45;" disabled><i class="ph-bold ph-file-text"></i></button>
+                    <button type="button" class="spp-action-pill" title="Indent Request (Print Preview)" onclick="window.location.href='indent_print_preview.html'"><i class="ph-bold ph-file-magnifying-glass" style="color: var(--typo-blue);"></i></button>
+                    <button type="button" class="spp-action-pill" title="Indent Bill Of Material (Print Preview)" onclick="window.location.href='bom_print_preview.html'"><i class="ph-bold ph-file-magnifying-glass" style="color: var(--typo-blue);"></i></button>
+                    <button type="button" class="spp-action-pill" title="Indent Specifications (Attachments)" onclick="window.location.href='indent_specs.html'"><i class="ph-bold ph-paperclip"></i></button>
+                    <button type="button" class="spp-action-pill" title="Internal Correspondence" onclick="window.location.href='indent_specs.html'"><i class="ph-bold ph-envelope-simple"></i></button>
+                    <button type="button" class="spp-action-pill" title="External Correspondence" onclick="window.location.href='indent_specs.html'"><i class="ph-bold ph-paper-plane-tilt"></i></button>
+                    <button type="button" class="spp-action-pill" title="Technical Recommendation (Print Preview)" style="color: var(--typo-teal); font-size: 0.72rem; font-weight: 800; gap: 2px;" onclick="window.location.href='tr_print_preview.html'">TR<i class="ph-bold ph-magnifying-glass" style="font-size: 0.65rem;"></i></button>
+                    <button type="button" class="spp-action-pill" title="Purchase Bill Of Material (Print Preview)" style="color: var(--typo-teal); font-size: 0.68rem; font-weight: 800; gap: 2px;" onclick="window.location.href='bom_print_preview.html'">BOM<i class="ph-bold ph-magnifying-glass" style="font-size: 0.65rem;"></i></button>
+                    <button type="button" class="spp-action-pill" title="Inspection PO Not Placed" style="opacity: 0.45;" disabled><i class="ph-bold ph-info"></i></button>
                   </div>
                 </td>
               </tr>
@@ -94,11 +130,37 @@
     </div>
   </main>
 
+  <!-- Print Preview Modal (Static HTML) -->
+  <div id="spp-print-preview-modal" class="gnfc-modal-overlay">
+    <div class="gnfc-modal-shell gnfc-modal-shell--wide spp-preview-shell">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title" id="spp-preview-title">Print Preview</h2>
+        </div>
+        <button type="button" class="gnfc-modal-close" id="spp-preview-close" aria-label="Close">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+      <div class="gnfc-modal-body spp-preview-body">
+        <iframe id="spp-preview-frame" class="spp-preview-iframe" title="Print Preview"></iframe>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button type="button" class="gnfc-modal-btn gnfc-modal-btn-secondary" id="spp-preview-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
-      const params = new URLSearchParams(window.location.search);
-      const plant = params.get('plant');
-      if (plant) document.getElementById('cf-plant-name').textContent = plant;
+      const yearSelect = document.getElementById('cf-year-select');
+      document.getElementById('cf-prev-year').addEventListener('click', function () {
+        const y = parseInt(yearSelect.value, 10) - 1;
+        if (yearSelect.querySelector('option[value="' + y + '"]')) yearSelect.value = y;
+      });
+      document.getElementById('cf-next-year').addEventListener('click', function () {
+        const y = parseInt(yearSelect.value, 10) + 1;
+        if (yearSelect.querySelector('option[value="' + y + '"]')) yearSelect.value = y;
+      });
     })();
   </script>
 </body>
