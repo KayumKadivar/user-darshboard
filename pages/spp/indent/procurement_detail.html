@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../spp.css">
 
   <script src="../../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../../js/vendor/sweetalert2.all.min.js"></script>
   <script src="../../../js/theme-control.js"></script>
   <script src="../../../js/sidebar.js" defer></script>
   <script src="../../../js/header.js" defer></script>
@@ -492,17 +493,45 @@
       });
 
       document.getElementById('btn-split-po').addEventListener('click', function () {
-        alert('Duplicate PO record created for PO Splitting.');
+        Swal.fire({
+          icon: 'question',
+          title: 'Add new entry for indent?',
+          text: 'This will create a duplicate record for splitting the PO.',
+          showCancelButton: true,
+          confirmButtonText: 'OK',
+          cancelButtonText: 'Cancel',
+          confirmButtonColor: '#5794F2'
+        }).then(function (result) {
+          if (result.isConfirmed) {
+            Swal.fire({
+              icon: 'success',
+              title: 'Added',
+              text: 'Duplicate PO record created for PO Splitting.',
+              confirmButtonText: 'OK'
+            });
+          }
+        });
       });
 
       document.getElementById('procurement-form').addEventListener('submit', function (e) {
         e.preventDefault();
         if (document.getElementById('proc-file-closed').checked && document.getElementById('proc-close-reason').value.trim().length < 6) {
-          alert('Please enter File Close Reason (minimum 6 characters).');
+          Swal.fire({
+            icon: 'warning',
+            title: 'Validation Required',
+            text: 'Please enter File Close Reason (minimum 6 characters).',
+            confirmButtonText: 'OK'
+          });
           return;
         }
-        alert('Procurement details saved successfully.');
-        window.location.href = 'indent_index.html';
+        Swal.fire({
+          icon: 'success',
+          title: 'Saved',
+          text: 'Procurement details saved successfully.',
+          confirmButtonText: 'OK'
+        }).then(function () {
+          window.location.href = 'indent_index.html';
+        });
       });
     })();
   </script>

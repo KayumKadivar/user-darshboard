@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="cms.css">
 
   <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/vendor/sweetalert2.all.min.js"></script>
   <script src="../../js/theme-control.js"></script>
   <script src="../../js/sidebar.js" defer></script>
   <script src="../../js/header.js" defer></script>
@@ -406,7 +407,12 @@
         const defect = $('#job-defect-reported').val().trim();
 
         if (!tagId || !tagNo || !defect) {
-          alert('Please fill out Tag ID, Tag No, and Defect Reported.');
+          Swal.fire({
+            icon: 'warning',
+            title: 'Required Fields Missing',
+            text: 'Please fill out Tag ID, Tag No, and Defect Reported.',
+            confirmButtonText: 'OK'
+          });
           return;
         }
 

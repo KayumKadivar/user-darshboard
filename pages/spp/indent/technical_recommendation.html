@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../spp.css">
 
   <script src="../../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../../js/vendor/sweetalert2.all.min.js"></script>
   <script src="../../../js/theme-control.js"></script>
   <script src="../../../js/sidebar.js" defer></script>
   <script src="../../../js/header.js" defer></script>
@@ -209,7 +210,7 @@
           <!-- 5. P.O. Specifications & Print Preview Link Row -->
           <section class="spp-section-card">
             <div class="flex items-center justify-between flex-wrap gap-10px">
-              <a href="indent_specs.html?title=PO%20Specifications" class="spp-action-pill">
+              <a href="indent_specs.html" class="spp-action-pill">
                 <i class="ph-bold ph-paperclip" style="color: var(--typo-blue);"></i>
                 <span>P.O. Specifications (Attach)</span>
               </a>
@@ -255,8 +256,14 @@
 
       document.getElementById('tr-form').addEventListener('submit', function (e) {
         e.preventDefault();
-        alert('Technical Recommendation saved successfully.');
-        window.location.href = 'indent_index.html';
+        Swal.fire({
+          icon: 'success',
+          title: 'Saved',
+          text: 'Technical Recommendation saved successfully.',
+          confirmButtonText: 'OK'
+        }).then(function () {
+          window.location.href = 'indent_index.html';
+        });
       });
     })();
   </script>

@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../spp.css">
 
   <script src="../../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../../js/vendor/sweetalert2.all.min.js"></script>
   <script src="../../../js/theme-control.js"></script>
   <script src="../../../js/sidebar.js" defer></script>
   <script src="../../../js/header.js" defer></script>
@@ -94,10 +95,6 @@
           <div class="spp-index-top">
             <div class="spp-index-heading">
               <h1 class="spp-hero-title">Indent Index</h1>
-              <span class="spp-plant-badge">
-                <i class="ph-bold ph-factory"></i>
-                <span id="indent-plant-name">BOILER</span>
-              </span>
             </div>
 
             <div class="spp-index-controls">
@@ -144,9 +141,9 @@
                 <i class="ph-bold ph-truck"></i><span>PO Progress</span>
               </a>
             </div>
-            <a href="#mail" class="spp-action-pill spp-action-pill--blue">
+            <button type="button" id="btn-open-mail" class="spp-action-pill spp-action-pill--blue">
               <i class="ph-bold ph-envelope"></i><span>Mail</span>
-            </a>
+            </button>
           </nav>
         </section>
 
@@ -174,11 +171,11 @@
                   <div class="spp-action-icons">
                   <button type="button" class="spp-action-pill" title="Procurement Detail" onclick="window.location.href='procurement_detail.html'"><i class="ph-bold ph-file-text"></i></button>
                   <button type="button" class="spp-action-pill" title="Indent Progress" onclick="window.location.href='indent_progress.html'"><i class="ph-bold ph-chart-line-up"></i></button>
-                  <button type="button" class="spp-action-pill" title="Edit Indent" onclick="window.location.href='new_indent.html?mode=edit'"><i class="ph-bold ph-pencil-simple"></i></button>
+                  <button type="button" class="spp-action-pill" title="Edit Indent" onclick="window.location.href='new_indent.html'"><i class="ph-bold ph-pencil-simple"></i></button>
                   <button type="button" class="spp-action-pill" title="Indent Bill Of Material" onclick="window.location.href='indent_bom.html'"><i class="ph-bold ph-list-bullets"></i></button>
                   <button type="button" class="spp-action-pill" title="Indent Specifications (Attachments)" onclick="window.location.href='indent_specs.html'"><i class="ph-bold ph-paperclip"></i></button>
-                  <button type="button" class="spp-action-pill" title="Internal Correspondence" onclick="window.location.href='indent_specs.html?title=Internal%20Correspondence'"><i class="ph-bold ph-envelope-simple"></i></button>
-                  <button type="button" class="spp-action-pill" title="External Correspondence" onclick="window.location.href='indent_specs.html?title=External%20Correspondence'"><i class="ph-bold ph-paper-plane-tilt"></i></button>
+                  <button type="button" class="spp-action-pill" title="Internal Correspondence" onclick="window.location.href='indent_specs.html'"><i class="ph-bold ph-envelope-simple"></i></button>
+                  <button type="button" class="spp-action-pill" title="External Correspondence" onclick="window.location.href='indent_specs.html'"><i class="ph-bold ph-paper-plane-tilt"></i></button>
                   <button type="button" class="spp-action-pill" title="Technical Recommendation (Locked until SAP PR entered)" style="opacity: 0.45; font-size: 0.72rem; font-weight: 800;" disabled>TR</button>
                   <button type="button" class="spp-action-pill" title="Purchase Bill Of Material (Locked until SAP PR entered)" style="opacity: 0.45; font-size: 0.68rem; font-weight: 800;" disabled>BOM</button>
                   <button type="button" class="spp-action-pill" title="PO Detail" onclick="window.location.href='procurement_detail.html'"><i class="ph-bold ph-receipt"></i></button>
@@ -199,8 +196,8 @@
                   <button type="button" class="spp-action-pill" title="Indent Request (Print Preview)" onclick="window.location.href='indent_print_preview.html'"><i class="ph-bold ph-file-magnifying-glass" style="color: var(--typo-blue);"></i></button>
                   <button type="button" class="spp-action-pill" title="Indent Bill Of Material" onclick="window.location.href='indent_bom.html'"><i class="ph-bold ph-list-bullets"></i></button>
                   <button type="button" class="spp-action-pill" title="Indent Specifications (Attachments)" onclick="window.location.href='indent_specs.html'"><i class="ph-bold ph-paperclip"></i></button>
-                  <button type="button" class="spp-action-pill" title="Internal Correspondence" onclick="window.location.href='indent_specs.html?title=Internal%20Correspondence'"><i class="ph-bold ph-envelope-simple"></i></button>
-                  <button type="button" class="spp-action-pill" title="External Correspondence" onclick="window.location.href='indent_specs.html?title=External%20Correspondence'"><i class="ph-bold ph-paper-plane-tilt"></i></button>
+                  <button type="button" class="spp-action-pill" title="Internal Correspondence" onclick="window.location.href='indent_specs.html'"><i class="ph-bold ph-envelope-simple"></i></button>
+                  <button type="button" class="spp-action-pill" title="External Correspondence" onclick="window.location.href='indent_specs.html'"><i class="ph-bold ph-paper-plane-tilt"></i></button>
                   <button type="button" class="spp-action-pill" title="Technical Recommendation (Edit)" style="color: var(--typo-blue); font-size: 0.72rem; font-weight: 800;" onclick="window.location.href='technical_recommendation.html'">TR</button>
                   <button type="button" class="spp-action-pill" title="Purchase Bill Of Material (Edit)" style="color: var(--typo-blue); font-size: 0.68rem; font-weight: 800;" onclick="window.location.href='purchase_bom.html'">BOM</button>
                   <button type="button" class="spp-action-pill" title="PO Detail" onclick="window.location.href='procurement_detail.html'"><i class="ph-bold ph-receipt"></i></button>
@@ -210,7 +207,12 @@
               </tr>
               <tr>
                 <td>3</td>
-                <td>25/11</td>
+                <td style="white-space: nowrap;">
+                  25/11
+                  <a href="indent_split.html" title="View Split / Multiple Indent Records" style="color: var(--typo-red); margin-left: 4px; vertical-align: middle; font-size: 0.95rem; text-decoration: none;">
+                    <i class="ph-bold ph-plus-square"></i>
+                  </a>
+                </td>
                 <td>User C</td>
                 <td><button type="button" class="btn-edit-sap-pr" style="background: none; border: none; color: var(--typo-blue); font-weight: 700; cursor: pointer; margin-right: 4px;" title="Edit SAP PR NO and TRACKING NO">&gt;</button>PR-00001</td>
                 <td>Sample Indent Item 3 — Network Converter</td>
@@ -221,8 +223,8 @@
                   <button type="button" class="spp-action-pill" title="Indent Request (Print Preview)" onclick="window.location.href='indent_print_preview.html'"><i class="ph-bold ph-file-magnifying-glass" style="color: var(--typo-blue);"></i></button>
                   <button type="button" class="spp-action-pill" title="Indent Bill Of Material (Print Preview)" onclick="window.location.href='bom_print_preview.html'"><i class="ph-bold ph-file-magnifying-glass" style="color: var(--typo-blue);"></i></button>
                   <button type="button" class="spp-action-pill" title="Indent Specifications (Attachments)" onclick="window.location.href='indent_specs.html'"><i class="ph-bold ph-paperclip"></i></button>
-                  <button type="button" class="spp-action-pill" title="Internal Correspondence" onclick="window.location.href='indent_specs.html?title=Internal%20Correspondence'"><i class="ph-bold ph-envelope-simple"></i></button>
-                  <button type="button" class="spp-action-pill" title="External Correspondence" onclick="window.location.href='indent_specs.html?title=External%20Correspondence'"><i class="ph-bold ph-paper-plane-tilt"></i></button>
+                  <button type="button" class="spp-action-pill" title="Internal Correspondence" onclick="window.location.href='indent_specs.html'"><i class="ph-bold ph-envelope-simple"></i></button>
+                  <button type="button" class="spp-action-pill" title="External Correspondence" onclick="window.location.href='indent_specs.html'"><i class="ph-bold ph-paper-plane-tilt"></i></button>
                   <button type="button" class="spp-action-pill" title="Technical Recommendation (Print Preview — Locked)" style="color: var(--typo-teal); font-size: 0.72rem; font-weight: 800; gap: 2px;" onclick="window.location.href='tr_print_preview.html'">TR<i class="ph-bold ph-magnifying-glass" style="font-size: 0.65rem;"></i></button>
                   <button type="button" class="spp-action-pill" title="Purchase Bill Of Material (Print Preview — Locked)" style="color: var(--typo-teal); font-size: 0.68rem; font-weight: 800; gap: 2px;" onclick="window.location.href='bom_print_preview.html'">BOM<i class="ph-bold ph-magnifying-glass" style="font-size: 0.65rem;"></i></button>
                   <button type="button" class="spp-action-pill" title="PO Detail" onclick="window.location.href='procurement_detail.html'"><i class="ph-bold ph-receipt"></i></button>
@@ -372,14 +374,6 @@
 
   <script>
     (function () {
-      const params = new URLSearchParams(window.location.search);
-      const plant = params.get('plant');
-      if (plant) {
-        document.getElementById('indent-plant-name').textContent = plant;
-        document.getElementById('sap-modal-plant').textContent = plant;
-        document.getElementById('edit-modal-plant').textContent = plant;
-      }
-
       const yearSelect = document.getElementById('indent-year-select');
       document.getElementById('indent-prev-year').addEventListener('click', function () {
         const y = parseInt(yearSelect.value, 10) - 1;
@@ -468,8 +462,67 @@
         }
         closeModal();
       });
+
+      const mailModal = document.getElementById('mail-update-modal');
+      function closeMailModal() {
+        mailModal.classList.remove('is-open');
+      }
+      document.getElementById('btn-open-mail').addEventListener('click', function () {
+        mailModal.classList.add('is-open');
+      });
+      document.getElementById('close-mail-modal').addEventListener('click', closeMailModal);
+      document.getElementById('cancel-mail-modal').addEventListener('click', closeMailModal);
+      mailModal.addEventListener('click', function (e) {
+        if (e.target === mailModal) closeMailModal();
+      });
+      document.getElementById('mail-update-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        closeMailModal();
+        Swal.fire({
+          title: 'Email Updated',
+          text: 'Session will logout after update. Please re-login.',
+          icon: 'success',
+          confirmButtonColor: '#5794F2',
+          background: isLight ? '#ffffff' : '#181b1f',
+          color: isLight ? '#1f2937' : '#f1f5f9'
+        });
+      });
     })();
   </script>
+
+  <!-- Email Facility Update Modal (Static HTML) -->
+  <div id="mail-update-modal" class="gnfc-modal-overlay">
+    <div class="gnfc-modal-shell gnfc-modal-shell--narrow">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title">Email Facility</h2>
+          <p class="gnfc-modal-subtitle">Update Email Address</p>
+        </div>
+        <button type="button" id="close-mail-modal" class="gnfc-modal-close" aria-label="Close">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+      <form id="mail-update-form">
+        <div class="gnfc-modal-body gnfc-modal-body--tight flex flex-col gap-12px">
+          <p style="margin: 0; font-size: 0.85rem; color: var(--typo-secondary); line-height: 1.5;">
+            Email address of user is required for easy and user-friendly functioning of the Email facility. Please enter your email address.
+          </p>
+          <div>
+            <label class="gnfc-modal-label text-none" for="user-email-input">Email</label>
+            <input type="email" id="user-email-input" class="gnfc-modal-input" placeholder="user@example.com" required>
+          </div>
+          <p style="margin: 0; font-size: 0.8rem; color: var(--typo-blue); font-weight: 500;">
+            After successful update session will logout. User will have to re-login.
+          </p>
+        </div>
+        <div class="gnfc-modal-footer">
+          <button type="button" id="cancel-mail-modal" class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+          <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary">Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
  
 
 </body>

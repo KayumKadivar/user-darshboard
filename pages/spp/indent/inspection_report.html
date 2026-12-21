@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../spp.css">
 
   <script src="../../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../../js/vendor/sweetalert2.all.min.js"></script>
   <script src="../../../js/theme-control.js"></script>
   <script src="../../../js/sidebar.js" defer></script>
   <script src="../../../js/header.js" defer></script>
@@ -307,8 +308,14 @@
 
       document.getElementById('inspection-form').addEventListener('submit', function (e) {
         e.preventDefault();
-        alert('Inspection report saved successfully.');
-        window.location.href = 'indent_index.html';
+        Swal.fire({
+          icon: 'success',
+          title: 'Saved',
+          text: 'Inspection report saved successfully.',
+          confirmButtonText: 'OK'
+        }).then(function () {
+          window.location.href = 'indent_index.html';
+        });
       });
     })();
   </script>
