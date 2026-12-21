@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purchase Bill Of Material | GNFC Instrument Department</title>
+
+  <link rel="stylesheet" href="../../../css/phosphor.css">
+  <link rel="stylesheet" href="../../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../../css/utilities.css">
+  <link rel="stylesheet" href="../../../css/common.css">
+  <link rel="stylesheet" href="../../../css/pages/style.css">
+  <link rel="stylesheet" href="../../../css/modal-ui.css">
+  <link rel="stylesheet" href="../spp.css">
+
+  <script src="../../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../../js/vendor/sweetalert2.all.min.js"></script>
+  <script src="../../../js/theme-control.js"></script>
+  <script src="../../../js/sidebar.js" defer></script>
+  <script src="../../../js/header.js" defer></script>
+  <script src="../spp-preview-modal.js" defer></script>
+  <script>
+    window.activePage = 'spp';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="Purchase Bill Of Material" data-back="indent_index.html"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="spp-page-content">
+
+        <!-- Unified Header & Action Toolbar -->
+        <section class="spp-index-header">
+          <div class="spp-index-top">
+            <div class="spp-index-heading">
+              <h1 class="spp-hero-title">Purchase Bill Of Material</h1>
+              <span class="spp-plant-badge">
+                <i class="ph-bold ph-factory"></i>
+                <span id="pbom-plant-name">BOILER</span>
+              </span>
+            </div>
+            <div class="spp-index-controls">
+              <a href="../spp.html" class="spp-action-pill">
+                <i class="ph-bold ph-house"></i><span>SPP Home</span>
+              </a>
+            </div>
+          </div>
+
+          <nav class="spp-index-toolbar" aria-label="Purchase BOM Actions">
+            <div class="spp-toolbar-group">
+              <button type="button" id="btn-import-ibom" class="spp-action-pill spp-action-pill--blue" title="Import list from indent bill of material">
+                <i class="ph-bold ph-download-simple"></i><span>Import from Indent BOM</span>
+              </button>
+              <a href="bom_print_preview.html" class="spp-action-pill spp-action-pill--orange" title="BOM Print Preview">
+                <i class="ph-bold ph-file-magnifying-glass"></i><span>Print Preview</span>
+              </a>
+            </div>
+          </nav>
+        </section>
+
+        <form id="purchase-bom-form" class="flex flex-col gap-10px">
+
+          <!-- 1. Readonly Metadata -->
+          <section class="spp-section-card">
+            <div class="form-grid grid-cols-12 gap-12px">
+              <div class="col-span-3">
+                <label class="gnfc-modal-label text-none">SAP PR NO</label>
+                <input type="text" id="pbom-pr-no" class="gnfc-modal-input" value="PR-00002" readonly>
+              </div>
+              <div class="col-span-3">
+                <label class="gnfc-modal-label text-none">INDENT DATE</label>
+                <input type="text" class="gnfc-modal-input" value="15/11/2026" readonly>
+              </div>
+              <div class="col-span-3">
+                <label class="gnfc-modal-label text-none">DATE</label>
+                <input type="text" class="gnfc-modal-input" value="21/12/2026" readonly>
+              </div>
+              <div class="col-span-3">
+                <label class="gnfc-modal-label text-none">BY</label>
+                <input type="text" class="gnfc-modal-input" value="User A" readonly>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Static BOM Items Table (2 sample rows) -->
+          <div style="overflow-x: auto;">
+            <table class="user-table" id="pbom-table">
+              <thead>
+                <tr>
+                  <th style="width: 44px;">Sr</th>
+                  <th style="width: 150px;">CODE / ITEM REF</th>
+                  <th style="min-width: 240px;">DESCRIPTION</th>
+                  <th style="width: 90px;">UNIT</th>
+                  <th style="width: 120px;">PR. STOCK / QTY. REQ.</th>
+                  <th style="width: 115px;">UNIT PRICE</th>
+                  <th style="width: 115px;">TOTAL RS.</th>
+                  <th style="width: 155px;">PAST P.O. / DATE / PRICE</th>
+                  <th style="width: 130px;">EST. UNIT PRICE (Rs)</th>
+                </tr>
+              </thead>
+              <tbody id="pbom-tbody">
+                <tr>
+                  <td>1</td>
+                  <td>
+                    <div class="flex flex-col gap-6px">
+                      <input type="text" class="gnfc-modal-input" value="ITEM-001" placeholder="Code">
+                      <input type="text" class="gnfc-modal-input" value="-" placeholder="Item Ref">
+                    </div>
+                  </td>
+                  <td>
+                    <textarea class="gnfc-modal-input" rows="5">Sample Item 1 — Spare Part Description</textarea>
+                  </td>
+                  <td>
+                    <select class="gnfc-modal-input">
+                      <option value="NO" selected>NO</option>
+                      <option value="SET">SET</option>
+                      <option value="MTR">MTR</option>
+                      <option value="KG">KG</option>
+                    </select>
+                  </td>
+                  <td>
+                    <div class="flex flex-col gap-6px">
+                      <input type="number" class="gnfc-modal-input" value="0" placeholder="Stock">
+                      <input type="number" class="gnfc-modal-input pbom-qty" value="2" placeholder="Qty">
+                    </div>
+                  </td>
+                  <td><input type="number" class="gnfc-modal-input pbom-price" value="15000"></td>
+                  <td><input type="text" class="gnfc-modal-input pbom-total" value="30000" readonly></td>
+                  <td>
+                    <div class="flex flex-col gap-6px">
+                      <input type="text" class="gnfc-modal-input" value="PO-00001" placeholder="Past PO">
+                      <input type="text" class="gnfc-modal-input" value="06/05/2025" placeholder="PO Date">
+                      <input type="text" class="gnfc-modal-input" value="14200" placeholder="Unit Price">
+                    </div>
+                  </td>
+                  <td><input type="number" class="gnfc-modal-input" value="16000"></td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>
+                    <div class="flex flex-col gap-6px">
+                      <input type="text" class="gnfc-modal-input" value="ITEM-002" placeholder="Code">
+                      <input type="text" class="gnfc-modal-input" value="REF-02" placeholder="Item Ref">
+                    </div>
+                  </td>
+                  <td>
+                    <textarea class="gnfc-modal-input" rows="5">Sample Item 2 — Sensor Module Description</textarea>
+                  </td>
+                  <td>
+                    <select class="gnfc-modal-input">
+                      <option value="NO" selected>NO</option>
+                      <option value="SET">SET</option>
+                      <option value="MTR">MTR</option>
+                      <option value="KG">KG</option>
+                    </select>
+                  </td>
+                  <td>
+                    <div class="flex flex-col gap-6px">
+                      <input type="number" class="gnfc-modal-input" value="1" placeholder="Stock">
+                      <input type="number" class="gnfc-modal-input pbom-qty" value="1" placeholder="Qty">
+                    </div>
+                  </td>
+                  <td><input type="number" class="gnfc-modal-input pbom-price" value="25000"></td>
+                  <td><input type="text" class="gnfc-modal-input pbom-total" value="25000" readonly></td>
+                  <td>
+                    <div class="flex flex-col gap-6px">
+                      <input type="text" class="gnfc-modal-input" value="N/A" placeholder="Past PO">
+                      <input type="text" class="gnfc-modal-input" value="N/A" placeholder="PO Date">
+                      <input type="text" class="gnfc-modal-input" value="N/A" placeholder="Unit Price">
+                    </div>
+                  </td>
+                  <td><input type="number" class="gnfc-modal-input" value="26500"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Row controls -->
+          <div class="flex items-center gap-8px flex-wrap">
+            <button type="button" id="btn-add-pbom-row" class="spp-action-pill" title="Add Row">
+              <i class="ph-bold ph-plus"></i><span>Add Row</span>
+            </button>
+            <button type="button" id="btn-rem-pbom-row" class="spp-action-pill" title="Remove Last Row">
+              <i class="ph-bold ph-minus"></i><span>Remove Last</span>
+            </button>
+            <a href="bom_print_preview.html" class="spp-action-pill" title="BOM Print Preview">
+              <i class="ph-bold ph-file-magnifying-glass"></i><span>Preview</span>
+            </a>
+          </div>
+
+          <!-- 3. Remark for Vendor -->
+          <section class="spp-section-card">
+            <label class="gnfc-modal-label text-none" for="pbom-vendor-remark">REMARK FOR VENDOR</label>
+            <textarea id="pbom-vendor-remark" class="gnfc-modal-input" rows="3" placeholder="Sample vendor remark text..."></textarea>
+          </section>
+
+          <div class="flex justify-end gap-10px">
+            <a href="indent_index.html" class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</a>
+            <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary">Save</button>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Print Preview Modal (Static HTML) -->
+  <div id="spp-print-preview-modal" class="gnfc-modal-overlay">
+    <div class="gnfc-modal-shell gnfc-modal-shell--wide spp-preview-shell">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title" id="spp-preview-title">BOM Print Preview</h2>
+        </div>
+        <button type="button" class="gnfc-modal-close" id="spp-preview-close" aria-label="Close">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+      <div class="gnfc-modal-body spp-preview-body">
+        <iframe id="spp-preview-frame" class="spp-preview-iframe" title="Print Preview"></iframe>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button type="button" class="gnfc-modal-btn gnfc-modal-btn-secondary" id="spp-preview-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const plant = params.get('plant');
+      const pr = params.get('pr');
+      if (plant) document.getElementById('pbom-plant-name').textContent = plant;
+      if (pr) document.getElementById('pbom-pr-no').value = pr;
+
+      function getSwalColors() {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        return {
+          background: isLight ? '#ffffff' : '#181b1f',
+          color: isLight ? '#1f2937' : '#f1f5f9'
+        };
+      }
+
+      function recalcRow(tr) {
+        const qty = parseFloat(tr.querySelector('.pbom-qty').value) || 0;
+        const price = parseFloat(tr.querySelector('.pbom-price').value) || 0;
+        tr.querySelector('.pbom-total').value = (qty * price).toFixed(0);
+      }
+
+      const tbody = document.getElementById('pbom-tbody');
+      tbody.addEventListener('input', function (e) {
+        if (e.target.classList.contains('pbom-qty') || e.target.classList.contains('pbom-price')) {
+          recalcRow(e.target.closest('tr'));
+        }
+      });
+
+      document.getElementById('btn-add-pbom-row').addEventListener('click', function () {
+        const clone = tbody.lastElementChild.cloneNode(true);
+        clone.children[0].textContent = tbody.children.length + 1;
+        clone.querySelectorAll('input, textarea').forEach(function (el) {
+          el.value = el.classList.contains('pbom-total') ? '0' : '';
+        });
+        tbody.appendChild(clone);
+      });
+
+      document.getElementById('btn-rem-pbom-row').addEventListener('click', function () {
+        if (tbody.children.length > 1) tbody.removeChild(tbody.lastElementChild);
+      });
+
+      document.getElementById('btn-import-ibom').addEventListener('click', function () {
+        const theme = getSwalColors();
+        Swal.fire({
+          title: 'Are you sure?',
+          text: 'This will clear all entries of BOM and import from Indent Bill Of Material.',
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#5794F2',
+          cancelButtonColor: '#475569',
+          confirmButtonText: 'OK',
+          cancelButtonText: 'Cancel',
+          background: theme.background,
+          color: theme.color
+        }).then(function (result) {
+          if (result.isConfirmed) {
+            Swal.fire({
+              title: 'Imported!',
+              text: 'Items imported from Indent Bill Of Material.',
+              icon: 'success',
+              timer: 1300,
+              showConfirmButton: false,
+              background: theme.background,
+              color: theme.color
+            });
+          }
+        });
+      });
+
+      document.getElementById('purchase-bom-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        window.location.href = 'indent_index.html';
+      });
+    })();
+  </script>
+</body>
+
+</html>
