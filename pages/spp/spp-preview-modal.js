@@ -1,6 +1,6 @@
 /* Reusable A4 Print Preview Modal Controller (HTML lives statically in each page) */
 (function () {
-  var previewRegex = /(indent_print_preview|bom_print_preview|tr_print_preview)\.html(\?[^'"]*)?/i;
+  var previewRegex = /(indent_print_preview|bom_print_preview|tr_print_preview|inspection_print_preview)\.html(\?[^'"]*)?/i;
 
   function isModalMode() {
     return new URLSearchParams(window.location.search).get("modal") === "1";
@@ -15,6 +15,7 @@
   function getTitleFromUrl(url) {
     if (url.indexOf("bom_print_preview") !== -1) return "BOM Print Preview";
     if (url.indexOf("tr_print_preview") !== -1) return "Technical Recommendation Preview";
+    if (url.indexOf("inspection_print_preview") !== -1) return "Inspection Report Preview";
     return "Indent Request Print Preview";
   }
 

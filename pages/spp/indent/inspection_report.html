@@ -18,6 +18,7 @@
   <script src="../../../js/theme-control.js"></script>
   <script src="../../../js/sidebar.js" defer></script>
   <script src="../../../js/header.js" defer></script>
+  <script src="../spp-preview-modal.js" defer></script>
   <script>
     window.activePage = 'spp';
   </script>
@@ -42,6 +43,7 @@
             <p class="spp-hero-subtitle">Plant: <strong id="insp-plant-name" style="color: var(--typo-blue);">ACETIC ACID</strong></p>
           </div>
           <div class="flex gap-10px" style="flex-wrap: wrap;">
+            <a href="inspection_print_preview.html" class="spp-action-pill"><i class="ph-bold ph-file-magnifying-glass"></i><span>Print Preview</span></a>
             <a href="../spp.html" class="spp-action-pill"><i class="ph-bold ph-house"></i><span>SPP Home</span></a>
           </div>
         </section>
@@ -51,21 +53,22 @@
           <!-- Record Navigation & Meta -->
           <section class="spp-section-card">
             <div class="flex justify-between items-center gap-12px mb-12px" style="flex-wrap: wrap;">
-              <div style="font-size: 0.88rem; font-weight: 700; color: var(--app-text-strong);">
+              <div style="font-size: 0.88rem; font-weight: 600; color: var(--app-text-strong);">
                 INSPECTION RECORD NO: <span id="insp-rec-no" style="color: var(--typo-blue);">1</span> / Total: 1
+                <span id="insp-add-new-tag" style="display: none; margin-left: 8px; color: var(--typo-red); font-weight: 700;">Add New</span>
               </div>
               <div class="flex gap-8px">
-                <button type="button" class="spp-action-pill" style="padding: 5px 10px;" title="Previous Record"><i class="ph-bold ph-caret-left"></i><span>Prev</span></button>
-                <button type="button" class="spp-action-pill" style="padding: 5px 10px;" title="Next Record"><span>Next</span><i class="ph-bold ph-caret-right"></i></button>
+                <button type="button" id="btn-insp-prev" class="spp-action-pill" style="padding: 5px 10px;" title="Previous Record"><i class="ph-bold ph-caret-left"></i><span>Prev</span></button>
+                <button type="button" id="btn-insp-next" class="spp-action-pill" style="padding: 5px 10px;" title="Next Record"><span>Next</span><i class="ph-bold ph-caret-right"></i></button>
               </div>
             </div>
 
             <div class="form-grid grid-cols-12 gap-12px">
               <div class="col-span-2">
-                <label class="gnfc-modal-label text-none">TRACKING NO</label>
-                <input type="text" class="gnfc-modal-input" value="IN-AA26-0001" readonly>
+                <label class="gnfc-modal-label text-none">MIR NO</label>
+                <input type="text" class="gnfc-modal-input" value="MIR-0001" readonly>
               </div>
-              <div class="col-span-3">
+              <div class="col-span-2">
                 <label class="gnfc-modal-label text-none">P.O. NO / DATE</label>
                 <input type="text" class="gnfc-modal-input" value="PO-00001 (04/12/2026)" readonly>
               </div>
@@ -73,11 +76,11 @@
                 <label class="gnfc-modal-label text-none">INDENT DATE</label>
                 <input type="text" class="gnfc-modal-input" value="25/11/2026" readonly>
               </div>
-              <div class="col-span-1">
+              <div class="col-span-2">
                 <label class="gnfc-modal-label text-none">DATE</label>
                 <input type="text" class="gnfc-modal-input" value="19/12/2026" readonly>
               </div>
-              <div class="col-span-1">
+              <div class="col-span-2">
                 <label class="gnfc-modal-label text-none">BY</label>
                 <input type="text" class="gnfc-modal-input" value="USR-1" readonly>
               </div>
@@ -85,7 +88,7 @@
                 <label class="gnfc-modal-label text-none">INSPECTED ON</label>
                 <input type="text" class="gnfc-modal-input" value="12/12/2026">
               </div>
-              <div class="col-span-1">
+              <div class="col-span-2">
                 <label class="gnfc-modal-label text-none">INSP. BY</label>
                 <select class="gnfc-modal-input">
                   <option value="USR-1" selected>USR-1</option>
@@ -94,7 +97,7 @@
                 </select>
               </div>
 
-              <div class="col-span-7">
+              <div class="col-span-5">
                 <label class="gnfc-modal-label text-none">SUPPLIER</label>
                 <input type="text" class="gnfc-modal-input" value="Sample Vendor A Pvt. Ltd." readonly>
               </div>
@@ -193,6 +196,7 @@
                     <td>
                       <label style="margin-right: 12px;"><input type="radio" name="func_chk"> OK</label>
                       <label style="margin-right: 12px;"><input type="radio" name="func_chk"> NOT OK</label>
+                      <label style="margin-right: 12px;"><input type="radio" name="func_chk"> S/D CHECK</label>
                       <label><input type="radio" name="func_chk" checked> NOT REQUIRED</label>
                     </td>
                     <th style="text-align: left;">MATERIAL ACCEPTED</th>
@@ -218,6 +222,40 @@
             <div class="mt-12px">
               <label class="gnfc-modal-label text-none">INSPECTION REMARKS</label>
               <textarea class="gnfc-modal-input" rows="2" placeholder="Enter inspection remarks..."></textarea>
+            </div>
+          </section>
+
+          <!-- Through Approvals (Fig 11.31) -->
+          <section class="spp-section-card">
+            <h2 class="spp-section-title">THROUGH ==&gt;</h2>
+            <div class="form-grid grid-cols-12 gap-12px">
+              <div class="col-span-3">
+                <label class="gnfc-modal-label text-none">M</label>
+                <select class="gnfc-modal-input">
+                  <option value="USR-1" selected>USR-1</option>
+                  <option value="USR-2">USR-2</option>
+                </select>
+              </div>
+              <div class="col-span-3">
+                <label class="gnfc-modal-label text-none">SM</label>
+                <select class="gnfc-modal-input">
+                  <option value="USR-2" selected>USR-2</option>
+                  <option value="USR-3">USR-3</option>
+                </select>
+              </div>
+              <div class="col-span-3">
+                <label class="gnfc-modal-label text-none">CM</label>
+                <select class="gnfc-modal-input">
+                  <option value="USR-3" selected>USR-3</option>
+                  <option value="USR-4">USR-4</option>
+                </select>
+              </div>
+              <div class="col-span-3">
+                <label class="gnfc-modal-label text-none">AGM</label>
+                <select class="gnfc-modal-input">
+                  <option value="USR-4" selected>USR-4</option>
+                </select>
+              </div>
             </div>
           </section>
 
@@ -250,6 +288,23 @@
         if (tbody.children.length > 1) tbody.removeChild(tbody.lastElementChild);
       });
 
+      let recNo = 1;
+      const totalRecs = 1;
+      const recNoEl = document.getElementById('insp-rec-no');
+      const addNewTag = document.getElementById('insp-add-new-tag');
+      document.getElementById('btn-insp-prev').addEventListener('click', function () {
+        if (recNo > 1) {
+          recNo--;
+          recNoEl.textContent = recNo;
+          addNewTag.style.display = recNo > totalRecs ? 'inline' : 'none';
+        }
+      });
+      document.getElementById('btn-insp-next').addEventListener('click', function () {
+        recNo++;
+        recNoEl.textContent = recNo;
+        addNewTag.style.display = recNo > totalRecs ? 'inline' : 'none';
+      });
+
       document.getElementById('inspection-form').addEventListener('submit', function (e) {
         e.preventDefault();
         alert('Inspection report saved successfully.');
@@ -257,6 +312,26 @@
       });
     })();
   </script>
+  <!-- Print Preview Modal (Static HTML) -->
+  <div id="spp-print-preview-modal" class="gnfc-modal-overlay">
+    <div class="gnfc-modal-shell gnfc-modal-shell--wide spp-preview-shell">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title" id="spp-preview-title">Inspection Report Preview</h2>
+        </div>
+        <button type="button" class="gnfc-modal-close" id="spp-preview-close" aria-label="Close">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+      <div class="gnfc-modal-body spp-preview-body">
+        <iframe id="spp-preview-frame" class="spp-preview-iframe" title="Print Preview"></iframe>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button type="button" class="gnfc-modal-btn gnfc-modal-btn-secondary" id="spp-preview-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
 </body>
 
 </html>
