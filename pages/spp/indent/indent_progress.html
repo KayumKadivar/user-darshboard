@@ -41,7 +41,21 @@
             <h1 class="spp-hero-title">Indent Progress Report</h1>
             <p class="spp-hero-subtitle">Plant: <strong id="ip-plant-name" style="color: var(--typo-blue);">ACETIC ACID</strong> &nbsp;|&nbsp; Group: <strong>Group A</strong> &nbsp;|&nbsp; Year: <strong>2026</strong></p>
           </div>
-          <div class="flex gap-10px" style="flex-wrap: wrap;">
+          <div class="flex gap-10px items-center" style="flex-wrap: wrap;">
+            <div class="spp-year-stepper">
+              <button type="button" id="ip-prev-year" class="spp-year-btn" title="Previous Year">
+                <i class="ph-bold ph-caret-left"></i>
+              </button>
+              <select id="ip-year-select" class="spp-year-select" aria-label="Select Year">
+                <option value="2024">2024</option>
+                <option value="2025">2025</option>
+                <option value="2026" selected>2026</option>
+                <option value="2027">2027</option>
+              </select>
+              <button type="button" id="ip-next-year" class="spp-year-btn" title="Next Year">
+                <i class="ph-bold ph-caret-right"></i>
+              </button>
+            </div>
             <a href="../spp.html" class="spp-action-pill"><i class="ph-bold ph-house"></i><span>SPP Home</span></a>
           </div>
         </section>
@@ -109,9 +123,15 @@
 
   <script>
     (function () {
-      const params = new URLSearchParams(window.location.search);
-      const plant = params.get('plant');
-      if (plant) document.getElementById('ip-plant-name').textContent = plant;
+      const yearSelect = document.getElementById('ip-year-select');
+      document.getElementById('ip-prev-year').addEventListener('click', function () {
+        const y = parseInt(yearSelect.value, 10) - 1;
+        if (yearSelect.querySelector('option[value="' + y + '"]')) yearSelect.value = y;
+      });
+      document.getElementById('ip-next-year').addEventListener('click', function () {
+        const y = parseInt(yearSelect.value, 10) + 1;
+        if (yearSelect.querySelector('option[value="' + y + '"]')) yearSelect.value = y;
+      });
     })();
   </script>
 </body>
