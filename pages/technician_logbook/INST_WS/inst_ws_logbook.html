@@ -48,6 +48,7 @@
         <div class="plant-toolbar">
           <div class="plant-toolbar__left">
             <div class="ui-switcher" role="group" aria-label="Select period">
+              <button type="button" class="ui-switcher-btn" data-view="tomorrow">Tomorrow</button>
               <button type="button" class="ui-switcher-btn is-active" data-view="today">Today</button>
               <button type="button" class="ui-switcher-btn" data-view="prev">PrevDay</button>
               <span class="plant-period-switcher__divider" aria-hidden="true"></span>
@@ -58,7 +59,7 @@
 
           <div class="plant-toolbar__right">
             <button type="button" class="plant-nav-pill" data-open-modal="add-inst-modal">
-              <i class="ph-bold ph-plus"></i> Add inst
+              <i class="ph-bold ph-plus"></i> Add 
             </button>
             <button type="button" class="plant-nav-pill" onclick="window.location.href='./Assign_today_inst.html'">
               <i class="ph-bold ph-calendar-check"></i> Assign Today inst
@@ -109,6 +110,126 @@
       <!-- Log Book table -->
       <section class="plant-table-card">
 
+
+        <!-- Tomorrow Log Book -->
+        <div id="table-container-tomorrow" class="plant-table-container is-hidden">
+          <div class="plant-table-card__header">
+            <div class="plant-table-card__summary">
+              <i class="ph-fill ph-table" aria-hidden="true"></i>
+              <span class="view-title plant-table-card__title">Tomorrow Log Book</span>
+              <span class="plant-view-date tomorrow-date-text">( 23/12/2026 )</span>
+            </div>
+
+            <div class="plant-table-card__actions">
+              <span class="record-count">0 Records</span>
+            </div>
+          </div>
+
+          <div class="user-table-wrapper">
+            <table class="user-table min-w-1440px" id="plantLogbookTableTomorrow">
+              <thead>
+                <tr>
+                  <th class="text-center" rowspan="2" data-sort="sr" style="width: 40px;">Sr</th>
+                  <th rowspan="2" style="width: 80px;">JobNo</th>
+                  <th style="width: 260px;">Title</th>
+                  <th rowspan="2" data-sort="area" style="width: 120px;">Plant</th>
+                  <th rowspan="2" data-sort="tech" style="width: 80px;">Tech</th>
+                  <th rowspan="2" style="width: auto;">Description</th>
+                  <th rowspan="2" data-sort="engineer" style="width: 80px;">Tech</th>
+                  <th class="text-center" rowspan="2" style="width: 100px;">Status</th>
+                  <th rowspan="2" style="width: 20%;">Remarks</th>
+                  <th rowspan="2" id="priority-column-header-tomorrow">Hist</th>
+                </tr>
+                <tr>
+                  <th class="user-table-border-right">Job</th>
+                </tr>
+              </thead>
+              <tbody class="plant-table-body">
+                <tr class="user-table-row" data-record-id="t1" data-view="tomorrow" data-job-type="PM JOB">
+                  <td class="user-table-center"><span>1</span></td>
+                  <td><div class="user-table-cell-stack"><span>10001</span></div></td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>Sample Instrument A</span>
+                      <span>Scheduled calibration and preventive check. (By:USR1 : 23/12/2026)</span>
+                    </div>
+                  </td>
+                  <td class="user-table-center">PLANT-A</td>
+                  <td class="user-table-center">TECH-1</td>
+                  <td>Carry out routine calibration and visual inspection.</td>
+                  <td><div class="user-table-cell-stack"><span class="user-table-center">TECH-1</span></div></td>
+                  <td class="user-table-center">SCHEDULED</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <div class="user-table-secondary">
+                        <div class="plant-inline-actions">
+                          <button type="button" class="plant-inline-button" data-action="remark" title="Remarks"><i class="ph-bold ph-hand-pointing" aria-hidden="true"></i></button>
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="user-table-center">
+                    <button type="button" class="plant-inline-button" data-action="history" data-open-modal="history-type-modal" title="History">H</button>
+                  </td>
+                </tr>
+                <tr class="user-table-row" data-record-id="t2" data-view="tomorrow" data-job-type="CMS JOB">
+                  <td class="user-table-center"><span>2</span></td>
+                  <td><div class="user-table-cell-stack"><span>10002</span></div></td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>Sample Transmitter B</span>
+                      <span>Routine loop check and zero adjustment. (By:USR2 : 23/12/2026)</span>
+                    </div>
+                  </td>
+                  <td class="user-table-center">PLANT-B</td>
+                  <td class="user-table-center">TECH-2</td>
+                  <td>Verify output signal and update calibration sheet.</td>
+                  <td><div class="user-table-cell-stack"><span class="user-table-center">TECH-2</span></div></td>
+                  <td class="user-table-center">PENDING</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <div class="user-table-secondary">
+                        <div class="plant-inline-actions">
+                          <button type="button" class="plant-inline-button" data-action="remark" title="Remarks"><i class="ph-bold ph-hand-pointing" aria-hidden="true"></i></button>
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="user-table-center">
+                    <button type="button" class="plant-inline-button" data-action="history" data-open-modal="history-type-modal" title="History">H</button>
+                  </td>
+                </tr>
+                <tr class="user-table-row" data-record-id="t3" data-view="tomorrow" data-job-type="BREAKDOWN">
+                  <td class="user-table-center"><span>3</span></td>
+                  <td><div class="user-table-cell-stack"><span>10003</span></div></td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>Sample Control Valve C</span>
+                      <span>Functional test and actuator inspection. (By:USR3 : 23/12/2026)</span>
+                    </div>
+                  </td>
+                  <td class="user-table-center">PLANT-C</td>
+                  <td class="user-table-center">TECH-3</td>
+                  <td>Check stroke range and positioner feedback.</td>
+                  <td><div class="user-table-cell-stack"><span class="user-table-center">TECH-3</span></div></td>
+                  <td class="user-table-center">SCHEDULED</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <div class="user-table-secondary">
+                        <div class="plant-inline-actions">
+                          <button type="button" class="plant-inline-button" data-action="remark" title="Remarks"><i class="ph-bold ph-hand-pointing" aria-hidden="true"></i></button>
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="user-table-center">
+                    <button type="button" class="plant-inline-button" data-action="history" data-open-modal="history-type-modal" title="History">H</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
 
         <!-- Today Log Book -->
         <div id="table-container-today" class="plant-table-container">
