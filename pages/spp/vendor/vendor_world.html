@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendor World | GNFC Instrument Department</title>
+
+  <link rel="stylesheet" href="../../../css/phosphor.css">
+  <link rel="stylesheet" href="../../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../../css/utilities.css">
+  <link rel="stylesheet" href="../../../css/common.css">
+  <link rel="stylesheet" href="../../../css/pages/style.css">
+  <link rel="stylesheet" href="../../../css/modal-ui.css">
+  <link rel="stylesheet" href="../spp.css">
+  <link rel="stylesheet" href="vendor.css">
+
+  <script src="../../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../../js/vendor/sweetalert2.all.min.js"></script>
+  <script src="../../../js/theme-control.js"></script>
+  <script src="../../../js/sidebar.js" defer></script>
+  <script src="../../../js/header.js" defer></script>
+  <script>
+    window.activePage = 'spp';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="Vendor World" data-back="../spp.html"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="spp-page-content">
+
+        <section class="spp-hero">
+          <div>
+            <h1 class="spp-hero-title">Vendor World</h1>
+            <p class="spp-hero-subtitle">Search, add, edit vendor records and view year-wise vendor email communications</p>
+          </div>
+          <div class="flex gap-10px">
+            <a href="../spp.html" class="spp-action-pill"><i class="ph-bold ph-house"></i><span>SPP Home</span></a>
+          </div>
+        </section>
+
+        <!-- Search Panel -->
+        <section class="spp-section-card">
+          <div class="vw-search-grid">
+            <div class="vw-field vw-search-full">
+              <label for="searchVendorText">Search By Vendor:</label>
+              <div class="vw-input-row">
+                <input type="text" id="searchVendorText" placeholder="Type vendor name..." style="max-width: 240px;">
+                <select id="searchVendorSelect">
+                  <option value="">-- Select Vendor --</option>
+                  <option value="Sample Vendor A Pvt. Ltd.">Sample Vendor A Pvt. Ltd.</option>
+                  <option value="Sample Vendor B Ltd.">Sample Vendor B Ltd.</option>
+                  <option value="Sample Vendor C Engineering">Sample Vendor C Engineering</option>
+                </select>
+                <button type="button" class="spp-action-pill spp-action-pill--primary" id="btnSearchVendor">Go</button>
+              </div>
+            </div>
+
+            <div class="vw-field">
+              <label for="searchProduct">Search By Product/Make:</label>
+              <div class="vw-input-row">
+                <input type="text" id="searchProduct" placeholder="Product or Make...">
+                <button type="button" class="spp-action-pill" id="btnSearchProduct">Go</button>
+              </div>
+            </div>
+
+            <div class="vw-field">
+              <label for="searchAddress">Search By Address:</label>
+              <div class="vw-input-row">
+                <input type="text" id="searchAddress" placeholder="City, state, street...">
+                <button type="button" class="spp-action-pill" id="btnSearchAddress">Go</button>
+              </div>
+            </div>
+
+            <div class="vw-field">
+              <label for="searchPerson">Search By Person:</label>
+              <div class="vw-input-row">
+                <input type="text" id="searchPerson" placeholder="Contact person...">
+                <button type="button" class="spp-action-pill" id="btnSearchPerson">Go</button>
+              </div>
+            </div>
+
+            <div class="vw-field">
+              <label for="searchRepOf">Search By Representative of:</label>
+              <div class="vw-input-row">
+                <input type="text" id="searchRepOf" placeholder="Representative of...">
+                <button type="button" class="spp-action-pill" id="btnSearchRepOf">Go</button>
+              </div>
+            </div>
+
+            <div class="vw-field">
+              <label for="searchRepBy">Search By Represented by:</label>
+              <div class="vw-input-row">
+                <input type="text" id="searchRepBy" placeholder="Represented by...">
+                <button type="button" class="spp-action-pill" id="btnSearchRepBy">Go</button>
+              </div>
+            </div>
+
+            <div class="vw-field">
+              <label for="searchService">Search By Service:</label>
+              <div class="vw-input-row">
+                <input type="text" id="searchService" placeholder="Service...">
+                <button type="button" class="spp-action-pill" id="btnSearchService">Go</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="vw-toolbar">
+            <div class="flex gap-10px flex-wrap">
+              <button type="button" class="spp-action-pill" id="btnClear">Clear</button>
+              <a href="vendor_communication.html" class="spp-action-pill">
+                <i class="ph-bold ph-envelope-simple"></i>
+                <span>Year wise Communication</span>
+              </a>
+              <a href="add_vendor.html" class="spp-action-pill spp-action-pill--primary" id="btnAddVendor">
+                <i class="ph-bold ph-plus"></i>
+                <span>Add</span>
+              </a>
+            </div>
+            <div class="vw-result-count">
+              Search Result (<span id="resultCount">3</span>)
+            </div>
+          </div>
+        </section>
+
+        <!-- Search Results Table (Static HTML) -->
+        <div style="overflow-x: auto;">
+          <table class="user-table" id="vendorTable">
+            <thead>
+              <tr>
+                <th style="width: 60px;">Sr</th>
+                <th style="width: 30%;">Vendor Name</th>
+                <th>Address</th>
+                <th style="width: 110px; text-align: center;">Add Comment</th>
+                <th style="width: 100px; text-align: center;">Detail</th>
+              </tr>
+            </thead>
+            <tbody id="vendorTableBody">
+              <tr class="vendor-row"
+                data-name="Sample Vendor A Pvt. Ltd."
+                data-product="Pressure Transmitter Sample Make A"
+                data-address="101 Sample Industrial Park Station Road City A 390001"
+                data-person="Sample Person 1"
+                data-rep-of="Sample OEM Company 1"
+                data-rep-by="Sample Agency Partner"
+                data-service="Calibration and installation support">
+                <td><a href="edit_vendor.html" class="vw-sr-link" title="Click to edit vendor">1</a></td>
+                <td>Sample Vendor A Pvt. Ltd.</td>
+                <td class="vw-address-cell">101, Sample Industrial Park,
+Station Road, City A - 390001.
+0265-0000001.
+Email: <a href="mailto:vendor1@example.com">vendor1@example.com</a><div class="vw-meta-line">Website: <a href="https://www.example.com" target="_blank" rel="noopener">www.example.com</a><br>Date: 12/01/2026</div></td>
+                <td class="text-center"><button type="button" class="spp-action-pill" data-open-comment>Add</button></td>
+                <td class="text-center"><a href="vendor_detail.html" class="spp-action-pill">Detail</a></td>
+              </tr>
+              <tr class="vendor-row"
+                data-name="Sample Vendor B Ltd."
+                data-product="Control Valve Sample Make B"
+                data-address="202 Demo Trade Center Ring Road City B 400001"
+                data-person="Sample Person 2"
+                data-rep-of="Sample OEM Company 2"
+                data-rep-by=""
+                data-service="Annual maintenance and spare supply">
+                <td><a href="edit_vendor.html" class="vw-sr-link" title="Click to edit vendor">2</a></td>
+                <td>Sample Vendor B Ltd.</td>
+                <td class="vw-address-cell">202, Demo Trade Center,
+Ring Road, City B - 400001.
+022-00000001.
+Email: <a href="mailto:vendor2@example.com">vendor2@example.com</a><div class="vw-meta-line">Website: <a href="https://www.example.com" target="_blank" rel="noopener">www.example.com</a><br>Date: 18/02/2026</div></td>
+                <td class="text-center"><button type="button" class="spp-action-pill" data-open-comment>Add</button></td>
+                <td class="text-center"><a href="vendor_detail.html" class="spp-action-pill">Detail</a></td>
+              </tr>
+              <tr class="vendor-row"
+                data-name="Sample Vendor C Engineering"
+                data-product="Flow Meter Sample Make C"
+                data-address="303 Test Business Hub Main Road City C 411001"
+                data-person="Sample Person 3"
+                data-rep-of=""
+                data-rep-by="Sample Regional Distributor"
+                data-service="Testing and commissioning service">
+                <td><a href="edit_vendor.html" class="vw-sr-link" title="Click to edit vendor">3</a></td>
+                <td>Sample Vendor C Engineering</td>
+                <td class="vw-address-cell">303, Test Business Hub,
+Main Road, City C - 411001.
+020-00000001.
+Email: <a href="mailto:vendor3@example.com">vendor3@example.com</a><div class="vw-meta-line">Website: <a href="https://www.example.com" target="_blank" rel="noopener">www.example.com</a><br>Date: 05/03/2026</div></td>
+                <td class="text-center"><button type="button" class="spp-action-pill" data-open-comment>Add</button></td>
+                <td class="text-center"><a href="vendor_detail.html" class="spp-action-pill">Detail</a></td>
+              </tr>
+              <tr id="vendorEmptyRow" style="display: none;">
+                <td colspan="5" class="text-center" style="padding: 18px;">No matching vendors found.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Add Comment Modal -->
+  <div class="gnfc-modal-overlay" id="commentModal">
+    <div class="gnfc-modal-shell gnfc-modal-shell--medium">
+      <div class="gnfc-modal-header">
+        <div>
+          <h3 class="gnfc-modal-title" style="margin: 0; font-size: 16px;">Comment on Vendor</h3>
+        </div>
+        <button type="button" class="gnfc-modal-close" data-close="commentModal" aria-label="Close">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+      <div class="gnfc-modal-body">
+        <div class="form-grid grid-cols-12 gap-12px">
+          <div class="col-span-12">
+            <label for="commentVendorName" class="gnfc-modal-label">Vendor Name</label>
+            <input type="text" id="commentVendorName" class="gnfc-modal-input" readonly style="background: var(--bg-muted, #f1f5f9); font-weight: 600;">
+          </div>
+          <div class="col-span-6">
+            <label for="commentPrNo" class="gnfc-modal-label">PR No</label>
+            <input type="text" id="commentPrNo" class="gnfc-modal-input" placeholder="Enter PR No">
+          </div>
+          <div class="col-span-6">
+            <label for="commentPoNo" class="gnfc-modal-label">PO No</label>
+            <input type="text" id="commentPoNo" class="gnfc-modal-input" placeholder="Enter PO No">
+          </div>
+          <div class="col-span-12">
+            <label for="commentSpp" class="gnfc-modal-label">SPP Comment</label>
+            <textarea id="commentSpp" class="gnfc-modal-input" rows="4" placeholder="Enter SPP comment..."></textarea>
+          </div>
+          <div class="col-span-12">
+            <label for="commentPlant" class="gnfc-modal-label">Plant Comment</label>
+            <textarea id="commentPlant" class="gnfc-modal-input" rows="4" placeholder="Enter Plant comment..."></textarea>
+          </div>
+        </div>
+        <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-color, #e2e8f0);">
+          <div class="gnfc-modal-label" style="margin-bottom: 8px;">Previous Comments</div>
+          <div id="existingComments" style="font-size: 12px; color: var(--typo-secondary);">No comments yet.</div>
+        </div>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button type="button" class="gnfc-modal-btn gnfc-modal-btn-secondary" data-close="commentModal">Cancel</button>
+        <button type="button" class="gnfc-modal-btn gnfc-modal-btn-primary" id="btnSaveComment">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const rows = Array.from(document.querySelectorAll('#vendorTableBody tr.vendor-row'));
+      const emptyRow = document.getElementById('vendorEmptyRow');
+      const resultCount = document.getElementById('resultCount');
+      const commentModal = document.getElementById('commentModal');
+
+      function applyFilter(predicate) {
+        let count = 0;
+        rows.forEach(row => {
+          const match = predicate(row);
+          row.style.display = match ? '' : 'none';
+          if (match) count += 1;
+        });
+        resultCount.textContent = String(count);
+        emptyRow.style.display = count === 0 ? '' : 'none';
+      }
+
+      document.getElementById('btnSearchVendor').addEventListener('click', () => {
+        const text = document.getElementById('searchVendorText').value.trim().toLowerCase();
+        const sel = document.getElementById('searchVendorSelect').value.trim().toLowerCase();
+        const q = text || sel;
+        applyFilter(row => !q || (row.dataset.name || '').toLowerCase().includes(q));
+      });
+
+      document.getElementById('searchVendorSelect').addEventListener('change', () => {
+        document.getElementById('searchVendorText').value = document.getElementById('searchVendorSelect').value;
+      });
+
+      document.getElementById('btnSearchProduct').addEventListener('click', () => {
+        const q = document.getElementById('searchProduct').value.trim().toLowerCase();
+        applyFilter(row => !q || (row.dataset.product || '').toLowerCase().includes(q));
+      });
+
+      document.getElementById('btnSearchAddress').addEventListener('click', () => {
+        const q = document.getElementById('searchAddress').value.trim().toLowerCase();
+        applyFilter(row => !q || (row.dataset.address || '').toLowerCase().includes(q));
+      });
+
+      document.getElementById('btnSearchPerson').addEventListener('click', () => {
+        const q = document.getElementById('searchPerson').value.trim().toLowerCase();
+        applyFilter(row => !q || (row.dataset.person || '').toLowerCase().includes(q));
+      });
+
+      document.getElementById('btnSearchRepOf').addEventListener('click', () => {
+        const q = document.getElementById('searchRepOf').value.trim().toLowerCase();
+        applyFilter(row => !q || (row.dataset.repOf || '').toLowerCase().includes(q));
+      });
+
+      document.getElementById('btnSearchRepBy').addEventListener('click', () => {
+        const q = document.getElementById('searchRepBy').value.trim().toLowerCase();
+        applyFilter(row => !q || (row.dataset.repBy || '').toLowerCase().includes(q));
+      });
+
+      document.getElementById('btnSearchService').addEventListener('click', () => {
+        const q = document.getElementById('searchService').value.trim().toLowerCase();
+        applyFilter(row => !q || (row.dataset.service || '').toLowerCase().includes(q));
+      });
+
+      document.getElementById('btnClear').addEventListener('click', () => {
+        ['searchVendorText', 'searchVendorSelect', 'searchProduct', 'searchAddress', 'searchPerson', 'searchRepOf', 'searchRepBy', 'searchService']
+          .forEach(id => { document.getElementById(id).value = ''; });
+        applyFilter(() => true);
+      });
+
+      document.getElementById('vendorTableBody').addEventListener('click', e => {
+        const btn = e.target.closest('[data-open-comment]');
+        if (!btn) return;
+        const row = btn.closest('tr.vendor-row');
+        document.getElementById('commentVendorName').value = row ? (row.dataset.name || '') : '';
+        document.getElementById('commentPrNo').value = '';
+        document.getElementById('commentPoNo').value = '';
+        document.getElementById('commentSpp').value = '';
+        document.getElementById('commentPlant').value = '';
+        commentModal.classList.add('is-open');
+      });
+
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.close);
+          if (target) target.classList.remove('is-open');
+        });
+      });
+
+      commentModal.addEventListener('click', e => {
+        if (e.target === commentModal) commentModal.classList.remove('is-open');
+      });
+
+      document.getElementById('btnSaveComment').addEventListener('click', () => {
+        const prNo = document.getElementById('commentPrNo').value.trim();
+        const poNo = document.getElementById('commentPoNo').value.trim();
+        const spp = document.getElementById('commentSpp').value.trim();
+        const plant = document.getElementById('commentPlant').value.trim();
+        if (!prNo && !poNo && !spp && !plant) {
+          Swal.fire({
+            icon: 'warning',
+            title: 'Empty Comment',
+            text: 'Please enter at least one field before saving.',
+            confirmButtonText: 'OK'
+          });
+          return;
+        }
+        commentModal.classList.remove('is-open');
+        Swal.fire({
+          icon: 'success',
+          title: 'Saved',
+          text: 'Comment has been saved.',
+          timer: 1500,
+          showConfirmButton: false
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>

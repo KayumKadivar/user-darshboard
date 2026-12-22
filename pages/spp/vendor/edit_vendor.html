@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Vendor | GNFC Instrument Department</title>
+
+  <link rel="stylesheet" href="../../../css/phosphor.css">
+  <link rel="stylesheet" href="../../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../../css/utilities.css">
+  <link rel="stylesheet" href="../../../css/common.css">
+  <link rel="stylesheet" href="../../../css/pages/style.css">
+  <link rel="stylesheet" href="../../../css/modal-ui.css">
+  <link rel="stylesheet" href="../spp.css">
+  <link rel="stylesheet" href="vendor.css">
+
+  <script src="../../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../../js/vendor/sweetalert2.all.min.js"></script>
+  <script src="../../../js/theme-control.js"></script>
+  <script src="../../../js/sidebar.js" defer></script>
+  <script src="../../../js/header.js" defer></script>
+  <script>
+    window.activePage = 'spp';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="Edit Vendor" data-back="vendor_world.html"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="spp-page-content">
+
+        <section class="spp-hero">
+          <div>
+            <h1 class="spp-hero-title">Edit Vendor</h1>
+            <p class="spp-hero-subtitle">Update vendor details, contact information, product range, and services</p>
+          </div>
+          <div class="flex gap-10px">
+            <a href="../spp.html" class="spp-action-pill"><i class="ph-bold ph-house"></i><span>SPP Home</span></a>
+          </div>
+        </section>
+
+        <form id="edit-vendor-form" class="flex flex-col gap-10px">
+
+          <!-- 1. Basic Vendor Info -->
+          <section class="spp-section-card">
+            <h2 class="spp-section-title"><i class="ph-bold ph-storefront"></i><span>Vendor Details</span></h2>
+            <div class="form-grid grid-cols-12 gap-12px">
+              <div class="col-span-6">
+                <label class="gnfc-modal-label text-none" for="av-name">VENDOR NAME <span class="required">*</span></label>
+                <input type="text" id="av-name" class="gnfc-modal-input" value="Sample Vendor A Pvt. Ltd." required>
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none" for="av-approved">APPROVED VENDOR <span class="required">*</span></label>
+                <select id="av-approved" class="gnfc-modal-input">
+                  <option value="NO">NO</option>
+                  <option value="YES" selected>YES</option>
+                </select>
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none" for="av-vendor-no">VENDOR NO</label>
+                <input type="text" id="av-vendor-no" class="gnfc-modal-input" value="VND-001">
+              </div>
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none" for="av-sap-code">SAP CODE</label>
+                <input type="text" id="av-sap-code" class="gnfc-modal-input" value="SAP-001">
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Contact Cards (CONTACT1, CONTACT2, CONTACT3) -->
+          <section class="spp-section-card">
+            <h2 class="spp-section-title"><i class="ph-bold ph-address-book"></i><span>Contact Details</span></h2>
+            <div class="av-contact-grid">
+
+              <div class="av-contact-card">
+                <h4>CONTACT1</h4>
+                <div class="av-contact-body">
+                  <div>
+                    <label class="gnfc-modal-label text-none" for="av-address1">Address1 <span class="required">*</span></label>
+                    <textarea id="av-address1" class="gnfc-modal-input" rows="3" required>Sample Industrial Area, Plot 12, City</textarea>
+                  </div>
+                  <div>
+                    <label class="gnfc-modal-label text-none" for="av-person1">Contact Person (Mobile No) <span class="required">*</span></label>
+                    <textarea id="av-person1" class="gnfc-modal-input" rows="3" required>Contact Person A (9000000001)</textarea>
+                  </div>
+                  <div>
+                    <label class="gnfc-modal-label text-none" for="av-phone1">Phone1 <span class="required">*</span></label>
+                    <input type="text" id="av-phone1" class="gnfc-modal-input" value="02642-000001" required>
+                  </div>
+                  <div>
+                    <label class="gnfc-modal-label text-none" for="av-fax1">FAX1</label>
+                    <input type="text" id="av-fax1" class="gnfc-modal-input" value="">
+                  </div>
+                  <div>
+                    <label class="gnfc-modal-label text-none" for="av-email1">Email1 <span class="required">*</span></label>
+                    <input type="email" id="av-email1" class="gnfc-modal-input" value="vendor@example.com" required>
+                  </div>
+                </div>
+              </div>
+
+              <div class="av-contact-card">
+                <h4>CONTACT2</h4>
+                <div class="av-contact-body">
+                  <div>
+                    <label class="gnfc-modal-label text-none" for="av-address2">Address2</label>
+                    <textarea id="av-address2" class="gnfc-modal-input" rows="3" placeholder="Enter address"></textarea>
+                  </div>
+                  <div>
+                    <label class="gnfc-modal-label text-none" for="av-person2">Contact Person (Mobile No)</label>
+                    <textarea id="av-person2" class="gnfc-modal-input" rows="3" placeholder="Name & mobile"></textarea>
+                  </div>
+                  <div>
+                    <label class="gnfc-modal-label text-none" for="av-phone2">Phone2</label>
+                    <input type="text" id="av-phone2" class="gnfc-modal-input" placeholder="Phone number">
+                  </div>
+                  <div>
+                    <label class="gnfc-modal-label text-none" for="av-fax2">FAX2</label>
+                    <input type="text" id="av-fax2" class="gnfc-modal-input" placeholder="Fax number">
+                  </div>
+                  <div>
+                    <label class="gnfc-modal-label text-none" for="av-email2">Email2</label>
+                    <input type="email" id="av-email2" class="gnfc-modal-input" placeholder="vendor2@example.com">
+                  </div>
+                </div>
+              </div>
+
+              <div class="av-contact-card">
+                <h4>CONTACT3</h4>
+                <div class="av-contact-body">
+                  <div>
+                    <label class="gnfc-modal-label text-none" for="av-address3">Address3</label>
+                    <textarea id="av-address3" class="gnfc-modal-input" rows="3" placeholder="Enter address"></textarea>
+                  </div>
+                  <div>
+                    <label class="gnfc-modal-label text-none" for="av-person3">Contact Person (Mobile No)</label>
+                    <textarea id="av-person3" class="gnfc-modal-input" rows="3" placeholder="Name & mobile"></textarea>
+                  </div>
+                  <div>
+                    <label class="gnfc-modal-label text-none" for="av-phone3">Phone3</label>
+                    <input type="text" id="av-phone3" class="gnfc-modal-input" placeholder="Phone number">
+                  </div>
+                  <div>
+                    <label class="gnfc-modal-label text-none" for="av-fax3">FAX3</label>
+                    <input type="text" id="av-fax3" class="gnfc-modal-input" placeholder="Fax number">
+                  </div>
+                  <div>
+                    <label class="gnfc-modal-label text-none" for="av-email3">Email3</label>
+                    <input type="email" id="av-email3" class="gnfc-modal-input" placeholder="vendor3@example.com">
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- 3. Website, Products & Services -->
+          <section class="spp-section-card">
+            <h2 class="spp-section-title"><i class="ph-bold ph-package"></i><span>Website, Products &amp; Services</span></h2>
+            <div class="form-grid grid-cols-12 gap-12px">
+              <div class="col-span-12">
+                <label class="gnfc-modal-label text-none" for="av-website">WEBSITE</label>
+                <input type="text" id="av-website" class="gnfc-modal-input" value="www.example.com">
+              </div>
+
+              <div class="col-span-6 flex flex-col">
+                <label class="gnfc-modal-label text-none">PRODUCT RANGE <span class="required">*</span></label>
+                <div class="flex flex-col gap-8px" style="flex: 1; border: 1px solid var(--app-border); border-radius: 6px; padding: 12px; background: var(--app-panel-alt);">
+                  <div class="grid grid-cols-2 gap-8px" style="font-size: 0.72rem; font-weight: 700; color: var(--typo-label); text-transform: uppercase; letter-spacing: 0.03em;">
+                    <span>Product <span class="required">*</span></span>
+                    <span>Make</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-8px">
+                    <input type="text" class="gnfc-modal-input" value="Sample Product 1" required>
+                    <input type="text" class="gnfc-modal-input" value="Sample Make 1">
+                  </div>
+                  <div class="grid grid-cols-2 gap-8px">
+                    <input type="text" class="gnfc-modal-input" placeholder="Product 2">
+                    <input type="text" class="gnfc-modal-input" placeholder="Make 2">
+                  </div>
+                  <div class="grid grid-cols-2 gap-8px">
+                    <input type="text" class="gnfc-modal-input" placeholder="Product 3">
+                    <input type="text" class="gnfc-modal-input" placeholder="Make 3">
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-span-6 flex flex-col">
+                <label class="gnfc-modal-label text-none" for="av-service">SERVICE</label>
+                <textarea id="av-service" class="gnfc-modal-input" rows="6" style="flex: 1; resize: vertical;">Sample calibration and maintenance services.</textarea>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. Representatives -->
+          <section class="spp-section-card">
+            <h2 class="spp-section-title"><i class="ph-bold ph-handshake"></i><span>Representatives</span></h2>
+            <div class="form-grid grid-cols-12 gap-12px">
+              <div class="col-span-6">
+                <label class="gnfc-modal-label text-none" for="av-rep-of">REPRESENTATIVE OF</label>
+                <textarea id="av-rep-of" class="gnfc-modal-input" rows="3" placeholder="Representative of..."></textarea>
+              </div>
+              <div class="col-span-6">
+                <label class="gnfc-modal-label text-none" for="av-rep-by">REPRESENTED BY</label>
+                <textarea id="av-rep-by" class="gnfc-modal-input" rows="3" placeholder="Represented by..."></textarea>
+              </div>
+              <div class="col-span-4">
+                <label class="gnfc-modal-label text-none" for="av-rep-email1">EMAIL 1</label>
+                <input type="email" id="av-rep-email1" class="gnfc-modal-input" placeholder="rep1@example.com">
+              </div>
+              <div class="col-span-4">
+                <label class="gnfc-modal-label text-none" for="av-rep-email2">EMAIL 2</label>
+                <input type="email" id="av-rep-email2" class="gnfc-modal-input" placeholder="rep2@example.com">
+              </div>
+              <div class="col-span-4">
+                <label class="gnfc-modal-label text-none" for="av-rep-email3">EMAIL 3</label>
+                <input type="email" id="av-rep-email3" class="gnfc-modal-input" placeholder="rep3@example.com">
+              </div>
+            </div>
+          </section>
+
+          <div class="flex justify-between items-center gap-12px" style="flex-wrap: wrap;">
+                          <button type="button" id="btn-delete-vendor" class="gnfc-modal-btn gnfc-modal-btn-danger">Delete</button>
+
+            <div class="flex gap-10px">
+              <button type="button" class="gnfc-modal-btn gnfc-modal-btn-secondary" onclick="window.location.href='vendor_world.html'">Cancel</button>
+              <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary">Save</button>
+            </div>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      function getSwalColors() {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        return {
+          background: isLight ? '#ffffff' : '#181b1f',
+          color: isLight ? '#1f2937' : '#f1f5f9'
+        };
+      }
+
+      document.getElementById('btn-delete-vendor').addEventListener('click', function () {
+        const theme = getSwalColors();
+        Swal.fire({
+          icon: 'warning',
+          title: 'Delete Vendor?',
+          text: 'Are you sure you want to delete this vendor?',
+          showCancelButton: true,
+          confirmButtonText: 'Yes, Delete',
+          cancelButtonText: 'Cancel',
+          confirmButtonColor: '#F2495C',
+          background: theme.background,
+          color: theme.color
+        }).then(function (result) {
+          if (result.isConfirmed) {
+            window.location.href = 'vendor_world.html';
+          }
+        });
+      });
+
+      document.getElementById('edit-vendor-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const theme = getSwalColors();
+        Swal.fire({
+          icon: 'success',
+          title: 'Updated',
+          text: 'Vendor details updated successfully.',
+          confirmButtonText: 'OK',
+          background: theme.background,
+          color: theme.color
+        }).then(function () {
+          window.location.href = 'vendor_world.html';
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>
