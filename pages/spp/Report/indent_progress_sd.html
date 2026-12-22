@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indent Progress Report (S/D) | GNFC Instrument Department</title>
+
+  <link rel="stylesheet" href="../../../css/phosphor.css">
+  <link rel="stylesheet" href="../../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../../css/utilities.css">
+  <link rel="stylesheet" href="../../../css/common.css">
+  <link rel="stylesheet" href="../../../css/pages/style.css">
+  <link rel="stylesheet" href="../spp.css">
+
+  <script src="../../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../../js/theme-control.js"></script>
+  <script src="../../../js/sidebar.js" defer></script>
+  <script src="../../../js/header.js" defer></script>
+  <script src="../spp-table-sort.js" defer></script>
+  <script>
+    window.activePage = 'spp';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="Indent Progress Report (S/D)" data-back="../spp.html"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="spp-page-content">
+
+        <section class="spp-hero">
+          <div>
+            <h1 class="spp-hero-title">Indent Progress Report (S/D)</h1>
+            <p class="spp-hero-subtitle">Plant: <strong>UREA</strong> &nbsp;|&nbsp; Group: <strong>Group A</strong> &nbsp;|&nbsp; Year: <strong id="ipsd-year-label">2026</strong></p>
+          </div>
+          <div class="flex gap-10px items-center flex-wrap">
+            <div class="spp-year-stepper">
+              <button type="button" id="ipsd-prev-year" class="spp-year-btn" title="Previous Year">
+                <i class="ph-bold ph-caret-left"></i>
+              </button>
+              <select id="ipsd-year-select" class="spp-year-select" aria-label="Select Year">
+                <option value="2023">2023</option>
+                <option value="2024">2024</option>
+                <option value="2025">2025</option>
+                <option value="2026" selected>2026</option>
+              </select>
+              <button type="button" id="ipsd-next-year" class="spp-year-btn" title="Next Year">
+                <i class="ph-bold ph-caret-right"></i>
+              </button>
+            </div>
+            <a href="../spp.html" class="spp-action-pill"><i class="ph-bold ph-house"></i><span>SPP Home</span></a>
+          </div>
+        </section>
+
+        <!-- Static Shutdown Indent Table (3 dummy rows) -->
+        <div class="spp-report-scroll">
+          <table class="user-table">
+            <thead>
+              <tr>
+                <th>CODE</th>
+                <th style="min-width: 250px;">DESCRIPTION</th>
+                <th>DELIVERY</th>
+                <th>SUPPLIER</th>
+                <th>SAPPRNO</th>
+                <th>INDENT DATE</th>
+                <th>PUR. GROUP</th>
+                <th>FILE COMMENT</th>
+                <th>DATE</th>
+                <th>FILE WITH</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>PT-101</td>
+                <td>Pressure Transmitter 0-10 bar, 4-20 mA</td>
+                <td>NORMAL</td>
+                <td>Vertex Controls Pvt. Ltd.</td>
+                <td>10190001</td>
+                <td>04/01/2026</td>
+                <td>INSTRUMENTS</td>
+                <td>Technical offer under review</td>
+                <td>21/02/2026</td>
+                <td>Purchase Officer</td>
+              </tr>
+              <tr>
+                <td>VP-412</td>
+                <td>Electro-Pneumatic Valve Positioner</td>
+                <td>URGENT</td>
+                <td>Apex Instrumentation Ltd.</td>
+                <td>10190002</td>
+                <td>18/01/2026</td>
+                <td>CONTROL</td>
+                <td>Clarification requested</td>
+                <td>14/03/2026</td>
+                <td>Instrumentation Engineer</td>
+              </tr>
+              <tr>
+                <td>PG-307</td>
+                <td>Smart Pressure Gauge 0-16 bar</td>
+                <td>CRITICAL</td>
+                <td>Northstar Process Sensors</td>
+                <td>10190003</td>
+                <td>09/02/2026</td>
+                <td>ANALYZERS</td>
+                <td>Approved for procurement</td>
+                <td>28/03/2026</td>
+                <td>Section Head</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const yearSelect = document.getElementById('ipsd-year-select');
+      const yearLabel = document.getElementById('ipsd-year-label');
+      function syncYear() { yearLabel.textContent = yearSelect.value; }
+      document.getElementById('ipsd-prev-year').addEventListener('click', function () {
+        const y = parseInt(yearSelect.value, 10) - 1;
+        if (yearSelect.querySelector('option[value="' + y + '"]')) { yearSelect.value = y; syncYear(); }
+      });
+      document.getElementById('ipsd-next-year').addEventListener('click', function () {
+        const y = parseInt(yearSelect.value, 10) + 1;
+        if (yearSelect.querySelector('option[value="' + y + '"]')) { yearSelect.value = y; syncYear(); }
+      });
+      yearSelect.addEventListener('change', syncYear);
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Closed Report | GNFC Instrument Department</title>
+
+  <link rel="stylesheet" href="../../../css/phosphor.css">
+  <link rel="stylesheet" href="../../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../../css/utilities.css">
+  <link rel="stylesheet" href="../../../css/common.css">
+  <link rel="stylesheet" href="../../../css/pages/style.css">
+  <link rel="stylesheet" href="../spp.css">
+
+  <script src="../../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../../js/theme-control.js"></script>
+  <script src="../../../js/sidebar.js" defer></script>
+  <script src="../../../js/header.js" defer></script>
+  <script src="../spp-table-sort.js" defer></script>
+  <script>
+    window.activePage = 'spp';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="File Closed Report" data-back="../spp.html"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="spp-page-content">
+
+        <section class="spp-hero">
+          <div>
+            <h1 class="spp-hero-title">Year Wise File Closed Report</h1>
+            <p class="spp-hero-subtitle">Spares Planning &amp; Procurement &nbsp;|&nbsp; Year: <strong id="fcls-year-label">2026</strong></p>
+          </div>
+          <div class="flex gap-10px items-center flex-wrap">
+            <div class="spp-year-stepper">
+              <button type="button" id="fcls-prev-year" class="spp-year-btn" title="Previous Year">
+                <i class="ph-bold ph-caret-left"></i>
+              </button>
+              <select id="fcls-year-select" class="spp-year-select" aria-label="Select Year">
+                <option value="2020">2020</option>
+                <option value="2023">2023</option>
+                <option value="2024">2024</option>
+                <option value="2025">2025</option>
+                <option value="2026" selected>2026</option>
+              </select>
+              <button type="button" id="fcls-next-year" class="spp-year-btn" title="Next Year">
+                <i class="ph-bold ph-caret-right"></i>
+              </button>
+            </div>
+            <a href="../spp.html" class="spp-action-pill"><i class="ph-bold ph-house"></i><span>SPP Home</span></a>
+          </div>
+        </section>
+
+        <!-- Year Wise File Closed Report Table (Dummy Data) -->
+        <div class="spp-report-scroll">
+          <table class="user-table">
+            <thead>
+              <tr>
+                <th>CODE</th>
+                <th style="min-width: 250px;">DESCRIPTION</th>
+                <th>PRNO</th>
+                <th>REASON</th>
+                <th>QTY</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>PT-101</td>
+                <td>Pressure Transmitter 0-10 bar, 4-20 mA</td>
+                <td>10190001</td>
+                <td>Vendor offer revised</td>
+                <td>3</td>
+              </tr>
+              <tr>
+                <td>VP-412</td>
+                <td>Electro-Pneumatic Valve Positioner</td>
+                <td>10190002</td>
+                <td>Specification mismatch</td>
+                <td>4</td>
+              </tr>
+              <tr>
+                <td>PG-307</td>
+                <td>Smart Pressure Gauge 0-16 bar</td>
+                <td>10190003</td>
+                <td>No longer required</td>
+                <td>5</td>
+              </tr>
+              <tr>
+                <td>VB-612</td>
+                <td>Vibration Probe 8 mm with Cable</td>
+                <td>10190004</td>
+                <td>Vendor offer revised</td>
+                <td>6</td>
+              </tr>
+              <tr>
+                <td>TC-914</td>
+                <td>Temperature Controller PID 96x96</td>
+                <td>10190005</td>
+                <td>Specification mismatch</td>
+                <td>7</td>
+              </tr>
+              <tr>
+                <td>VFS-319</td>
+                <td>Valve Position Feedback Switch</td>
+                <td>10190006</td>
+                <td>No longer required</td>
+                <td>8</td>
+              </tr>
+              <tr>
+                <td>CV-646</td>
+                <td>Control Valve Trim Kit</td>
+                <td>10190007</td>
+                <td>Vendor offer revised</td>
+                <td>9</td>
+              </tr>
+              <tr>
+                <td>JB-971</td>
+                <td>Junction Box 12-way Flameproof</td>
+                <td>10190008</td>
+                <td>Specification mismatch</td>
+                <td>3</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="5" class="total">Total : 8</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const yearSelect = document.getElementById('fcls-year-select');
+      const yearLabel = document.getElementById('fcls-year-label');
+      function syncYear() { yearLabel.textContent = yearSelect.value; }
+      document.getElementById('fcls-prev-year').addEventListener('click', function () {
+        const y = parseInt(yearSelect.value, 10) - 1;
+        if (yearSelect.querySelector('option[value="' + y + '"]')) { yearSelect.value = y; syncYear(); }
+      });
+      document.getElementById('fcls-next-year').addEventListener('click', function () {
+        const y = parseInt(yearSelect.value, 10) + 1;
+        if (yearSelect.querySelector('option[value="' + y + '"]')) { yearSelect.value = y; syncYear(); }
+      });
+      yearSelect.addEventListener('change', syncYear);
+    })();
+  </script>
+</body>
+
+</html>
