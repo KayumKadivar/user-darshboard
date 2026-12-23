@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit 4C Reservation | GNFC Instrument Department</title>
+
+  <link rel="stylesheet" href="../../css/phosphor.css">
+  <link rel="stylesheet" href="../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/pages/style.css">
+  <link rel="stylesheet" href="../../css/modal-ui.css">
+  <link rel="stylesheet" href="spp.css">
+  <link rel="stylesheet" href="vendor/vendor.css">
+
+  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/vendor/sweetalert2.all.min.js"></script>
+  <script src="../../js/theme-control.js"></script>
+  <script src="../../js/sidebar.js" defer></script>
+  <script src="../../js/header.js" defer></script>
+  <script>
+    window.activePage = 'spp';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="Edit 4C Reservation" data-back="4c_reservation.html" data-breadcrumb="SPP:spp.html,4C Reservation:4c_reservation.html,Edit:active"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="spp-page-content">
+
+        <section class="spp-hero">
+          <div>
+            <h1 class="spp-hero-title">4C Reservation</h1>
+            <p class="spp-hero-subtitle">Update or delete the selected 4C material reservation request</p>
+          </div>
+          <div class="flex gap-10px">
+            <a href="spp.html" class="spp-action-pill"><i class="ph-bold ph-house"></i><span>SPP Home</span></a>
+          </div>
+        </section>
+
+        <form id="edit-4c-form" class="flex flex-col gap-10px">
+
+          <!-- 1. Reservation Details -->
+          <section class="spp-section-card">
+            <h2 class="spp-section-title"><i class="ph-bold ph-bookmark-simple"></i><span>Reservation Details</span></h2>
+            <div class="form-grid grid-cols-12 gap-12px">
+              <div class="col-span-4">
+                <label class="gnfc-modal-label text-none" for="fc-plant">PLANT</label>
+                <input type="text" id="fc-plant" class="gnfc-modal-input" value="PLANT-A">
+              </div>
+              <div class="col-span-4">
+                <label class="gnfc-modal-label text-none" for="fc-category">CATEGORY <span class="required">*</span></label>
+                <select id="fc-category" class="gnfc-modal-input" required>
+                  <option value="MAINTENANCE" selected>MAINTENANCE</option>
+                  <option value="SCHEME">SCHEME</option>
+                  <option value="MODIFICATION">MODIFICATION</option>
+                </select>
+              </div>
+              <div class="col-span-4">
+                <label class="gnfc-modal-label text-none" for="fc-approval-to">SEND REQUEST FOR APPROVAL TO</label>
+                <select id="fc-approval-to" class="gnfc-modal-input">
+                  <option value="USR1" selected>Approver A</option>
+                  <option value="USR2">Approver B</option>
+                </select>
+              </div>
+              <div class="col-span-8">
+                <label class="gnfc-modal-label text-none" for="fc-justification">JUSTIFICATION</label>
+                <textarea id="fc-justification" class="gnfc-modal-input" rows="3">For routine maintenance work</textarea>
+              </div>
+              <div class="col-span-4">
+                <label class="gnfc-modal-label text-none" for="fc-attachment">ATTACHMENT</label>
+                <input type="file" id="fc-attachment" class="gnfc-modal-input">
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Item List -->
+          <section class="spp-section-card">
+            <h2 class="spp-section-title"><i class="ph-bold ph-list-bullets"></i><span>Item List</span></h2>
+            <div class="spp-report-scroll">
+              <table class="user-table">
+                <thead>
+                  <tr>
+                    <th style="width: 18%;">Item Code</th>
+                    <th style="width: 48%;">Item Description</th>
+                    <th style="width: 14%;">Qty</th>
+                    <th style="width: 20%;">Required Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><input type="text" class="gnfc-modal-input" value="4C000001D"></td>
+                    <td>
+                      <select class="gnfc-modal-input">
+                        <option selected>4C000001D / Sample Pressure Gauge 0-10 KG/CM2</option>
+                        <option>4C000002D / Sample Cable Tray Perforated 100mm</option>
+                        <option>4C000003D / Sample Coupler Plate with Nut &amp; Bolt</option>
+                        <option>4C000004D / Sample Signal Cable 1Px0.75mm2</option>
+                      </select>
+                    </td>
+                    <td><input type="number" class="gnfc-modal-input" min="0" value="2"></td>
+                    <td><input type="date" class="gnfc-modal-input" value="2026-12-20"></td>
+                  </tr>
+                  <tr>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="Code"></td>
+                    <td>
+                      <select class="gnfc-modal-input">
+                        <option value="">-- Select Item --</option>
+                        <option>4C000001D / Sample Pressure Gauge 0-10 KG/CM2</option>
+                        <option>4C000002D / Sample Cable Tray Perforated 100mm</option>
+                        <option>4C000003D / Sample Coupler Plate with Nut &amp; Bolt</option>
+                        <option>4C000004D / Sample Signal Cable 1Px0.75mm2</option>
+                      </select>
+                    </td>
+                    <td><input type="number" class="gnfc-modal-input" min="0" value="0"></td>
+                    <td><input type="date" class="gnfc-modal-input"></td>
+                  </tr>
+                  <tr>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="Code"></td>
+                    <td>
+                      <select class="gnfc-modal-input">
+                        <option value="">-- Select Item --</option>
+                        <option>4C000001D / Sample Pressure Gauge 0-10 KG/CM2</option>
+                        <option>4C000002D / Sample Cable Tray Perforated 100mm</option>
+                        <option>4C000003D / Sample Coupler Plate with Nut &amp; Bolt</option>
+                        <option>4C000004D / Sample Signal Cable 1Px0.75mm2</option>
+                      </select>
+                    </td>
+                    <td><input type="number" class="gnfc-modal-input" min="0" value="0"></td>
+                    <td><input type="date" class="gnfc-modal-input"></td>
+                  </tr>
+                  <tr>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="Code"></td>
+                    <td>
+                      <select class="gnfc-modal-input">
+                        <option value="">-- Select Item --</option>
+                        <option>4C000001D / Sample Pressure Gauge 0-10 KG/CM2</option>
+                        <option>4C000002D / Sample Cable Tray Perforated 100mm</option>
+                        <option>4C000003D / Sample Coupler Plate with Nut &amp; Bolt</option>
+                        <option>4C000004D / Sample Signal Cable 1Px0.75mm2</option>
+                      </select>
+                    </td>
+                    <td><input type="number" class="gnfc-modal-input" min="0" value="0"></td>
+                    <td><input type="date" class="gnfc-modal-input"></td>
+                  </tr>
+                  <tr>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="Code"></td>
+                    <td>
+                      <select class="gnfc-modal-input">
+                        <option value="">-- Select Item --</option>
+                        <option>4C000001D / Sample Pressure Gauge 0-10 KG/CM2</option>
+                        <option>4C000002D / Sample Cable Tray Perforated 100mm</option>
+                        <option>4C000003D / Sample Coupler Plate with Nut &amp; Bolt</option>
+                        <option>4C000004D / Sample Signal Cable 1Px0.75mm2</option>
+                      </select>
+                    </td>
+                    <td><input type="number" class="gnfc-modal-input" min="0" value="0"></td>
+                    <td><input type="date" class="gnfc-modal-input"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <div class="flex justify-between items-center gap-12px flex-wrap">
+            <button type="button" id="btn-delete-4c" class="gnfc-modal-btn gnfc-modal-btn-danger">Delete</button>
+            <div class="flex gap-10px">
+              <button type="button" class="gnfc-modal-btn gnfc-modal-btn-secondary" onclick="window.location.href='4c_reservation.html'">Cancel</button>
+              <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary">Save</button>
+            </div>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      document.getElementById('btn-delete-4c').addEventListener('click', function () {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Delete Reservation?',
+          text: 'Are you sure you want to delete this 4C reservation?',
+          showCancelButton: true,
+          confirmButtonText: 'Yes, Delete',
+          cancelButtonText: 'Cancel',
+          confirmButtonColor: '#d33'
+        }).then(function (result) {
+          if (result.isConfirmed) {
+            Swal.fire({
+              icon: 'success',
+              title: 'Deleted',
+              text: '4C reservation has been deleted.',
+              confirmButtonText: 'OK'
+            }).then(function () {
+              window.location.href = '4c_reservation.html';
+            });
+          }
+        });
+      });
+
+      document.getElementById('edit-4c-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        Swal.fire({
+          icon: 'success',
+          title: 'Updated',
+          text: '4C reservation request has been updated.',
+          confirmButtonText: 'OK'
+        }).then(function () {
+          window.location.href = '4c_reservation.html';
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>

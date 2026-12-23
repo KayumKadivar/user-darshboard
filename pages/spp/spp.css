@@ -586,10 +586,6 @@
   gap: 2px;
 }
 
-.spp-knowledge-grid .spp-link-list li {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-}
-
 .spp-knowledge-grid .spp-link-list li:last-child {
   border-bottom: none;
 }
@@ -605,6 +601,8 @@
   font-size: 0.83rem;
   text-decoration: none;
   transition: background-color 0.15s ease, color 0.15s ease;
+  background: var(--app-hover);
+
 }
 
 .spp-knowledge-grid .spp-link-list a::after {
@@ -616,9 +614,10 @@
 }
 
 .spp-knowledge-grid .spp-link-list a:hover {
-  background: var(--app-hover);
   color: var(--app-text-strong);
   text-decoration: none;
+  background: var(--app-border);
+
 }
 
 .spp-knowledge-grid .spp-link-list a:hover::after {
@@ -646,12 +645,24 @@
   .spp-knowledge-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
   .spp-bottom-split {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 992px) {
+
+  .spp-knowledge-grid,
+  .spp-tools-grid,
+  .spp-contacts-grid {
+    grid-template-columns: repeat(2, minmax(0, 2fr));
+  }
+
+}
+
+@media (max-width: 420px) {
+
   .spp-knowledge-grid,
   .spp-tools-grid,
   .spp-contacts-grid {
@@ -711,7 +722,7 @@
   padding: 14px;
 }
 
-.spp-page-content.layout-2 .spp-main-wrap > section {
+.spp-page-content.layout-2 .spp-main-wrap>section {
   grid-column: 2;
 }
 
@@ -1068,6 +1079,7 @@
 }
 
 @media print {
+
   .sidebar-container,
   #header-container,
   .print-toolbar {
@@ -1135,4 +1147,17 @@ html.spp-preview-embedded .dashboard-content {
 .total {
   text-align: end;
   font-weight: 600 !important;
+}
+
+/* Responsive Reports Dropdown Alignment */
+.spp-dropdown-menu--right {
+  left: auto;
+  right: 0;
+}
+
+@media (max-width: 1200px) {
+  .spp-dropdown-menu--right {
+    left: 0;
+    right: auto;
+  }
 }

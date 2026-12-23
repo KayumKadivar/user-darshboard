@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visit Details | GNFC Instrument Department</title>
+
+  <link rel="stylesheet" href="../../css/phosphor.css">
+  <link rel="stylesheet" href="../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/pages/style.css">
+  <link rel="stylesheet" href="../../css/modal-ui.css">
+  <link rel="stylesheet" href="spp.css">
+  <link rel="stylesheet" href="vendor/vendor.css">
+
+  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/vendor/sweetalert2.all.min.js"></script>
+  <script src="../../js/theme-control.js"></script>
+  <script src="../../js/sidebar.js" defer></script>
+  <script src="../../js/header.js" defer></script>
+  <script>
+    window.activePage = 'spp';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="Visit Details" data-back="user_world.html" data-breadcrumb="SPP:spp.html,User World:user_world.html,Visit Details:active"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="spp-page-content">
+
+        <section class="spp-hero">
+          <div>
+            <h1 class="spp-hero-title">Visit Details</h1>
+            <p class="spp-hero-subtitle">Record our visit and their visit details along with tour reports</p>
+          </div>
+          <div class="flex gap-10px">
+            <a href="spp.html" class="spp-action-pill"><i class="ph-bold ph-house"></i><span>SPP Home</span></a>
+          </div>
+        </section>
+
+        <!-- Industry Name -->
+        <section class="spp-section-card">
+          <div class="form-grid grid-cols-12 gap-12px">
+            <div class="col-span-12">
+              <div class="vd-label">Industry Name</div>
+              <div class="vd-value">Sample Chemical Company A</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Our Visit & Their Visit (Side-by-side 2-column grid) -->
+        <div class="form-grid grid-cols-12 gap-12px">
+
+          <!-- OUR VISIT -->
+          <section class="spp-section-card col-span-6" style="display: flex; flex-direction: column;">
+            <h2 class="spp-section-title"><i class="ph-bold ph-sign-out"></i><span>Our Visit</span></h2>
+            <form id="our-visit-form" class="flex flex-col gap-12px" style="flex: 1;">
+              <div class="form-grid grid-cols-12 gap-12px">
+                <div class="col-span-5">
+                  <label class="gnfc-modal-label text-none" for="our-visit-date">DATE</label>
+                  <input type="date" id="our-visit-date" class="gnfc-modal-input">
+                </div>
+                <div class="col-span-7">
+                  <label class="gnfc-modal-label text-none" for="our-visit-report">TOUR REPORT</label>
+                  <input type="file" id="our-visit-report" class="gnfc-modal-input">
+                </div>
+                <div class="col-span-12">
+                  <label class="gnfc-modal-label text-none" for="our-visit-persons">PERSONS</label>
+                  <textarea id="our-visit-persons" class="gnfc-modal-input" rows="3" placeholder="Enter persons..."></textarea>
+                </div>
+                <div class="col-span-12">
+                  <label class="gnfc-modal-label text-none" for="our-visit-purpose">PURPOSE</label>
+                  <textarea id="our-visit-purpose" class="gnfc-modal-input" rows="3" placeholder="Enter purpose..."></textarea>
+                </div>
+              </div>
+              <div class="flex justify-end gap-10px" style="margin-top: auto;">
+                <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary">Save</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- THEIR VISIT -->
+          <section class="spp-section-card col-span-6" style="display: flex; flex-direction: column;">
+            <h2 class="spp-section-title"><i class="ph-bold ph-sign-in"></i><span>Their Visit</span></h2>
+            <form id="their-visit-form" class="flex flex-col gap-12px" style="flex: 1;">
+              <div class="form-grid grid-cols-12 gap-12px">
+                <div class="col-span-5">
+                  <label class="gnfc-modal-label text-none" for="their-visit-date">DATE</label>
+                  <input type="date" id="their-visit-date" class="gnfc-modal-input">
+                </div>
+                <div class="col-span-7">
+                  <label class="gnfc-modal-label text-none" for="their-visit-report">TOUR REPORT</label>
+                  <input type="file" id="their-visit-report" class="gnfc-modal-input">
+                </div>
+                <div class="col-span-12">
+                  <label class="gnfc-modal-label text-none" for="their-visit-persons">PERSONS</label>
+                  <textarea id="their-visit-persons" class="gnfc-modal-input" rows="3" placeholder="Enter persons..."></textarea>
+                </div>
+                <div class="col-span-12">
+                  <label class="gnfc-modal-label text-none" for="their-visit-purpose">PURPOSE</label>
+                  <textarea id="their-visit-purpose" class="gnfc-modal-input" rows="3" placeholder="Enter purpose..."></textarea>
+                </div>
+              </div>
+              <div class="flex justify-end gap-10px" style="margin-top: auto;">
+                <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary">Save</button>
+              </div>
+            </form>
+          </section>
+
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      document.getElementById('our-visit-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        Swal.fire({
+          icon: 'success',
+          title: 'Saved',
+          text: 'Our visit details have been saved.',
+          confirmButtonText: 'OK'
+        });
+      });
+
+      document.getElementById('their-visit-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        Swal.fire({
+          icon: 'success',
+          title: 'Saved',
+          text: 'Their visit details have been saved.',
+          confirmButtonText: 'OK'
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>

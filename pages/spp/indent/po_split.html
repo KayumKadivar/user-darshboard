@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PO Split | GNFC Instrument Department</title>
+
+  <link rel="stylesheet" href="../../../css/phosphor.css">
+  <link rel="stylesheet" href="../../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../../css/utilities.css">
+  <link rel="stylesheet" href="../../../css/common.css">
+  <link rel="stylesheet" href="../../../css/pages/style.css">
+  <link rel="stylesheet" href="../../../css/modal-ui.css">
+  <link rel="stylesheet" href="../spp.css">
+  <link rel="stylesheet" href="../vendor/vendor.css">
+
+  <script src="../../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../../js/vendor/sweetalert2.all.min.js"></script>
+  <script src="../../../js/theme-control.js"></script>
+  <script src="../../../js/sidebar.js" defer></script>
+  <script src="../../../js/header.js" defer></script>
+  <script>
+    window.activePage = 'spp';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="PO Split" data-back="indent_index.html" data-breadcrumb="SPP:../spp.html,Indent Index:indent_index.html,PO Split:active"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="spp-page-content">
+
+        <section class="spp-hero">
+          <div>
+            <h1 class="spp-hero-title">Indent Request — PO Split</h1>
+            <p class="spp-hero-subtitle">Generate a duplicate record when a PO needs to be placed on more than one vendor</p>
+          </div>
+          <div class="flex gap-10px">
+            <a href="../spp.html" class="spp-action-pill"><i class="ph-bold ph-house"></i><span>SPP Home</span></a>
+          </div>
+        </section>
+
+        <!-- Indent Summary -->
+        <section class="spp-section-card">
+          <div class="form-grid grid-cols-12 gap-12px">
+            <div class="col-span-3">
+              <div class="vd-label">Plant</div>
+              <div class="vd-value">PLANT-A</div>
+            </div>
+            <div class="col-span-6">
+              <div class="vd-label">Description</div>
+              <div class="vd-value">Sample Indent Item 2 — Analyzer Spares</div>
+            </div>
+            <div class="col-span-3">
+              <div class="vd-label">Date</div>
+              <div class="vd-value">02/12/2026</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Split Action & Important Notice -->
+        <section class="spp-section-card" style="padding: 20px;">
+          <div class="flex items-start gap-12px flex-wrap" style="border-left: 4px solid var(--typo-red); background: var(--app-panel-alt); padding: 16px 18px; border-radius: 6px;">
+            <i class="ph-bold ph-warning-circle" style="color: var(--typo-red); font-size: 1.4rem; flex-shrink: 0; margin-top: 2px;"></i>
+            <div style="flex: 1; min-width: 240px;">
+              <div style="color: var(--typo-red); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.04em; margin-bottom: 8px; text-transform: uppercase;">Important</div>
+              <ul style="margin: 0; padding-left: 18px; font-size: 0.88rem; color: var(--app-text); line-height: 1.7;">
+                <li>When PO is split, a duplicate record of the selected indent will be generated.</li>
+                <li>A red color <strong style="color: var(--typo-red);">+</strong> symbol will appear against the split indent in Indent Index.</li>
+                <li>This is required when the PO is to be placed on more than one vendor for the same indent.</li>
+                <li><strong>Once a duplicate record is generated, it cannot be deleted.</strong></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-10px" style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--app-border);">
+            <button type="button" class="gnfc-modal-btn gnfc-modal-btn-secondary" style="width: auto; min-width: 110px;" onclick="window.location.href='indent_index.html'">Cancel</button>
+            <button type="button" id="btn-split-po" class="gnfc-modal-btn gnfc-modal-btn-primary" style="width: auto; min-width: 130px;">
+              <i class="ph-bold ph-git-branch"></i>
+              <span>Split PO</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      document.getElementById('btn-split-po').addEventListener('click', function () {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Split PO?',
+          text: 'Once a duplicate record is generated, it cannot be deleted. Do you want to continue?',
+          showCancelButton: true,
+          confirmButtonText: 'Yes, Split',
+          cancelButtonText: 'Cancel',
+          confirmButtonColor: '#2563eb'
+        }).then(function (result) {
+          if (result.isConfirmed) {
+            Swal.fire({
+              icon: 'success',
+              title: 'PO Split Completed',
+              text: 'A duplicate indent record has been generated.',
+              confirmButtonText: 'OK'
+            }).then(function () {
+              window.location.href = 'indent_index.html';
+            });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>

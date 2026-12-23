@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit User World Company | GNFC Instrument Department</title>
+
+  <link rel="stylesheet" href="../../css/phosphor.css">
+  <link rel="stylesheet" href="../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/pages/style.css">
+  <link rel="stylesheet" href="../../css/modal-ui.css">
+  <link rel="stylesheet" href="spp.css">
+  <link rel="stylesheet" href="vendor/vendor.css">
+
+  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/vendor/sweetalert2.all.min.js"></script>
+  <script src="../../js/theme-control.js"></script>
+  <script src="../../js/sidebar.js" defer></script>
+  <script src="../../js/header.js" defer></script>
+  <script>
+    window.activePage = 'spp';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="Edit Company" data-back="user_world.html" data-breadcrumb="SPP:spp.html,User World:user_world.html,Edit Company:active"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="spp-page-content">
+
+        <section class="spp-hero">
+          <div>
+            <h1 class="spp-hero-title">User World</h1>
+            <p class="spp-hero-subtitle">Update company profile, contact persons, plant DCS/ESD systems, and additional information</p>
+          </div>
+          <div class="flex gap-10px">
+            <a href="spp.html" class="spp-action-pill"><i class="ph-bold ph-house"></i><span>SPP Home</span></a>
+          </div>
+        </section>
+
+        <form id="edit-user-world-form" class="flex flex-col gap-10px">
+
+          <!-- 1. Company Info -->
+          <section class="spp-section-card">
+            <h2 class="spp-section-title"><i class="ph-bold ph-buildings"></i><span>Company Details</span></h2>
+            <div class="form-grid grid-cols-12 gap-12px">
+              <div class="col-span-4">
+                <label class="gnfc-modal-label text-none" for="uw-company-name">COMPANY NAME <span class="required">*</span></label>
+                <input type="text" id="uw-company-name" class="gnfc-modal-input" value="Sample Chemical Company A" required>
+              </div>
+              <div class="col-span-4">
+                <label class="gnfc-modal-label text-none" for="uw-industry">TYPE OF INDUSTRY</label>
+                <input type="text" id="uw-industry" class="gnfc-modal-input" value="Specialty Chemicals">
+              </div>
+              <div class="col-span-4">
+                <label class="gnfc-modal-label text-none" for="uw-website">WEBSITE</label>
+                <input type="text" id="uw-website" class="gnfc-modal-input" value="www.example.com">
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Address -->
+          <section class="spp-section-card">
+            <h2 class="spp-section-title"><i class="ph-bold ph-map-pin"></i><span>Address</span></h2>
+            <div class="form-grid grid-cols-12 gap-12px">
+              <div class="col-span-6">
+                <label class="gnfc-modal-label text-none" for="uw-address">ADDRESS <span class="required">*</span></label>
+                <textarea id="uw-address" class="gnfc-modal-input" rows="4" required>Plot 101, Industrial Estate, City A - 392001</textarea>
+              </div>
+              <div class="col-span-6 flex flex-col gap-12px">
+                <div>
+                  <label class="gnfc-modal-label text-none" for="uw-phone">PHONE <span class="required">*</span></label>
+                  <input type="text" id="uw-phone" class="gnfc-modal-input" value="02642-000001" required>
+                </div>
+                <div>
+                  <label class="gnfc-modal-label text-none" for="uw-fax">FAX</label>
+                  <input type="text" id="uw-fax" class="gnfc-modal-input" value="02642-000002">
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Contact Persons -->
+          <section class="spp-section-card">
+            <h2 class="spp-section-title"><i class="ph-bold ph-users"></i><span>Contact Persons</span></h2>
+            <div class="spp-report-scroll">
+              <table class="user-table">
+                <thead>
+                  <tr>
+                    <th style="width: 25%;">Name</th>
+                    <th style="width: 25%;">Desig.</th>
+                    <th style="width: 25%;">Phone</th>
+                    <th style="width: 25%;">Email</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><input type="text" class="gnfc-modal-input" value="Sample Person 1"></td>
+                    <td><input type="text" class="gnfc-modal-input" value="Manager"></td>
+                    <td><input type="text" class="gnfc-modal-input" value="90000-00001"></td>
+                    <td><input type="email" class="gnfc-modal-input" value="person1@example.com"></td>
+                  </tr>
+                  <tr>
+                    <td><input type="text" class="gnfc-modal-input" value="Sample Person 2"></td>
+                    <td><input type="text" class="gnfc-modal-input" value="Engineer"></td>
+                    <td><input type="text" class="gnfc-modal-input" value="90000-00002"></td>
+                    <td><input type="email" class="gnfc-modal-input" value="person2@example.com"></td>
+                  </tr>
+                  <tr>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="Name 3"></td>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="Designation"></td>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="Phone"></td>
+                    <td><input type="email" class="gnfc-modal-input" placeholder="email3@example.com"></td>
+                  </tr>
+                  <tr>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="Name 4"></td>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="Designation"></td>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="Phone"></td>
+                    <td><input type="email" class="gnfc-modal-input" placeholder="email4@example.com"></td>
+                  </tr>
+                  <tr>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="Name 5"></td>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="Designation"></td>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="Phone"></td>
+                    <td><input type="email" class="gnfc-modal-input" placeholder="email5@example.com"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 4. Plant & DCS / ESD Systems -->
+          <section class="spp-section-card">
+            <h2 class="spp-section-title"><i class="ph-bold ph-cpu"></i><span>Plant &amp; DCS / ESD Systems</span></h2>
+            <div class="spp-report-scroll">
+              <table class="user-table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Plant</th>
+                    <th style="width: 20%;">DCS Make</th>
+                    <th style="width: 20%;">DCS Model</th>
+                    <th style="width: 20%;">ESD Make</th>
+                    <th style="width: 20%;">ESD Model</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><input type="text" class="gnfc-modal-input" value="Plant A"></td>
+                    <td><input type="text" class="gnfc-modal-input" value="Sample DCS"></td>
+                    <td><input type="text" class="gnfc-modal-input" value="Model X1"></td>
+                    <td><input type="text" class="gnfc-modal-input" value="Sample ESD"></td>
+                    <td><input type="text" class="gnfc-modal-input" value="Model S1"></td>
+                  </tr>
+                  <tr>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="Plant"></td>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="DCS Make"></td>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="DCS Model"></td>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="ESD Make"></td>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="ESD Model"></td>
+                  </tr>
+                  <tr>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="Plant"></td>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="DCS Make"></td>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="DCS Model"></td>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="ESD Make"></td>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="ESD Model"></td>
+                  </tr>
+                  <tr>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="Plant"></td>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="DCS Make"></td>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="DCS Model"></td>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="ESD Make"></td>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="ESD Model"></td>
+                  </tr>
+                  <tr>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="Plant"></td>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="DCS Make"></td>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="DCS Model"></td>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="ESD Make"></td>
+                    <td><input type="text" class="gnfc-modal-input" placeholder="ESD Model"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 5. Other Systems & Other Informations -->
+          <section class="spp-section-card">
+            <h2 class="spp-section-title"><i class="ph-bold ph-info"></i><span>Other Systems &amp; Informations</span></h2>
+            <div class="form-grid grid-cols-12 gap-12px">
+              <div class="col-span-6">
+                <label class="gnfc-modal-label text-none">OTHER SYSTEMS</label>
+                <div class="spp-report-scroll">
+                  <table class="user-table">
+                    <thead>
+                      <tr>
+                        <th style="width: 50%;">System</th>
+                        <th style="width: 50%;">Make</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><input type="text" class="gnfc-modal-input" value="Sample System 1"></td>
+                        <td><input type="text" class="gnfc-modal-input" value="Sample Make 1"></td>
+                      </tr>
+                      <tr>
+                        <td><input type="text" class="gnfc-modal-input" placeholder="System 2"></td>
+                        <td><input type="text" class="gnfc-modal-input" placeholder="Make 2"></td>
+                      </tr>
+                      <tr>
+                        <td><input type="text" class="gnfc-modal-input" placeholder="System 3"></td>
+                        <td><input type="text" class="gnfc-modal-input" placeholder="Make 3"></td>
+                      </tr>
+                      <tr>
+                        <td><input type="text" class="gnfc-modal-input" placeholder="System 4"></td>
+                        <td><input type="text" class="gnfc-modal-input" placeholder="Make 4"></td>
+                      </tr>
+                      <tr>
+                        <td><input type="text" class="gnfc-modal-input" placeholder="System 5"></td>
+                        <td><input type="text" class="gnfc-modal-input" placeholder="Make 5"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="col-span-6 flex flex-col">
+                <label class="gnfc-modal-label text-none" for="uw-other-info">OTHER INFORMATIONS</label>
+                <textarea id="uw-other-info" class="gnfc-modal-input" rows="10" style="flex: 1;">Sample additional notes regarding plant instrumentation and contacts.</textarea>
+              </div>
+            </div>
+          </section>
+
+          <div class="flex justify-between items-center gap-12px flex-wrap">
+            <button type="button" id="btn-delete-uw" class="gnfc-modal-btn gnfc-modal-btn-danger">Delete</button>
+            <div class="flex gap-10px">
+              <button type="button" class="gnfc-modal-btn gnfc-modal-btn-secondary" onclick="window.location.href='user_world.html'">Cancel</button>
+              <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary">Save</button>
+            </div>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      document.getElementById('btn-delete-uw').addEventListener('click', function () {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Delete Company?',
+          text: 'Are you sure you want to delete this company record?',
+          showCancelButton: true,
+          confirmButtonText: 'Yes, Delete',
+          cancelButtonText: 'Cancel',
+          confirmButtonColor: '#d33'
+        }).then(function (result) {
+          if (result.isConfirmed) {
+            Swal.fire({
+              icon: 'success',
+              title: 'Deleted',
+              text: 'Company record has been deleted.',
+              confirmButtonText: 'OK'
+            }).then(function () {
+              window.location.href = 'user_world.html';
+            });
+          }
+        });
+      });
+
+      document.getElementById('edit-user-world-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        Swal.fire({
+          icon: 'success',
+          title: 'Updated',
+          text: 'Company details have been updated.',
+          confirmButtonText: 'OK'
+        }).then(function () {
+          window.location.href = 'user_world.html';
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>

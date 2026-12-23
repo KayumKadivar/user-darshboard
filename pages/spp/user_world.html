@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User World | GNFC Instrument Department</title>
+
+  <link rel="stylesheet" href="../../css/phosphor.css">
+  <link rel="stylesheet" href="../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/pages/style.css">
+  <link rel="stylesheet" href="../../css/modal-ui.css">
+  <link rel="stylesheet" href="spp.css">
+  <link rel="stylesheet" href="vendor/vendor.css">
+
+  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/vendor/sweetalert2.all.min.js"></script>
+  <script src="../../js/theme-control.js"></script>
+  <script src="../../js/sidebar.js" defer></script>
+  <script src="../../js/header.js" defer></script>
+  <script>
+    window.activePage = 'spp';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="User World" data-back="spp.html" data-breadcrumb="SPP:spp.html,User World:active"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="spp-page-content">
+
+        <section class="spp-hero">
+          <div>
+            <h1 class="spp-hero-title">User World</h1>
+            <p class="spp-hero-subtitle">Search, view, and manage user company records and visit details</p>
+          </div>
+          <div class="flex gap-10px">
+            <a href="spp.html" class="spp-action-pill"><i class="ph-bold ph-house"></i><span>SPP Home</span></a>
+          </div>
+        </section>
+
+        <!-- Search Panel -->
+        <section class="spp-section-card">
+          <div class="vw-search-grid">
+            <div class="vw-field vw-search-full">
+              <label for="searchCompanyText">Search By Company:</label>
+              <div class="vw-input-row">
+                <input type="text" id="searchCompanyText" placeholder="Type company name..." style="max-width: 240px;">
+                <select id="searchCompanySelect">
+                  <option value="">-- Select Company --</option>
+                  <option value="Sample Chemical Company A">Sample Chemical Company A</option>
+                  <option value="Sample Fertilizer Ltd. B">Sample Fertilizer Ltd. B</option>
+                  <option value="Sample Petrochemicals Corp. C">Sample Petrochemicals Corp. C</option>
+                </select>
+                <button type="button" class="spp-action-pill spp-action-pill--primary" id="btnSearchCompany">Go</button>
+              </div>
+            </div>
+
+            <div class="vw-field">
+              <label for="searchIndustry">Search By Type of Industry:</label>
+              <div class="vw-input-row">
+                <input type="text" id="searchIndustry" placeholder="Industry type...">
+                <button type="button" class="spp-action-pill" id="btnSearchIndustry">Go</button>
+              </div>
+            </div>
+
+            <div class="vw-field">
+              <label for="searchAddress">Search By Address:</label>
+              <div class="vw-input-row">
+                <input type="text" id="searchAddress" placeholder="City, state, street...">
+                <button type="button" class="spp-action-pill" id="btnSearchAddress">Go</button>
+              </div>
+            </div>
+
+            <div class="vw-field">
+              <label for="searchPerson">Search By Person:</label>
+              <div class="vw-input-row">
+                <input type="text" id="searchPerson" placeholder="Contact person...">
+                <button type="button" class="spp-action-pill" id="btnSearchPerson">Go</button>
+              </div>
+            </div>
+
+            <div class="vw-field">
+              <label for="searchPlant">Search By Plant:</label>
+              <div class="vw-input-row">
+                <input type="text" id="searchPlant" placeholder="Plant name...">
+                <button type="button" class="spp-action-pill" id="btnSearchPlant">Go</button>
+              </div>
+            </div>
+
+            <div class="vw-field">
+              <label for="searchDcs">Search By DCS System:</label>
+              <div class="vw-input-row">
+                <input type="text" id="searchDcs" placeholder="DCS system...">
+                <button type="button" class="spp-action-pill" id="btnSearchDcs">Go</button>
+              </div>
+            </div>
+
+            <div class="vw-field">
+              <label for="searchEsd">Search By ESD System:</label>
+              <div class="vw-input-row">
+                <input type="text" id="searchEsd" placeholder="ESD system...">
+                <button type="button" class="spp-action-pill" id="btnSearchEsd">Go</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="vw-toolbar">
+            <div class="flex gap-10px flex-wrap">
+              <button type="button" class="spp-action-pill" id="btnClear">Clear</button>
+              <button type="button" class="spp-action-pill spp-action-pill--primary" id="btnAddUserCompany" onclick="window.location.href='add_user_world.html'">
+                <i class="ph-bold ph-plus"></i>
+                <span>Add</span>
+              </button>
+            </div>
+            <div class="vw-result-count">
+              Search Result (<span id="resultCount">3</span>)
+            </div>
+          </div>
+        </section>
+
+        <!-- Search Results Table (Static HTML) -->
+        <div class="spp-report-scroll">
+          <table class="user-table" id="userWorldTable">
+            <thead>
+              <tr>
+                <th style="width: 60px;">Sr</th>
+                <th style="width: 28%;">Company Name</th>
+                <th>Address</th>
+                <th style="width: 110px; text-align: center;">Visit Details</th>
+                <th style="width: 100px; text-align: center;">Detail</th>
+              </tr>
+            </thead>
+            <tbody id="userWorldTableBody">
+              <tr class="uw-row"
+                data-company="Sample Chemical Company A"
+                data-industry="Specialty Chemicals"
+                data-address="Plot 101 Industrial Estate City A 392001"
+                data-person="User A"
+                data-plant="Plant A"
+                data-dcs="Sample DCS A"
+                data-esd="Sample ESD A">
+                <td><a href="edit_user_world.html" class="vw-sr-link" title="Click to edit company">1</a></td>
+                <td>Sample Chemical Company A</td>
+                <td class="vw-address-cell">Plot 101, Industrial Estate,
+City A - 392001.
+02642-000001
+<div class="vw-meta-line">Website: <a href="https://www.example.com" target="_blank" rel="noopener">www.example.com</a><br>Date: 12/01/2026 09:45:00 (USR1)</div></td>
+                <td class="text-center"><button type="button" class="spp-action-pill" onclick="window.location.href='visit_details.html'">Add</button></td>
+                <td class="text-center"><a href="user_world_detail.html" class="spp-action-pill">Detail</a></td>
+              </tr>
+              <tr class="uw-row"
+                data-company="Sample Fertilizer Ltd. B"
+                data-industry="Fertilizer"
+                data-address="Gadepan Industrial Zone City B 325208"
+                data-person="User B"
+                data-plant="Plant B"
+                data-dcs="Sample DCS B"
+                data-esd="Sample ESD B">
+                <td><a href="edit_user_world.html" class="vw-sr-link" title="Click to edit company">2</a></td>
+                <td>Sample Fertilizer Ltd. B</td>
+                <td class="vw-address-cell">Gadepan Industrial Zone,
+City B - 325208.
+0744-0000001
+<div class="vw-meta-line">Website: <a href="https://www.example.com" target="_blank" rel="noopener">www.example.com</a><br>Date: 18/02/2026 14:20:00 (USR2)</div></td>
+                <td class="text-center"><button type="button" class="spp-action-pill" onclick="window.location.href='visit_details.html'">Add</button></td>
+                <td class="text-center"><a href="user_world_detail.html" class="spp-action-pill">Detail</a></td>
+              </tr>
+              <tr class="uw-row"
+                data-company="Sample Petrochemicals Corp. C"
+                data-industry="Petrochemicals"
+                data-address="Plot K-1 MIDC Area City C 410208"
+                data-person="User C"
+                data-plant="Plant C"
+                data-dcs="Sample DCS C"
+                data-esd="Sample ESD C">
+                <td><a href="edit_user_world.html" class="vw-sr-link" title="Click to edit company">3</a></td>
+                <td>Sample Petrochemicals Corp. C</td>
+                <td class="vw-address-cell">Plot K-1, MIDC Area,
+City C - 410208.
+022-00000001
+<div class="vw-meta-line">Website: <a href="https://www.example.com" target="_blank" rel="noopener">www.example.com</a><br>Date: 05/03/2026 11:10:00 (USR3)</div></td>
+                <td class="text-center"><button type="button" class="spp-action-pill" onclick="window.location.href='visit_details.html'">Add</button></td>
+                <td class="text-center"><a href="user_world_detail.html" class="spp-action-pill">Detail</a></td>
+              </tr>
+              <tr id="uwEmptyRow" style="display: none;">
+                <td colspan="5" class="text-center" style="padding: 18px;">No matching companies found.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Visit Details Modal -->
+  <div class="gnfc-modal-overlay" id="visitModal">
+    <div class="gnfc-modal-shell gnfc-modal-shell--medium" style="max-width: 580px;">
+      <div class="gnfc-modal-header">
+        <div>
+          <h3 class="gnfc-modal-title" style="margin: 0; font-size: 16px;">Add Visit Details</h3>
+        </div>
+        <button type="button" class="gnfc-modal-close" data-close="visitModal" aria-label="Close">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+      <div class="gnfc-modal-body">
+        <div class="form-grid grid-cols-12 gap-12px">
+          <div class="col-span-12">
+            <label for="visitCompanyName" class="gnfc-modal-label">Company Name</label>
+            <input type="text" id="visitCompanyName" class="gnfc-modal-input" readonly>
+          </div>
+          <div class="col-span-6">
+            <label for="visitDate" class="gnfc-modal-label">Visit Date</label>
+            <input type="date" id="visitDate" class="gnfc-modal-input">
+          </div>
+          <div class="col-span-6">
+            <label for="visitBy" class="gnfc-modal-label">Visited By</label>
+            <input type="text" id="visitBy" class="gnfc-modal-input" placeholder="Enter name">
+          </div>
+          <div class="col-span-12">
+            <label for="visitRemarks" class="gnfc-modal-label">Visit Remarks</label>
+            <textarea id="visitRemarks" class="gnfc-modal-input" rows="4" placeholder="Enter visit details..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button type="button" class="gnfc-modal-btn gnfc-modal-btn-secondary" data-close="visitModal">Cancel</button>
+        <button type="button" class="gnfc-modal-btn gnfc-modal-btn-primary" id="btnSaveVisit">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const rows = Array.from(document.querySelectorAll('#userWorldTableBody tr.uw-row'));
+      const emptyRow = document.getElementById('uwEmptyRow');
+      const resultCount = document.getElementById('resultCount');
+      const visitModal = document.getElementById('visitModal');
+
+      function applyFilter(predicate) {
+        let count = 0;
+        rows.forEach(row => {
+          const match = predicate(row);
+          row.style.display = match ? '' : 'none';
+          if (match) count += 1;
+        });
+        resultCount.textContent = String(count);
+        emptyRow.style.display = count === 0 ? '' : 'none';
+      }
+
+      document.getElementById('btnSearchCompany').addEventListener('click', () => {
+        const text = document.getElementById('searchCompanyText').value.trim().toLowerCase();
+        const sel = document.getElementById('searchCompanySelect').value.trim().toLowerCase();
+        const q = text || sel;
+        applyFilter(row => !q || (row.dataset.company || '').toLowerCase().includes(q));
+      });
+
+      document.getElementById('searchCompanySelect').addEventListener('change', () => {
+        document.getElementById('searchCompanyText').value = document.getElementById('searchCompanySelect').value;
+      });
+
+      document.getElementById('btnSearchIndustry').addEventListener('click', () => {
+        const q = document.getElementById('searchIndustry').value.trim().toLowerCase();
+        applyFilter(row => !q || (row.dataset.industry || '').toLowerCase().includes(q));
+      });
+
+      document.getElementById('btnSearchAddress').addEventListener('click', () => {
+        const q = document.getElementById('searchAddress').value.trim().toLowerCase();
+        applyFilter(row => !q || (row.dataset.address || '').toLowerCase().includes(q));
+      });
+
+      document.getElementById('btnSearchPerson').addEventListener('click', () => {
+        const q = document.getElementById('searchPerson').value.trim().toLowerCase();
+        applyFilter(row => !q || (row.dataset.person || '').toLowerCase().includes(q));
+      });
+
+      document.getElementById('btnSearchPlant').addEventListener('click', () => {
+        const q = document.getElementById('searchPlant').value.trim().toLowerCase();
+        applyFilter(row => !q || (row.dataset.plant || '').toLowerCase().includes(q));
+      });
+
+      document.getElementById('btnSearchDcs').addEventListener('click', () => {
+        const q = document.getElementById('searchDcs').value.trim().toLowerCase();
+        applyFilter(row => !q || (row.dataset.dcs || '').toLowerCase().includes(q));
+      });
+
+      document.getElementById('btnSearchEsd').addEventListener('click', () => {
+        const q = document.getElementById('searchEsd').value.trim().toLowerCase();
+        applyFilter(row => !q || (row.dataset.esd || '').toLowerCase().includes(q));
+      });
+
+      document.getElementById('btnClear').addEventListener('click', () => {
+        ['searchCompanyText', 'searchCompanySelect', 'searchIndustry', 'searchAddress', 'searchPerson', 'searchPlant', 'searchDcs', 'searchEsd']
+          .forEach(id => { document.getElementById(id).value = ''; });
+        applyFilter(() => true);
+      });
+
+      document.getElementById('userWorldTableBody').addEventListener('click', e => {
+        const visitBtn = e.target.closest('[data-open-visit]');
+        if (visitBtn) {
+          const row = visitBtn.closest('tr.uw-row');
+          document.getElementById('visitCompanyName').value = row ? (row.dataset.company || '') : '';
+          document.getElementById('visitDate').value = '';
+          document.getElementById('visitBy').value = '';
+          document.getElementById('visitRemarks').value = '';
+          visitModal.classList.add('is-open');
+          return;
+        }
+        const detailBtn = e.target.closest('[data-open-detail]');
+        if (detailBtn) {
+          const row = detailBtn.closest('tr.uw-row');
+          Swal.fire({
+            icon: 'info',
+            title: row ? (row.dataset.company || 'Company Detail') : 'Company Detail',
+            text: row ? ('Industry: ' + (row.dataset.industry || '-') + ' | Plant: ' + (row.dataset.plant || '-') + ' | DCS: ' + (row.dataset.dcs || '-') + ' | ESD: ' + (row.dataset.esd || '-')) : '',
+            confirmButtonText: 'OK'
+          });
+        }
+      });
+
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.close);
+          if (target) target.classList.remove('is-open');
+        });
+      });
+
+      visitModal.addEventListener('click', e => {
+        if (e.target === visitModal) visitModal.classList.remove('is-open');
+      });
+
+      document.getElementById('btnSaveVisit').addEventListener('click', () => {
+        visitModal.classList.remove('is-open');
+        Swal.fire({
+          icon: 'success',
+          title: 'Saved',
+          text: 'Visit details have been saved.',
+          timer: 1500,
+          showConfirmButton: false
+        });
+      });
+
+      document.getElementById('btnAddUserCompany').addEventListener('click', () => {
+        Swal.fire({
+          icon: 'info',
+          title: 'Add Company',
+          text: 'Add company form can be connected here.',
+          confirmButtonText: 'OK'
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>
