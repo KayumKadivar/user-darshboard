@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top menu bar(1) | GNFC Instrument Department</title>
+
+  <link rel="stylesheet" href="../../css/phosphor.css">
+  <link rel="stylesheet" href="../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/pages/style.css">
+  <link rel="stylesheet" href="../../css/modal-ui.css">
+  <link rel="stylesheet" href="spp.css">
+
+  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/vendor/sweetalert2.all.min.js"></script>
+  <script src="../../js/theme-control.js"></script>
+  <script src="../../js/sidebar.js" defer></script>
+  <script src="../../js/header.js" defer></script>
+  <script>
+    window.activePage = 'spp';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="Top menu bar(1)" data-back="spp.html" data-breadcrumb="SPP:spp.html,Admin:spp.html,Top menu bar(1):active"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="spp-page-content">
+
+        <section class="spp-hero">
+          <div>
+            <h1 class="spp-hero-title">Top menu bar(1)</h1>
+            <p class="spp-hero-subtitle">Manage SPP top menu bar (1) links</p>
+          </div>
+          <div class="flex gap-10px">
+            <a href="spp.html" class="spp-action-pill"><i class="ph-bold ph-house"></i><span>SPP Home</span></a>
+          </div>
+        </section>
+
+        <!-- Lists Table (Static HTML) -->
+        <section class="spp-section-card">
+          <h2 class="spp-section-title"><i class="ph-bold ph-list-bullets"></i><span>Top menu bar(1) Links</span></h2>
+          <div class="spp-report-scroll">
+            <table class="user-table" id="adminListsTable">
+              <thead>
+                <tr>
+                  <th style="width: 56px; text-align: center;">Sr</th>
+                  <th>Link</th>
+                  <th style="width: 34%;">Title</th>
+                  <th style="width: 80px; text-align: center;">Edit</th>
+                  <th style="width: 80px; text-align: center;">Del</th>
+                </tr>
+              </thead>
+              <tbody id="lists-tbody">
+                <tr>
+                  <td class="text-center">1</td>
+                  <td>/spp_inst/internal/sample_menu_1.pdf</td>
+                  <td>Sample Menu Link 1</td>
+                  <td class="text-center">
+                    <button type="button" class="spp-action-pill" data-edit-list style="color: var(--typo-blue); border: none; padding: 4px 8px;" title="Edit"><i class="ph-bold ph-pencil-simple"></i></button>
+                  </td>
+                  <td class="text-center">
+                    <button type="button" class="spp-action-pill" data-delete-list style="color: var(--typo-red); border: none; padding: 4px 8px;" title="Delete"><i class="ph-bold ph-trash"></i></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="text-center">2</td>
+                  <td>/spp_inst/internal/sample_menu_2.xls</td>
+                  <td>Sample Menu Link 2</td>
+                  <td class="text-center">
+                    <button type="button" class="spp-action-pill" data-edit-list style="color: var(--typo-blue); border: none; padding: 4px 8px;" title="Edit"><i class="ph-bold ph-pencil-simple"></i></button>
+                  </td>
+                  <td class="text-center">
+                    <button type="button" class="spp-action-pill" data-delete-list style="color: var(--typo-red); border: none; padding: 4px 8px;" title="Delete"><i class="ph-bold ph-trash"></i></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="text-center">3</td>
+                  <td>/spp_inst/internal/sample_menu_3.xls</td>
+                  <td>Sample Menu Link 3</td>
+                  <td class="text-center">
+                    <button type="button" class="spp-action-pill" data-edit-list style="color: var(--typo-blue); border: none; padding: 4px 8px;" title="Edit"><i class="ph-bold ph-pencil-simple"></i></button>
+                  </td>
+                  <td class="text-center">
+                    <button type="button" class="spp-action-pill" data-delete-list style="color: var(--typo-red); border: none; padding: 4px 8px;" title="Delete"><i class="ph-bold ph-trash"></i></button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Add / Edit Form -->
+        <section class="spp-section-card">
+          <h2 class="spp-section-title"><i class="ph-bold ph-plus-circle"></i><span>Add / Edit List Item</span></h2>
+          <form id="list-item-form" class="flex flex-col gap-12px">
+            <div class="form-grid grid-cols-12 gap-12px">
+              <div class="col-span-6">
+                <label class="gnfc-modal-label text-none" for="list-link">LINK</label>
+                <input type="text" id="list-link" class="gnfc-modal-input" placeholder="/spp_inst/internal/example.pdf" required>
+              </div>
+              <div class="col-span-6">
+                <label class="gnfc-modal-label text-none" for="list-title">LINK TITLE</label>
+                <input type="text" id="list-title" class="gnfc-modal-input" placeholder="Enter Title / link title" required>
+              </div>
+            </div>
+            <div class="flex justify-between items-center gap-10px flex-wrap">
+              <label class="flex items-center gap-8px" style="font-size: 0.85rem; font-weight: 600; color: var(--app-text); cursor: pointer;">
+                <input type="checkbox" id="list-blink">
+                <span>Blink</span>
+              </label>
+              <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary">Save</button>
+            </div>
+          </form>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Edit List Item Modal -->
+  <div id="edit-list-modal" class="gnfc-modal-overlay">
+    <div class="gnfc-modal-shell gnfc-modal-shell--medium" style="max-width: 560px;">
+      <div class="gnfc-modal-header">
+        <div>
+          <h2 class="gnfc-modal-title" style="margin: 0;">Edit List Item</h2>
+        </div>
+        <button type="button" id="btn-close-edit-modal" class="gnfc-modal-close" aria-label="Close">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+      <form id="edit-list-form">
+        <div class="gnfc-modal-body" style="padding: 20px;">
+          <div class="flex flex-col gap-12px">
+            <div>
+              <label class="gnfc-modal-label text-none" for="edit-list-link">LINK</label>
+              <input type="text" id="edit-list-link" class="gnfc-modal-input" required>
+            </div>
+            <div>
+              <label class="gnfc-modal-label text-none" for="edit-list-title">LINK TITLE</label>
+              <input type="text" id="edit-list-title" class="gnfc-modal-input" required>
+            </div>
+          </div>
+        </div>
+        <div class="gnfc-modal-footer">
+          <button type="button" id="btn-cancel-edit-modal" class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+          <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const editModal = document.getElementById('edit-list-modal');
+      let editingRow = null;
+
+      document.getElementById('list-item-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        Swal.fire({
+          icon: 'success',
+          title: 'Saved',
+          text: 'List item has been saved.',
+          confirmButtonText: 'OK'
+        });
+      });
+
+      document.getElementById('btn-close-edit-modal').addEventListener('click', function () {
+        editModal.classList.remove('is-open');
+      });
+
+      document.getElementById('btn-cancel-edit-modal').addEventListener('click', function () {
+        editModal.classList.remove('is-open');
+      });
+
+      editModal.addEventListener('click', function (e) {
+        if (e.target === editModal) editModal.classList.remove('is-open');
+      });
+
+      document.getElementById('edit-list-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (editingRow) {
+          editingRow.cells[1].textContent = document.getElementById('edit-list-link').value.trim();
+          editingRow.cells[2].textContent = document.getElementById('edit-list-title').value.trim();
+        }
+        editModal.classList.remove('is-open');
+        Swal.fire({
+          icon: 'success',
+          title: 'Updated',
+          text: 'List item has been updated.',
+          timer: 1500,
+          showConfirmButton: false
+        });
+      });
+
+      document.getElementById('lists-tbody').addEventListener('click', function (e) {
+        const editBtn = e.target.closest('[data-edit-list]');
+        if (editBtn) {
+          editingRow = editBtn.closest('tr');
+          document.getElementById('edit-list-link').value = editingRow.cells[1].textContent.trim();
+          document.getElementById('edit-list-title').value = editingRow.cells[2].textContent.trim();
+          editModal.classList.add('is-open');
+          return;
+        }
+        const delBtn = e.target.closest('[data-delete-list]');
+        if (delBtn) {
+          const row = delBtn.closest('tr');
+          Swal.fire({
+            icon: 'warning',
+            title: 'Delete Item?',
+            text: 'Are you sure you want to delete this list link?',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, Delete',
+            cancelButtonText: 'Cancel',
+            confirmButtonColor: '#d33'
+          }).then(function (result) {
+            if (result.isConfirmed && row) {
+              row.remove();
+              Swal.fire({
+                icon: 'success',
+                title: 'Deleted',
+                text: 'List link has been deleted.',
+                timer: 1500,
+                showConfirmButton: false
+              });
+            }
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>
