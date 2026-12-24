@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -52,7 +52,7 @@
       <!-- Plant Navigation -->
       <div id="plant-nav-container"></div>
 
-      <!-- ── FILTER CARD ── -->
+      <!-- â”€â”€ FILTER CARD â”€â”€ -->
       <div class="jt-filter-card">
         <div class="jt-filter-header">
           <h3 class="jt-filter-title">
@@ -60,10 +60,10 @@
             SEARCH CRITERIA
           </h3>
         </div>
-        <div class="form-grid grid-cols-12 p-16px">
+        <div class="jt-filter-body">
 
           <!-- Start Date -->
-          <div class="col-span-2">
+          <div>
             <label class="gnfc-modal-label">Start Date</label>
             <div class="jt-input-wrap">
               <input type="date" id="startDateFilter" class="gnfc-modal-input">
@@ -71,7 +71,7 @@
           </div>
 
           <!-- End Date -->
-          <div class="col-span-2">
+          <div>
             <label class="gnfc-modal-label">End Date </label>
             <div class="jt-input-wrap">
               <input type="date" id="endDateFilter" class="gnfc-modal-input">
@@ -79,7 +79,7 @@
           </div>
 
           <!-- Tag Filter -->
-          <div class="col-span-3">
+          <div>
             <label class="gnfc-modal-label">Tag Number</label>
             <div class="jt-select-wrap">
               <select id="tagNoFilter" class="gnfc-modal-input">
@@ -92,10 +92,10 @@
           </div>
 
           <!-- Select Name -->
-          <div class="col-span-3">
+          <div>
             <label class="gnfc-modal-label">Technician Name</label>
             <div class="jt-select-wrap">
-              <select id="nameFilter" class="jt-select">
+              <select id="nameFilter" class="gnfc-modal-input">
                 <option value="">All Technicians</option>
                 <option value="PBS">PBS</option>
                 <option value="NRK">NRK</option>
@@ -120,16 +120,13 @@
         </div>
       </div>
 
-      <!-- ── REPORT RESULTS ── -->
+      <!-- â”€â”€ REPORT RESULTS â”€â”€ -->
       <div id="reportResults" class="jt-table-card" style="display: none; flex-direction: column;">
 
         <div class="jt-report-header">
-          <div class="jt-report-title">
-            <i class="ph-fill ph-user-list"></i>
-            <div class="jt-title-stack">
+         
               <h3 class="jt-main-title" id="reportTitle">Name & Date Wise Report</h3>
-            </div>
-          </div>
+        
         </div>
 
         <div class="user-table-wrapper">
@@ -152,7 +149,7 @@
                 <td class="user-table-center">17118</td>
                 <td class="user-table-center">ALD</td>
                 <td class="user-table-center">CALIBRATION</td>
-                <td>done scheduled calibration and fill the report</td>
+                <td>Done scheduled calibration and filled the report.</td>
                 <td></td>
               </tr>
               <tr class="user-table-row">
@@ -161,44 +158,8 @@
                 <td class="user-table-center">17123</td>
                 <td class="user-table-center">ALD</td>
                 <td class="user-table-center">BREAKDOWN</td>
-                <td>check it found it is fully black due to burning. clean with ipa. found its pcb is got damage due to burning. hence cannot repaired.</td>
+                <td>Inspected damaged PCB; unit replaced.</td>
                 <td></td>
-              </tr>
-              <tr class="user-table-row">
-                <td class="user-table-center user-table-secondary">3</td>
-                <td class="user-table-center">11/05/2026</td>
-                <td class="user-table-center">17128</td>
-                <td class="user-table-center">ALD</td>
-                <td class="user-table-center">CALIBRATION</td>
-                <td>done scheduled calibration and fill the report</td>
-                <td></td>
-              </tr>
-              <tr class="user-table-row">
-                <td class="user-table-center user-table-secondary">4</td>
-                <td class="user-table-center">06/06/2026</td>
-                <td class="user-table-center">17145</td>
-                <td class="user-table-center">ALD</td>
-                <td class="user-table-center">DEFECT MAINTENANCE</td>
-                <td>replace all electrolyte capacitors with new one.</td>
-                <td></td>
-              </tr>
-              <tr class="user-table-row">
-                <td class="user-table-center user-table-secondary">5</td>
-                <td class="user-table-center">06/06/2026</td>
-                <td class="user-table-center">17168</td>
-                <td class="user-table-center">PMP</td>
-                <td class="user-table-center">PREVENTIVE</td>
-                <td>over test</td>
-                <td></td>
-              </tr>
-              <tr class="user-table-row">
-                <td class="user-table-center user-table-secondary">6</td>
-                <td class="user-table-center">09/06/2026</td>
-                <td class="user-table-center">17179</td>
-                <td class="user-table-center">ENG_TESTER</td>
-                <td class="user-table-center">PREVENTIVE</td>
-                <td>test3</td>
-                <td>Test Remarks 4 [written by : ENG_TESTER Date : 09/06/2026 ]</td>
               </tr>
               <!-- Summary Footer Row -->
               <tr>
@@ -216,7 +177,7 @@
 
   <script>
     $(document).ready(function () {
-      /** ── Global functions for onclick handlers ── */
+      /** â”€â”€ Global functions for onclick handlers â”€â”€ */
       window.generateReport = function (showLoader = false) {
         if (showLoader) {
           $('#data-loader-overlay').removeClass('hidden');
@@ -237,7 +198,7 @@
           const formattedEnd = endDate ? new Date(endDate).toLocaleDateString('en-GB') : '-';
           const nameLabel = selectedName || 'All Technicians';
 
-          $('#reportTitle').text(`Name and Tag Wise Report: ${nameLabel} (${formattedStart} – ${formattedEnd})`);
+          $('#reportTitle').text(`Name and Tag Wise Report: ${nameLabel} (${formattedStart} â€“ ${formattedEnd})`);
 
           // Show results container
           $('#reportResults').css('display', 'flex').stop().hide().fadeIn(300);

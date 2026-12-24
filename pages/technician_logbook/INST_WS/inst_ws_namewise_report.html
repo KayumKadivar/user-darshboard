@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -52,252 +52,134 @@
       <!-- Plant Navigation -->
       <div id="plant-nav-container"></div>
 
-      <!-- ── FILTER CARD ── -->
+      <!-- â”€â”€ FILTER CARD â”€â”€ -->
       <section>
 
-      <!-- Plant Navigation -->
-      <div id="plant-nav-container"></div>
+        <!-- Plant Navigation -->
+        <div id="plant-nav-container"></div>
 
-      <!-- ── FILTER CARD ── -->
-      <div class="jt-filter-card">
-        <div class="jt-filter-header">
-          <h3 class="jt-filter-title">
-            <i class="ph-bold ph-funnel"></i>
-            SEARCH CRITERIA
-          </h3>
-        </div>
-        <div class="jt-filter-body">
-
-          <!-- Start Date -->
-          <div>
-            <label class="gnfc-modal-label">Start Date</label>
-            <div class="jt-input-wrap">
-              <input type="date" id="startDateFilter" class="gnfc-modal-input">
-            </div>
+        <!-- â”€â”€ FILTER CARD â”€â”€ -->
+        <div class="jt-filter-card">
+          <div class="jt-filter-header">
+            <h3 class="jt-filter-title">
+              <i class="ph-bold ph-funnel"></i>
+              SEARCH CRITERIA
+            </h3>
           </div>
+          <div class="jt-filter-body">
 
-          <!-- End Date -->
-          <div>
-            <label class="gnfc-modal-label">End Date</label>
-            <div class="jt-input-wrap">
-              <input type="date" id="endDateFilter" class="gnfc-modal-input">
+            <!-- Start Date -->
+            <div>
+              <label class="gnfc-modal-label">Start Date</label>
+              <div class="jt-input-wrap">
+                <input type="date" id="startDateFilter" class="gnfc-modal-input">
+              </div>
             </div>
-          </div>
 
-          <!-- Select Name -->
-          <div>
-            <label class="gnfc-modal-label">Technician Name</label>
-            <div class="jt-select-wrap">
-              <select id="nameFilter" class="gnfc-modal-input">
-                <option value="">All Technicians</option>
-                <option value="PBS">PBS</option>
-                <option value="NRK">NRK</option>
-                <option value="MJ">MJ</option>
-                <option value="MR">MR</option>
-                <option value="R.R.">R.R.</option>
-                <option value="SHC">SHC</option>
-              </select>
-              <i class="ph-bold ph-caret-down jt-select-caret"></i>
+            <!-- End Date -->
+            <div>
+              <label class="gnfc-modal-label">End Date</label>
+              <div class="jt-input-wrap">
+                <input type="date" id="endDateFilter" class="gnfc-modal-input">
+              </div>
             </div>
-          </div>
 
-          <!-- Actions -->
-          <div class="jt-filter-btn">
-            <button onclick="generateReport(true)" class="jt-btn-primary">
-              <i class="ph-bold ph-lightning"></i> APPLY
-            </button>
-            <button onclick="resetFilters()" class="jt-btn-reset">
-              Reset
-            </button>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- ── REPORT RESULTS ── -->
-      <div id="reportResults" class="jt-table-card" style="display: none; flex-direction: column;">
-
-        <div class="jt-report-header">
-          <div class="jt-report-title">
-            <i class="ph-fill ph-user-list"></i>
-            <div class="jt-title-stack">
-              <h3 class="jt-main-title" id="reportTitle">Name Wise Report</h3>
+            <!-- Select Name -->
+            <div>
+              <label class="gnfc-modal-label">Technician Name</label>
+              <div class="jt-select-wrap">
+                <select id="nameFilter" class="gnfc-modal-input">
+                  <option value="">All Technicians</option>
+                  <option value="PBS">PBS</option>
+                  <option value="NRK">NRK</option>
+                  <option value="MJ">MJ</option>
+                  <option value="MR">MR</option>
+                  <option value="R.R.">R.R.</option>
+                  <option value="SHC">SHC</option>
+                </select>
+                <i class="ph-bold ph-caret-down jt-select-caret"></i>
+              </div>
             </div>
+
+            <!-- Actions -->
+            <div class="jt-filter-btn">
+              <button onclick="generateReport(true)" class="jt-btn-primary">
+                <i class="ph-bold ph-lightning"></i> APPLY
+              </button>
+              <button onclick="resetFilters()" class="jt-btn-reset">
+                Reset
+              </button>
+            </div>
+
           </div>
         </div>
 
-        <div class="user-table-wrapper">
-          <table class="user-table min-w-1440px">
-            <thead>
-              <tr>
-                <th rowspan="2" class="user-table-center" style="width: 60px;">Sr</th>
-                <th rowspan="2" class="user-table-center" style="width: 100px;">Date</th>
-                <th class="user-table-center" style="min-width: 150px;">Assign Job</th>
-                <th class="user-table-center" style="width: 80px;">Tech</th>
-                <th rowspan="2" class="user-table-center" style="width: 120px;">Tag No</th>
-                <th rowspan="2" class="user-table-center" style="width: 120px;">Type of Job</th>
-                <th rowspan="2" style="min-width: 300px;">Description</th>
-                <th rowspan="2" class="user-table-center" style="min-width: 250px;">REMARKS</th>
-                <th rowspan="2" class="user-table-center" style="width: 80px;">OT Hr</th>
-              </tr>
-              <tr>
-                <th style="min-width: 150px;">Assign To</th>
-                <th class="user-table-center user-table-border-right">ENG</th>
-              </tr>
-            </thead>
-            <tbody id="reportTableBody">
-              <!-- Static Data Rows for Preview -->
-              <tr class="user-table-row">
-                <td class="user-table-center">1</td>
-                <td class="user-table-center">01/02/2005</td>
-                <td>
-                  <div class="user-table-cell-stack">
-                    <div></div>
-                    <div>PBS</div>
-                  </div>
-                </td>
-                <td>
-                  <div class="user-table-cell-stack">
-                    <span class="user-table-center">PBS</span>
-                    <span class="user-table-center">P</span>
-                  </div>
-                </td>
-                <td class="user-table-center">IIMS</td>
-                <td>N.A.</td>
-                <td>Job status report generated as discussed with SM(TMV).</td>
-                <td>
-                  <div class="user-table-cell-stack">
-                    <p></p>
-                  </div>
-                </td>
-                <td class="user-table-center user-table-primary">0</td>
-              </tr>
+        <!-- â”€â”€ REPORT RESULTS â”€â”€ -->
+        <div id="reportResults" class="jt-table-card" style="display: none; flex-direction: column;">
 
-              <tr class="user-table-row">
-                <td class="user-table-center">2</td>
-                <td class="user-table-center">01/02/2005</td>
-                <td>
-                  <div class="user-table-cell-stack">
-                    <div>Exceed PC network is to be removed.</div>
-                    <div>(By:SHC : 01/02/2005)</div>
-                  </div>
-                </td>
-                <td>
-                  <div class="user-table-cell-stack">
-                    <span class="user-table-center">PBS</span>
-                    <span class="user-table-center">P</span>
-                  </div>
-                </td>
-                <td class="user-table-center">NOTAG</td>
-                <td>N.A.</td>
-                <td>Windows 98 reloaded. Exceed reloaded. All programs, applications except
-                  exceed are removed. It is now under observation.</td>
-                <td>
-                  <div class="user-table-cell-stack">
-                    <p></p>
-                  </div>
-                </td>
-                <td class="user-table-center user-table-primary">0</td>
-              </tr>
+          <div class="jt-report-header">
+            <div class="jt-report-title">
+              <i class="ph-fill ph-user-list"></i>
+              <div class="jt-title-stack">
+                <h3 class="jt-main-title" id="reportTitle">Name Wise Report</h3>
+              </div>
+            </div>
+          </div>
 
-              <tr class="user-table-row">
-                <td class="user-table-center">3</td>
-                <td class="user-table-center">22/01/2005</td>
-                <td>
-                  <div class="user-table-cell-stack">
-                    <div></div>
-                    <div>PBS</div>
-                  </div>
-                </td>
-                <td>
-                  <div class="user-table-cell-stack">
-                    <span class="user-table-center">PBS</span>
-                    <span class="user-table-center">P</span>
-                  </div>
-                </td>
-                <td class="user-table-center">DCS</td>
-                <td>N.A.</td>
-                <td>During house-keeping of AWS101 it is observed that vmcore file observed in /opt/crash/AWS101. After
-                  referring edoc</td>
-                <td>
-                  <div class="user-table-cell-stack">
-                    <p></p>
-                  </div>
-                </td>
-                <td class="user-table-center user-table-primary">0</td>
-              </tr>
-
-              <tr class="user-table-row">
-                <td class="user-table-center">4</td>
-                <td class="user-table-center">22/01/2005</td>
-                <td>
-                  <div class="user-table-cell-stack">
-                    <div>O/P lim is to be provided.</div>
-                    <div>(By:SHC : 22/01/2005)</div>
-                    <div>PBS</div>
-                  </div>
-                </td>
-                <td>
-                  <div class="user-table-cell-stack">
-                    <span class="user-table-center">PBS</span>
-                    <span class="user-table-center">P</span>
-                  </div>
-                </td>
-                <td class="user-table-center">LV_1413</td>
-                <td>DEFECT MAINTENANCE</td>
-                <td>It is to be done on monday after discussing with SM(SD) as per SIE(MTP).
-                </td>
-                <td>
-                  <div class="user-table-cell-stack">
-                    <p></p>
-                  </div>
-                </td>
-                <td class="user-table-center user-table-primary">0</td>
-              </tr>
-
-              <tr class="user-table-row">
-                <td class="user-table-center">5</td>
-                <td class="user-table-center">20/01/2005</td>
-                <td>
-                  <div class="user-table-cell-stack">
-                    <div></div>
-                    <div>PBS</div>
-                  </div>
-                </td>
-                <td>
-                  <div class="user-table-cell-stack">
-                    <span class="user-table-center">PBS</span>
-                    <span class="user-table-center">P</span>
-                  </div>
-                </td>
-                <td class="user-table-center">DCS</td>
-                <td>N.A.</td>
-                <td>Various reports, find, filehistory, remarks history exported and verified
-                  with SM office for archival purpose.</td>
-                <td>
-                  <div class="user-table-cell-stack">
-                    <p></p>
-                  </div>
-                </td>
-                <td class="user-table-center user-table-primary">0</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="user-table-wrapper">
+            <table class="user-table min-w-1440px">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="user-table-center" style="width: 60px;">Sr</th>
+                  <th rowspan="2" class="user-table-center" style="width: 100px;">Date</th>
+                  <th class="user-table-center" style="min-width: 150px;">Assign Job</th>
+                  <th class="user-table-center" style="width: 80px;">Tech</th>
+                  <th rowspan="2" class="user-table-center" style="width: 120px;">Tag No</th>
+                  <th rowspan="2" class="user-table-center" style="width: 120px;">Type of Job</th>
+                  <th rowspan="2" style="min-width: 300px;">Description</th>
+                  <th rowspan="2" class="user-table-center" style="min-width: 250px;">REMARKS</th>
+                  <th rowspan="2" class="user-table-center" style="width: 80px;">OT Hr</th>
+                </tr>
+                <tr>
+                  <th style="min-width: 150px;">Assign To</th>
+                  <th class="user-table-center user-table-border-right">ENG</th>
+                </tr>
+              </thead>
+              <tbody id="reportTableBody">
+                <tr class="user-table-row">
+                  <td class="user-table-center">1</td>
+                  <td class="user-table-center">01/02/2005</td>
+                  <td><div class="user-table-cell-stack"><div>PBS</div></div></td>
+                  <td><div class="user-table-cell-stack"><span class="user-table-center">PBS</span><span class="user-table-center">P</span></div></td>
+                  <td class="user-table-center">IIMS</td>
+                  <td>N.A.</td>
+                  <td>Job status report generated.</td>
+                  <td><div class="user-table-cell-stack"><p></p></div></td>
+                  <td class="user-table-center user-table-primary">0</td>
+                </tr>
+                <tr class="user-table-row">
+                  <td class="user-table-center">2</td>
+                  <td class="user-table-center">01/02/2005</td>
+                  <td><div class="user-table-cell-stack"><div>Network check completed.</div><div>(By:SHC : 01/02/2005)</div></div></td>
+                  <td><div class="user-table-cell-stack"><span class="user-table-center">SHC</span><span class="user-table-center">P</span></div></td>
+                  <td class="user-table-center">IIMS</td>
+                  <td>N.A.</td>
+                  <td>Verified system logs.</td>
+                  <td><div class="user-table-cell-stack"><p></p></div></td>
+                  <td class="user-table-center user-table-primary">0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-      </div>
 
-    </section>
+      </section>
 
-      <!-- ── REPORT CONTAINER ── -->
+      <!-- â”€â”€ REPORT CONTAINER â”€â”€ -->
       <div id="report-container" class="jt-table-card">
 
         <div class="jt-report-header">
-          <div class="jt-report-title">
-            <i class="ph-fill ph-user-list"></i>
-            <div class="jt-title-stack">
-              <h3 class="jt-main-title">Name-wise History Report</h3>
-            </div>
-          </div>
+          <h3 class="jt-main-title">Name-wise History Report</h3>
         </div>
 
         <!-- Table Card -->
@@ -316,14 +198,13 @@
               </tr>
             </thead>
             <tbody id="reportTableBody">
-              <!-- Static Sample Data based on screenshot -->
               <tr class="user-table-row">
                 <td class="user-table-center user-table-secondary">1</td>
                 <td class="user-table-center">18/05/2026</td>
                 <td class="user-table-center">ALD</td>
                 <td class="user-table-center">16920</td>
                 <td>Visible flame scanner head card</td>
-                <td>replace all trim pot with new one.</td>
+                <td>Replace all trim pot with new one.</td>
                 <td></td>
                 <td class="user-table-center">0</td>
               </tr>
@@ -332,28 +213,8 @@
                 <td class="user-table-center">18/05/2026</td>
                 <td class="user-table-center">ALD</td>
                 <td class="user-table-center">16921</td>
-                <td>Visible flame scanner head card</td>
-                <td>replace all trim pot with new one.</td>
-                <td></td>
-                <td class="user-table-center">0</td>
-              </tr>
-              <tr class="user-table-row">
-                <td class="user-table-center user-table-secondary">3</td>
-                <td class="user-table-center">18/05/2026</td>
-                <td class="user-table-center">ALD</td>
-                <td class="user-table-center">17130</td>
-                <td>MULTIMETER</td>
-                <td>done scheduled calibration and fill the report</td>
-                <td></td>
-                <td class="user-table-center">0</td>
-              </tr>
-              <tr class="user-table-row">
-                <td class="user-table-center user-table-secondary">4</td>
-                <td class="user-table-center">18/05/2026</td>
-                <td class="user-table-center">ALD</td>
-                <td class="user-table-center">17131</td>
-                <td>DP gauge cum switch</td>
-                <td>done soldering as per plant requirement.</td>
+                <td>Pressure transmitter</td>
+                <td>Scheduled calibration completed.</td>
                 <td></td>
                 <td class="user-table-center">0</td>
               </tr>
@@ -374,20 +235,20 @@
 
   <script>
     $(document).ready(function () {
-      
+
       // Event Listeners
       $('#btn-apply-filter').on('click', function () {
         $('#data-loader-overlay').removeClass('hidden');
-        
+
         // Simple mock reload simulation
         setTimeout(() => {
           $('#data-loader-overlay').addClass('hidden');
           const name = $('#techSelect').val();
           // Find the selected name footer cell and update it
           $('td[colspan="7"]').text(`SELECTED NAME ${name}`);
-        }, 800); 
+        }, 800);
       });
-      
+
     });
   </script>
 </body>

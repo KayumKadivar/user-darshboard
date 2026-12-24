@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -53,24 +53,26 @@
       <!-- Plant Navigation -->
       <div id="plant-nav-container"></div>
 
-      <!-- ── FILTER CARD ── -->
+      <!-- â”€â”€ FILTER CARD â”€â”€ -->
       <div class="jt-filter-card">
         <div class="jt-filter-header" style="display: flex; justify-content: space-between; align-items: center;">
           <h2 class="jt-filter-title">
             <i class="ph-bold ph-magnifying-glass"></i>
             Search Tag / ELogBook
           </h2>
-          <!-- Year Selector inside filter card header to match top right image layout -->
-          <div class="jt-year-selector-container">
-            <span class="font-12px color-label mr-5px">First Select Year</span>
-            <button type="button" class="jt-year-arrow" id="btn-prev-year" title="Previous Year">
-              <i class="ph-fill ph-caret-left"></i>
+          <!-- Year Selector inside filter card header -->
+          <div class="spp-year-stepper">
+            <button type="button" class="spp-year-btn" id="btn-prev-year" title="Previous Year">
+              <i class="ph-bold ph-caret-left"></i>
             </button>
-            <span class="jt-year-dot"></span>
-            <button type="button" class="jt-year-arrow" id="btn-next-year" title="Next Year">
-              <i class="ph-fill ph-caret-right"></i>
+            <select id="year-select" class="spp-year-select" aria-label="Select Year">
+              <option value="2024">2024</option>
+              <option value="2025">2025</option>
+              <option value="2026" selected>2026</option>
+            </select>
+            <button type="button" class="spp-year-btn" id="btn-next-year" title="Next Year">
+              <i class="ph-bold ph-caret-right"></i>
             </button>
-            <span class="jt-year-text">Year: <span id="active-year">2026</span></span>
           </div>
         </div>
         <div class="jt-filter-body">
@@ -84,29 +86,15 @@
             </div>
           </div>
 
-          <!-- Action Buttons -->
-          <div class="jt-filter-btn">
-            <button type="button" class="jt-btn-primary" id="btn-apply-filter">
-              <i class="ph-bold ph-magnifying-glass"></i> Go
-            </button>
-            <button type="button" class="jt-btn-reset" id="btn-reset-filter">
-              Reset
-            </button>
-          </div>
-
         </div>
       </div>
 
-      <!-- ── REPORT CONTAINER ── -->
+      <!-- â”€â”€ REPORT CONTAINER â”€â”€ -->
       <div id="report-container" class="jt-table-card">
 
-        <div class="jt-report-header" style="display: flex; justify-content: space-between; align-items: center;">
-          <div class="jt-report-title">
-            <i class="ph-fill ph-notebook"></i>
-            <div class="jt-title-stack">
+        <div class="jt-report-header">
+          
               <h3 class="jt-main-title">Search Results</h3>
-            </div>
-          </div>
         </div>
 
         <!-- Table Card -->
@@ -146,273 +134,47 @@
 
       // Full database of records matching screenshot
       const database = [
-        // Year 2026
         {
           year: 2026,
           date: "09/06/2026",
           sr: 1,
-          area: "BOILER",
-          loopNo: "",
-          tagNo: "17179",
-          job: "test2",
-          typeOfJob: "test1",
-          tech: "ALD",
-          description: "test3",
-          tech2: "ENG_TESTER",
-          eng: "ENG_TESTER",
-          status: "OVER",
-          remarks: "Test Remarks 4 [written by : ENG_TESTER Date : 09/06/2026 ]",
-          remarkColor: "color-purple-remark",
-          highlight: true
-        },
-        {
-          year: 2026,
-          date: "09/06/2026",
-          sr: 2,
           area: "BOILER",
           loopNo: "",
           tagNo: "17181",
-          job: "Test Item",
+          job: "Pressure Transmitter",
           typeOfJob: "Scheduled Calibration",
           tech: "ALD",
-          description: "Test description",
-          tech2: "ENG_TESTER",
-          eng: "ENG_TESTER",
-          status: "OVER",
-          remarks: "test [written by : PMP Date : 09/06/2026 ]",
-          remarkColor: "color-green-remark",
-          highlight: true
-        },
-        {
-          year: 2026,
-          date: "06/06/2026",
-          sr: 3,
-          area: "INSTWS",
-          loopNo: "",
-          tagNo: "17160",
-          job: "",
-          typeOfJob: "Test1",
-          tech: "ALD",
-          description: "over test",
+          description: "Calibration completed and verified.",
           tech2: "PMP",
-          eng: "HAS",
-          status: "U/P",
-          remarks: "",
-          remarkColor: ""
-        },
-        {
-          year: 2026,
-          date: "23/05/2026",
-          sr: 4,
-          area: "AMM",
-          loopNo: "",
-          tagNo: "16910",
-          job: "",
-          typeOfJob: "TMS300-24",
-          tech: "ALD",
-          description: "replace its all capacitors with new one. found it not got power one. some smd components and ics are not working but we cannot test it, hence it cannot repaired.",
-          tech2: "ALD",
-          eng: "HAS",
-          status: "NOT REPAIRABLE",
-          remarks: "",
-          remarkColor: ""
-        },
-        {
-          year: 2026,
-          date: "13/05/2026",
-          sr: 5,
-          area: "BOILER",
-          loopNo: "",
-          tagNo: "16632",
-          job: "",
-          typeOfJob: "UV flame scanner power supply",
-          tech: "ALD",
-          description: "replace its capacitors with new one. now same to be test in plant.",
-          tech2: "ALD",
-          eng: "HAS",
+          eng: "PMP",
           status: "OVER",
-          remarks: "",
-          remarkColor: ""
-        },
-        {
-          year: 2026,
-          date: "10/04/2026",
-          sr: 6,
-          area: "AMM",
-          loopNo: "",
-          tagNo: "17092",
-          job: "",
-          typeOfJob: "OEM module",
-          tech: "ALD",
-          description: "check discrete components in cold condition found o.k, hence it cannot repair as smd ics on board testing cannot done by us. (10/04/2026)",
-          tech2: "ALD",
-          eng: "HAS",
-          status: "NOT REPAIRABLE",
-          remarks: "",
-          remarkColor: ""
-        },
-        {
-          year: 2026,
-          date: "08/04/2026",
-          sr: 7,
-          area: "AMM",
-          loopNo: "",
-          tagNo: "17109",
-          job: "",
-          typeOfJob: "PSC AI card",
-          tech: "ALD",
-          description: "clean the connector and ic socket. check discrete components in cold condition found o.k. same to be test in plant",
-          tech2: "ALD",
-          eng: "HAS",
-          status: "OVER",
-          remarks: "",
-          remarkColor: ""
-        },
-        {
-          year: 2026,
-          date: "19/03/2026",
-          sr: 8,
-          area: "BOILER",
-          loopNo: "",
-          tagNo: "16912",
-          job: "",
-          typeOfJob: "Hydrastep PCB Card",
-          tech: "ALD",
-          description: "replace its transformer with new one. same to be test in plant.",
-          tech2: "ALD",
-          eng: "HAS",
-          status: "OVER",
-          remarks: "",
-          remarkColor: ""
-        },
-        {
-          year: 2026,
-          date: "16/03/2026",
-          sr: 9,
-          area: "ANITD2",
-          loopNo: "",
-          tagNo: "16519",
-          job: "",
-          typeOfJob: "DOD Card",
-          tech: "ALD",
-          description: "remove all old capacitors. clean the card. solder new capacitors. same to be test in plant.",
-          tech2: "ALD",
-          eng: "HAS",
-          status: "OVER",
-          remarks: "",
-          remarkColor: ""
-        },
-        {
-          year: 2026,
-          date: "16/03/2026",
-          sr: 10,
-          area: "ANITD2",
-          loopNo: "",
-          tagNo: "16520",
-          job: "",
-          typeOfJob: "DOD Card",
-          tech: "ALD",
-          description: "remove all old capacitors. clean the card. solder new capacitors. same to be test in plant.",
-          tech2: "ALD",
-          eng: "HAS",
-          status: "OVER",
-          remarks: "",
-          remarkColor: ""
-        },
-        {
-          year: 2026,
-          date: "10/03/2026",
-          sr: 11,
-          area: "UREA",
-          loopNo: "",
-          tagNo: "17053",
-          job: "",
-          typeOfJob: "Hydraulic test pump",
-          tech: "ALD",
-          description: "it boot program is corrupt. hence cannot repaired.",
-          tech2: "ALD",
-          eng: "HAS",
-          status: "NOT REPAIRABLE",
-          remarks: "",
-          remarkColor: ""
-        },
-        {
-          year: 2026,
-          date: "07/03/2026",
-          sr: 12,
-          area: "ANPF",
-          loopNo: "",
-          tagNo: "17050",
-          job: "",
-          typeOfJob: "TRANSDUCER",
-          tech: "ALD",
-          description: "check its discrete components in cold condition found filter capacitors becomes dry, replace all 6 with new one. power on it. found o.k. same to be test in plant.",
-          tech2: "ALD",
-          eng: "HAS",
-          status: "OVER",
-          remarks: "",
-          remarkColor: ""
-        },
-        {
-          year: 2026,
-          date: "06/03/2026",
-          sr: 13,
-          area: "BOILER",
-          loopNo: "",
-          tagNo: "16655",
-          job: "",
-          typeOfJob: "Power supply card",
-          tech: "ALD",
-          description: "check its discrete components in cold condition found filter capacitors dry, replace with new one. power on it. found o.k.",
-          tech2: "ALD",
-          eng: "HAS",
-          status: "OVER",
-          remarks: "",
-          remarkColor: ""
-        },
-        
-        // Year 2025
-        {
-          year: 2025,
-          date: "18/04/2025",
-          sr: 1,
-          area: "BOILER-2",
-          loopNo: "N.A",
-          tagNo: "2PV1379B",
-          job: "PROCESS REQMT",
-          typeOfJob: "PROCESS REQMT",
-          tech: "JMD",
-          description: "Reported valve not operates, as operation checked from d/w with process and found its operation is ok.",
-          tech2: "JMD",
-          eng: "J",
-          status: "OVER",
-          remarks: "AO card R1M7 is faulty. [written by : ARP Date : 18/04/2025 ]",
-          remarkColor: "color-purple-remark"
-        },
-        {
-          year: 2025,
-          date: "15/04/2025",
-          sr: 2,
-          area: "ASH",
-          loopNo: "N.A",
-          tagNo: "CD-2",
-          job: "Actuator passing",
-          typeOfJob: "DEFECT MAINTENANCE",
-          tech: "BSU",
-          description: "Actuator was heavily passing. Spare actuator not available. So drawn and replaced. New seal pressure is ok.",
-          tech2: "BSU",
-          eng: "B",
-          status: "OVER",
-          remarks: "Actuator overhauled and checked OK. [written by : ARP Date : 15/04/2025 ]",
+          remarks: "Verified OK [written by : PMP Date : 09/06/2026 ]",
           remarkColor: "color-green-remark",
           highlight: true
+        },
+        {
+          year: 2026,
+          date: "04/06/2026",
+          sr: 2,
+          area: "BOILER",
+          loopNo: "",
+          tagNo: "17163",
+          job: "Control Valve",
+          typeOfJob: "Defect Maintenance",
+          tech: "HAS",
+          description: "Replaced faulty solenoid valve.",
+          tech2: "ARP",
+          eng: "ARP",
+          status: "OVER",
+          remarks: "SOV replaced [written by : ARP Date : 04/06/2026 ]",
+          remarkColor: "color-purple-remark",
+          highlight: false
         }
       ];
 
       const renderSearch = () => {
         const keyword = $('#searchInput').val().toLowerCase().trim();
-        const activeYearText = $('#active-year').text().trim();
-        const yearInt = parseInt(activeYearText);
+        const yearInt = parseInt($('#year-select').val(), 10);
 
         // Filter by Year and Keyword
         const filtered = database.filter(item => {
@@ -518,7 +280,7 @@
 
         currentYear = years[index];
 
-        $('#active-year').text(currentYear);
+        $('#year-select').val(String(currentYear));
         
         // Refresh filter when year changes
         renderSearch();
@@ -527,6 +289,10 @@
       // Event Listeners
       $('#btn-prev-year').on('click', () => changeYear(-1));
       $('#btn-next-year').on('click', () => changeYear(1));
+      $('#year-select').on('change', function () {
+        currentYear = parseInt($(this).val(), 10);
+        renderSearch();
+      });
 
       $('#btn-apply-filter').on('click', function () {
         $('#data-loader-overlay').removeClass('hidden');

@@ -40,32 +40,36 @@
       <!-- Plant Navigation Container -->
       <div id="plant-nav-container"></div>
       
-      <!-- Toolbar with Title -->
-      <section class="ui-card plant-toolbar-cardc p-10px">
-        <div class="plant-toolbar" style="align-items: center;">
-          <div class="plant-toolbar__left">
-             <h2 class="view-title fw-600 font-18px">Cost Saving Report : INSTWS</h2>
+      <!-- Table Card -->
+      <section class="jt-table-card">
+        <div class="jt-report-header">
+          <div class="d-flex">
+            <div class="plant-toolbar__left">
+              <h2 class="view-title fw-600 font-18px" style="margin: 0;">Cost Saving Report : INSTWS</h2>
+            </div>
+            <div class="plant-toolbar__right text-right">
+              <span class="user-table-bold" style="color: #c00000;">Cost saving of jobs done at INSTWS</span>
+            </div>
           </div>
-          <div class="plant-toolbar__right text-right">
-             <span class="user-table-bold" style="color: #c00000;">Cost saving of jobs done at INSTWS</span>
+          <div class="plant-toolbar border-top pt-10px">
+            <div class="spp-year-stepper">
+              <button type="button" class="spp-year-btn" id="btn-prev-year" title="Previous Year">
+                <i class="ph-bold ph-caret-left"></i>
+              </button>
+              <select id="year-select" class="spp-year-select" aria-label="Select Year">
+                <option value="2012" selected>2012</option>
+                <option value="2013">2013</option>
+                <option value="2014">2014</option>
+              </select>
+              <button type="button" class="spp-year-btn" id="btn-next-year" title="Next Year">
+                <i class="ph-bold ph-caret-right"></i>
+              </button>
+            </div>
           </div>
         </div>
-        <div class="plant-toolbar mt-10px border-top pt-10px">
-           <div class="plant-toolbar__left flex align-center gap-10px">
-              <span class="user-table-bold" style="color: var(--primary-color);">Year:2012</span>
-              <div class="ui-switcher" role="group" aria-label="Pagination">
-                 <button type="button" class="ui-switcher-btn">Prev</button>
-                 <button type="button" class="ui-switcher-btn is-active">0</button>
-                 <button type="button" class="ui-switcher-btn">Next</button>
-              </div>
-           </div>
-        </div>
-      </section>
 
-      <!-- Table Section -->
-      <section class="plant-table-card">
-         <div class="user-table-wrapper">
-            <table class="user-table min-w-1000px" id="costSavingTable">
+        <div class="user-table-wrapper">
+          <table class="user-table" id="costSavingTable">
               <thead>
                 <tr>
                   <th class="text-center" style="width: 12%;">PLANT</th>
@@ -84,21 +88,10 @@
                   <td class="text-center user-table-bold">BOILER</td>
                   <td class="text-center">8175</td>
                   <td>
-                    <div class="font-14px">pantech instrument</div>
-                    <div class="font-14px">not working.</div>
+                    <div class="font-14px">Pantech instrument</div>
+                    <div class="font-14px">Not working.</div>
                   </td>
                   <td class="text-center">26/12/2012</td>
-                  <td class="text-center">0</td>
-                  <td></td>
-                </tr>
-                <tr class="user-table-row">
-                  <td class="text-center user-table-bold">BOILER</td>
-                  <td class="text-center">8174</td>
-                  <td>
-                    <div class="font-14px">Merical</div>
-                    <div class="font-14px">it is to be repairedand schedule calibration</div>
-                  </td>
-                  <td class="text-center">27/12/2012</td>
                   <td class="text-center">0</td>
                   <td></td>
                 </tr>
@@ -107,20 +100,9 @@
                   <td class="text-center">8096</td>
                   <td>
                     <div class="font-14px">HP Inkjet printer</div>
-                    <div class="font-14px">Printer not getting ready after replacement of Ink cartridges.(By:PBS : 27/12/2012)</div>
+                    <div class="font-14px">Printer not getting ready.</div>
                   </td>
                   <td class="text-center">27/12/2012</td>
-                  <td class="text-center">0</td>
-                  <td></td>
-                </tr>
-                <tr class="user-table-row">
-                  <td class="text-center user-table-bold">ANITDI</td>
-                  <td class="text-center">8146</td>
-                  <td>
-                    <div class="font-14px">AIP827 - Functional Keyboard</div>
-                    <div class="font-14px">Neumeric Keys 0 and 1 are not working properly (By:PBS : 31/12/2012)</div>
-                  </td>
-                  <td class="text-center">31/12/2012</td>
                   <td class="text-center">0</td>
                   <td></td>
                 </tr>
@@ -139,11 +121,28 @@
               </tbody>
             </table>
          </div>
-         <div class="text-center border-top-dark-border" >
+         <div class="text-center border-top-dark-border p-10px" style="font-weight: 600;">
             Total : 4
          </div>
       </section>
     </section>
   </main>
+  <script>
+    $(document).ready(function () {
+      const $yearSelect = $('#year-select');
+      const getYears = () => $yearSelect.find('option').map((_, opt) => $(opt).val()).get();
+
+      const stepYear = (delta) => {
+        const years = getYears();
+        let idx = years.indexOf($yearSelect.val()) + delta;
+        if (idx < 0) idx = years.length - 1;
+        if (idx >= years.length) idx = 0;
+        $yearSelect.val(years[idx]).trigger('change');
+      };
+
+      $('#btn-prev-year').on('click', () => stepYear(-1));
+      $('#btn-next-year').on('click', () => stepYear(1));
+    });
+  </script>
 </body>
 </html>
