@@ -1,0 +1,254 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Call Report | GNFC</title>
+
+  <link rel="stylesheet" href="../../css/phosphor.css">
+  <link rel="stylesheet" href="../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/modal-ui.css">
+  <link rel="stylesheet" href="../../css/pages/officer_logbook.css">
+  <link rel="stylesheet" href="../../css/pages/style.css">
+
+  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/theme-control.js"></script>
+  <script src="../../js/sidebar.js" defer></script>
+  <script src="../../js/header.js" defer></script>
+
+  <script>
+    window.activeSidebar = 'officer_logbook';
+    window.activePage = 'off_emg_call';
+  </script>
+</head>
+<body class="dashboard-body plant-page">
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper plant-page__main">
+    <div id="header-container" data-title="Emergency Call Report"
+      data-breadcrumb="Officer Logbook:off.html,Plant Detail:plant_detail.html,Emergency Call Report:active"
+      data-back="plant_detail.html"></div>
+
+    <div class="dashboard-content">
+      <div class="assign-full-container flex flex-col gap-10px mx-auto">
+
+        <!-- Filter Card -->
+        <div class="assign-form-card">
+          <div class="assign-form-header flex justify-between items-center">
+            <div class="flex items-center gap-8px">
+              <i class="ph-duotone ph-siren color-red font-16px"></i>
+              <span class="fw-700 color-primary font-14px uppercase">FILTER CRITERIA</span>
+            </div>
+            <div class="fw-700 color-blue font-16px uppercase">
+              PLANT: BOILER
+            </div>
+          </div>
+
+          <div class="form-grid grid-cols-12 p-16px gap-16px">
+            <div class="form-field-wrapper col-span-4">
+              <label class="assign-field-label" for="startDateInput">START DATE</label>
+              <input type="date" id="startDateInput" class="gnfc-modal-input" style="width: 100%;" value="2026-12-01">
+            </div>
+
+            <div class="form-field-wrapper col-span-4">
+              <label class="assign-field-label" for="endDateInput">END DATE</label>
+              <input type="date" id="endDateInput" class="gnfc-modal-input" style="width: 100%;" value="2026-12-31">
+            </div>
+
+            <div class="col-span-4 flex items-center gap-8px" style="flex-wrap: nowrap; align-self: end;">
+              <button type="button" id="btnGoEmgFilter" class="jt-btn-primary">
+                <i class="ph-bold ph-magnifying-glass"></i> GO
+              </button>
+              <button type="button" id="btnResetEmgFilter" class="jt-btn-reset">
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Report Table Card -->
+        <section class="plant-table-card">
+          <div class="plant-table-card__header">
+            <div class="plant-table-card__summary">
+              <i class="ph-fill ph-siren" aria-hidden="true"></i>
+              <span class="view-title plant-table-card__title">Officer's Logbook Emergency Call Report</span>
+            </div>
+            <div class="plant-table-card__actions">
+              <span class="record-count" id="recordCountBadge">4 Records</span>
+            </div>
+          </div>
+
+          <div class="user-table-wrapper">
+            <table class="user-table" style="width: 100%;">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="user-table-center" style="width: 50px;">Sr</th>
+                  <th class="user-table-center" style="width: 80px;">Shift</th>
+                  <th class="user-table-center" style="width: 140px;">Tag No</th>
+                  <th rowspan="2" class="user-table-center" style="width: auto;">Description</th>
+                  <th rowspan="2" class="user-table-center" style="width: 100px;">Eng</th>
+                  <th rowspan="2" class="user-table-center" style="width: 70px;">Status</th>
+                  <th rowspan="2" class="user-table-center" style="width: 30%;">Remarks</th>
+                </tr>
+                <tr>
+                  <th class="user-table-center">Time</th>
+                  <th class="user-table-center user-table-border-right">Type Of Job</th>
+                </tr>
+              </thead>
+              <tbody class="plant-table-body" id="emgTableBody">
+                <!-- Date 1 -->
+                <tr class="user-table-date" data-date="2026-12-30">
+                  <td colspan="7" >
+                    <i class="ph ph-calendar-blank fw-600" aria-hidden="true"></i>
+                    30/12/2026
+                  </td>
+                </tr>
+                <tr class="user-table-row" data-date="2026-12-30">
+                  <td class="user-table-center user-table-secondary">1</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>C</span>
+                      <span class="color-secondary">11:30 PM</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span class="user-table-blue">BOIL-102</span>
+                      <span class="user-table-secondary">ABNORMALITY</span>
+                    </div>
+                  </td>
+                  <td>Emergency call attended for boiler drum level transmitter trip alarm. Signal restored.</td>
+                  <td class="user-table-center">ARP</td>
+                  <td class="user-table-center">OVER</td>
+                  <td>Transmitter loop checked and normalized.</td>
+                </tr>
+                <tr class="user-table-row" data-date="2026-12-30">
+                  <td class="user-table-center user-table-secondary">2</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>B</span>
+                      <span class="color-secondary">06:15 PM</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span class="user-table-blue">BOIL-107</span>
+                      <span class="user-table-secondary">MAINTENANCE</span>
+                    </div>
+                  </td>
+                  <td>Control valve air supply tubing leak attended urgently in field.</td>
+                  <td class="user-table-center">BSU</td>
+                  <td class="user-table-center">OVER</td>
+                  <td>Fitting tightened and leak arrested.</td>
+                </tr>
+
+                <!-- Date 2 -->
+                <tr class="user-table-date" data-date="2026-12-27">
+                  <td colspan="7" >
+                    <i class="ph ph-calendar-blank fw-600" aria-hidden="true"></i>
+                    27/12/2026
+                  </td>
+                </tr>
+                <tr class="user-table-row" data-date="2026-12-27">
+                  <td class="user-table-center user-table-secondary">3</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>C</span>
+                      <span class="color-secondary">02:10 AM</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span class="user-table-blue">BOIL-111</span>
+                      <span class="user-table-secondary">INSPECTION</span>
+                    </div>
+                  </td>
+                  <td>UV flame scanner tripping attended during night shift; sensor lens cleaned.</td>
+                  <td class="user-table-center">ALS</td>
+                  <td class="user-table-center">OVER</td>
+                  <td>Flame intensity steady after cleaning.</td>
+                </tr>
+                <tr class="user-table-row" data-date="2026-12-27">
+                  <td class="user-table-center user-table-secondary">4</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>A</span>
+                      <span class="color-secondary">07:45 AM</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span class="user-table-blue">BOIL-114</span>
+                      <span class="user-table-secondary">ABNORMALITY</span>
+                    </div>
+                  </td>
+                  <td>Emergency SOV coil burnt out; replaced with new coil and tested.</td>
+                  <td class="user-table-center">John D.</td>
+                  <td class="user-table-center">OVER</td>
+                  <td>Valve operation tested OK.</td>
+                </tr>
+
+                <tr id="emgEmptyRow" class="hidden">
+                  <td colspan="7" class="user-table-center" style="padding: 24px; color: var(--typo-hint);">
+                    No emergency call records found for selected date range.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    $(document).ready(function () {
+      const applyFilter = () => {
+        const startDate = $('#startDateInput').val();
+        const endDate = $('#endDateInput').val();
+
+        let totalVisible = 0;
+        const visibleDates = new Set();
+
+        $('#emgTableBody tr.user-table-row').each(function () {
+          const $row = $(this);
+          const rowDate = $row.data('date') || '';
+
+          let match = true;
+          if (startDate && rowDate < startDate) match = false;
+          if (endDate && rowDate > endDate) match = false;
+
+          if (match) {
+            totalVisible++;
+            visibleDates.add(rowDate);
+            $row.show();
+            $row.find('td:first').text(totalVisible);
+          } else {
+            $row.hide();
+          }
+        });
+
+        $('#emgTableBody tr.user-table-date').each(function () {
+          const d = $(this).data('date') || '';
+          $(this).toggle(visibleDates.has(d));
+        });
+
+        $('#recordCountBadge').text(`${totalVisible} Record${totalVisible === 1 ? '' : 's'}`);
+        $('#emgEmptyRow').toggleClass('hidden', totalVisible > 0).toggle(totalVisible === 0);
+      };
+
+      $('#btnGoEmgFilter').on('click', applyFilter);
+      $('#btnResetEmgFilter').on('click', function () {
+        $('#startDateInput').val('2026-12-01');
+        $('#endDateInput').val('2026-12-31');
+        applyFilter();
+      });
+
+      applyFilter();
+    });
+  </script>
+</body>
+</html>

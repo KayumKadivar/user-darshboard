@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Report | INST WS | GNFC</title>
+  <meta name="description" content="GNFC INST WS Comprehensive All Report with Multi-Criteria Filtering">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../../../css/phosphor.css">
+  <link rel="stylesheet" href="../../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../../css/utilities.css">
+  <link rel="stylesheet" href="../../../css/common.css">
+  <link rel="stylesheet" href="../../../css/modal-ui.css">
+  <link rel="stylesheet" href="../../../css/pages/style.css">
+
+  <!-- JS Vendors -->
+  <script src="../../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../../js/vendor/sweetalert2.all.min.js"></script>
+  <script src="../../../js/theme-control.js"></script>
+  <script src="../../../js/sidebar.js" defer></script>
+  <script src="../../../js/header.js" defer></script>
+  <script src="../../../js/inst-ws-nav.js" defer></script>
+
+  <script>
+    window.activeSidebar = 'technician_logbook';
+    window.activePage = 'all_report';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Global Loader Overlay -->
+  <div id="data-loader-overlay" class="gnfc-global-loader hidden">
+    <i class="ph-bold ph-spinner gnfc-global-loader-icon"></i>
+    <div class="gnfc-global-loader-text">Generating Report...</div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar-container"></div>
+
+  <!-- Main -->
+  <main class="main-wrapper">
+
+    <!-- Header -->
+    <div id="header-container" data-title="All Report"
+      data-breadcrumb="Logbook:../technicianlogbook.html,INST WS:inst_ws_logbook.html,All Report:active"
+      data-back="inst_ws_logbook.html"></div>
+
+    <!-- Page Content -->
+    <section class="dashboard-content">
+
+      <!-- Plant Navigation -->
+      <div id="plant-nav-container"></div>
+
+      <!-- ── FILTER CARD ── -->
+      <div class="jt-filter-card">
+        <div class="jt-filter-body form-grid grid-cols-12">
+
+          <!-- Start Date -->
+          <div class="col-span-2">
+            <label class="gnfc-modal-label" for="startDateFilter">Start Date</label>
+            <input type="date" id="startDateFilter" class="gnfc-modal-input" value="2026-05-01">
+          </div>
+
+          <!-- End Date -->
+          <div class="col-span-2">
+            <label class="gnfc-modal-label" for="endDateFilter">End Date</label>
+            <input type="date" id="endDateFilter" class="gnfc-modal-input" value="2026-06-30">
+          </div>
+
+          <!-- Plant -->
+          <div class="col-span-2">
+            <label class="gnfc-modal-label" for="plantFilter">Plant</label>
+            <select id="plantFilter" class="gnfc-modal-input">
+              <option value="">All Plants</option>
+              <option value="BOILER">BOILER</option>
+              <option value="ANITDI">ANITDI</option>
+              <option value="AMM">AMM</option>
+              <option value="INSTWS">INSTWS</option>
+            </select>
+          </div>
+
+          <!-- Job Number -->
+          <div class="col-span-2">
+            <label class="gnfc-modal-label" for="jobNoFilter">Job Number</label>
+            <input type="text" id="jobNoFilter" class="gnfc-modal-input uppercase" placeholder="e.g. 17181">
+          </div>
+
+          <!-- Job Select -->
+          <div class="col-span-2">
+            <label class="gnfc-modal-label" for="jobSelectFilter">Job Select</label>
+            <select id="jobSelectFilter" class="gnfc-modal-input">
+              <option value="">All Jobs</option>
+              <option value="17181">17181 - Test Item</option>
+              <option value="17163">17163 - Control Valve</option>
+              <option value="17153">17153 - DM CARD</option>
+              <option value="17147">17147 - DM CARD</option>
+            </select>
+          </div>
+
+          <!-- Tag Number -->
+          <div class="col-span-2">
+            <label class="gnfc-modal-label" for="tagNoFilter">Tag Number</label>
+            <select id="tagNoFilter" class="gnfc-modal-input">
+              <option value="">All Tags</option>
+              <option value="FVC0208A">FVC0208A</option>
+              <option value="LV412B">LV412B</option>
+              <option value="NOTAG">NOTAG</option>
+            </select>
+          </div>
+
+          <!-- Technician Name -->
+          <div class="col-span-2">
+            <label class="gnfc-modal-label" for="techFilter">Technician Name</label>
+            <select id="techFilter" class="gnfc-modal-input">
+              <option value="">All Technicians</option>
+              <option value="ALD">ALD</option>
+              <option value="HAS">HAS</option>
+              <option value="PMP">PMP</option>
+              <option value="ENG_TESTER">ENG_TESTER</option>
+              <option value="ARP">ARP</option>
+            </select>
+          </div>
+
+          <!-- Search Keyword -->
+          <div class="col-span-4">
+            <label class="gnfc-modal-label" for="searchInput">Search Keyword</label>
+            <input type="text" id="searchInput" class="gnfc-modal-input" placeholder="Search title, description, or remarks...">
+          </div>
+
+          <!-- Checkboxes -->
+          <div class="col-span-3 flex items-center gap-20px">
+            <label class="flex items-center gap-8px cursor-pointer font-16px fw-600">
+              <input type="checkbox" id="emgFilter" style="width: 17px; height: 17px; accent-color: var(--primary-color, #2563eb); cursor: pointer;">
+              <span>Emergency Call</span>
+            </label>
+            <label class="flex items-center gap-8px cursor-pointer font-16px fw-600">
+              <input type="checkbox" id="remarkFilter" style="width: 17px; height: 17px; accent-color: var(--primary-color, #2563eb); cursor: pointer;">
+              <span>Remarks</span>
+            </label>
+          </div>
+
+          <!-- Actions -->
+          <div class="form-field-wrapper col-span-3" >
+            <button type="button" onclick="applyAllReportFilter(true)" class="jt-btn-primary">
+              Apply
+            </button>
+            <button type="button" onclick="resetAllReportFilter()" class="jt-btn-reset">
+              Reset
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── REPORT TABLE CARD ── -->
+      <div class="jt-table-card">
+  
+
+        <div class="user-table-wrapper">
+          <table class="user-table" id="allReportTable">
+            <thead>
+              <tr>
+                <th rowspan="2" class="user-table-center" style="width: 45px;">Sr</th>
+                <th rowspan="2" class="user-table-center" style="width: 85px;">JobNo</th>
+                <th class="user-table-center" style="width: 24%;">Title</th>
+                <th rowspan="2" class="user-table-center" style="width: 90px;">Plant</th>
+                <th rowspan="2" class="user-table-center" style="width: 75px;">Tech</th>
+                <th rowspan="2" style="width: 24%;">Description</th>
+                <th class="user-table-center" style="width: 95px;">Tech</th>
+                <th rowspan="2" class="user-table-center" style="width: 80px;">Status</th>
+                <th rowspan="2" class="user-table-center" style="width: 22%;">Remarks</th>
+              </tr>
+              <tr>
+                <th class="user-table-center user-table-border-right">Job</th>
+                <th class="user-table-center user-table-border-right">Eng</th>
+              </tr>
+            </thead>
+            <tbody id="allReportTableBody">
+              <tr class="user-table-row" data-date="2026-06-09" data-plant="BOILER" data-jobno="17181" data-tag="FVC0208A" data-tech="ALD" data-emg="false" data-has-remark="true">
+                <td class="user-table-center">1</td>
+                <td class="user-table-center user-table-bold user-table-blue">17181</td>
+                <td>
+                  <div class="user-table-cell-stack">
+                    <div>Pressure Transmitter</div>
+                    <div class="user-table-secondary">Scheduled Calibration (By:ALD : 09/06/2026)</div>
+                  </div>
+                </td>
+                <td class="user-table-center">BOILER</td>
+                <td class="user-table-center">ALD</td>
+                <td>Calibration completed and verified.</td>
+                <td>
+                  <div class="user-table-cell-stack user-table-center">
+                    <span>ALD</span>
+                    <span class="user-table-secondary">PMP</span>
+                  </div>
+                </td>
+                <td class="user-table-center">OVER</td>
+                <td>Verified OK [written by : PMP Date : 09/06/2026]</td>
+              </tr>
+
+              <tr class="user-table-row" data-date="2026-05-29" data-plant="ANITDI" data-jobno="17147" data-tag="NOTAG" data-tech="HAS" data-emg="true" data-has-remark="false">
+                <td class="user-table-center">2</td>
+                <td class="user-table-center user-table-bold user-table-blue">17147</td>
+                <td>
+                  <div class="user-table-cell-stack">
+                    <div>DM CARD</div>
+                    <div class="user-table-secondary">Refurbishment to be carried out. (By:HAS : 29/05/2026)</div>
+                  </div>
+                </td>
+                <td class="user-table-center">ANITDI</td>
+                <td class="user-table-center">HAS</td>
+                <td>Replace all electrolyte capacitors with new one.</td>
+                <td>
+                  <div class="user-table-cell-stack user-table-center">
+                    <span>HAS</span>
+                    <span class="user-table-secondary">ENG_TESTER</span>
+                  </div>
+                </td>
+                <td class="user-table-center">OVER</td>
+                <td>-</td>
+              </tr>
+
+              <tr id="all-report-empty-row" class="hidden">
+                <td colspan="9" class="user-table-center" style="padding: 20px; color: var(--text-muted);">
+                  No records found.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    $(document).ready(function () {
+      function runFilter() {
+        const startDate = $('#startDateFilter').val();
+        const endDate = $('#endDateFilter').val();
+        const plant = $('#plantFilter').val().trim().toUpperCase();
+        const jobNo = $('#jobNoFilter').val().trim().toUpperCase();
+        const jobSelect = $('#jobSelectFilter').val().trim().toUpperCase();
+        const tagNo = $('#tagNoFilter').val().trim().toUpperCase();
+        const tech = $('#techFilter').val().trim().toUpperCase();
+        const keyword = $('#searchInput').val().trim().toLowerCase();
+        const emgOnly = $('#emgFilter').is(':checked');
+        const remarkOnly = $('#remarkFilter').is(':checked');
+
+        let visibleCount = 0;
+
+        $('#allReportTableBody tr.user-table-row').each(function () {
+          const $row = $(this);
+          const rowDate = $row.data('date') || '';
+          const rowPlant = String($row.data('plant') || '').toUpperCase();
+          const rowJobNo = String($row.data('jobno') || '').toUpperCase();
+          const rowTag = String($row.data('tag') || '').toUpperCase();
+          const rowTech = String($row.data('tech') || '').toUpperCase();
+          const rowEmg = String($row.data('emg')) === 'true';
+          const rowHasRemark = String($row.data('has-remark')) === 'true';
+          const rowText = $row.text().toLowerCase();
+
+          let match = true;
+          if (startDate && rowDate && rowDate < startDate) match = false;
+          if (endDate && rowDate && rowDate > endDate) match = false;
+          if (plant && rowPlant !== plant) match = false;
+          if (jobNo && !rowJobNo.includes(jobNo)) match = false;
+          if (jobSelect && rowJobNo !== jobSelect) match = false;
+          if (tagNo && rowTag !== tagNo) match = false;
+          if (tech && !rowText.includes(tech.toLowerCase()) && rowTech !== tech) match = false;
+          if (keyword && !rowText.includes(keyword)) match = false;
+          if (emgOnly && !rowEmg) match = false;
+          if (remarkOnly && !rowHasRemark) match = false;
+
+          if (match) {
+            visibleCount++;
+            $row.show();
+            $row.find('td:first').text(visibleCount);
+          } else {
+            $row.hide();
+          }
+        });
+
+        $('#recordCountBadge').text(`${visibleCount} Record${visibleCount === 1 ? '' : 's'}`);
+        if (visibleCount === 0) {
+          $('#all-report-empty-row').removeClass('hidden').show();
+        } else {
+          $('#all-report-empty-row').addClass('hidden').hide();
+        }
+      }
+
+      window.applyAllReportFilter = function (showLoader = false) {
+        if (showLoader) {
+          $('#data-loader-overlay').removeClass('hidden');
+          setTimeout(() => {
+            $('#data-loader-overlay').addClass('hidden');
+            runFilter();
+          }, 300);
+        } else {
+          runFilter();
+        }
+      };
+
+      window.resetAllReportFilter = function () {
+        $('#startDateFilter').val('2026-05-01');
+        $('#endDateFilter').val('2026-06-30');
+        $('#plantFilter, #jobNoFilter, #jobSelectFilter, #tagNoFilter, #techFilter, #searchInput').val('');
+        $('#emgFilter, #remarkFilter').prop('checked', false);
+        runFilter();
+      };
+
+      runFilter();
+    });
+  </script>
+</body>
+
+</html>

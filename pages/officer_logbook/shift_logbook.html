@@ -1,0 +1,465 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Officer's Shift Log Book | GNFC</title>
+
+  <link rel="stylesheet" href="../../css/phosphor.css">
+  <link rel="stylesheet" href="../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/modal-ui.css">
+  <link rel="stylesheet" href="../../css/pages/officer_logbook.css">
+  <link rel="stylesheet" href="../../css/pages/style.css">
+
+  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/theme-control.js"></script>
+  <script src="../../js/sidebar.js" defer></script>
+  <script src="../../js/header.js" defer></script>
+
+  <script>
+    window.activeSidebar = 'officer_logbook';
+    window.activePage = 'shift_logbook';
+  </script>
+</head>
+<body class="dashboard-body plant-page">
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper plant-page__main">
+    <div id="header-container" data-title="Officer's Shift Log Book"
+      data-breadcrumb="Officer Logbook:off.html,Shift Log Book:active"
+      data-back="off.html"></div>
+
+    <section class="dashboard-content">
+      <!-- Toolbar -->
+      <section class="ui-card plant-toolbar-card">
+        <div class="plant-toolbar">
+          <div class="plant-toolbar__left">
+            <div class="ui-switcher" role="group" aria-label="Shift Logbook View">
+              <button type="button" class="ui-switcher-btn is-active" data-shift-view="today">ToDay Log</button>
+              <button type="button" class="ui-switcher-btn" data-shift-view="prev">PrevDay Log</button>
+              <span class="plant-period-switcher__divider" aria-hidden="true"></span>
+              <button type="button" class="ui-switcher-btn" data-shift-view="weekly">Weekly Log</button>
+              <button type="button" class="ui-switcher-btn" data-shift-view="monthly">Monthly Log</button>
+            </div>
+          </div>
+          <div class="plant-toolbar__right">
+        
+            <a href="off.html" class="plant-nav-pill">
+              <i class="ph-bold ph-house" aria-hidden="true"></i>
+              <span>Home</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Table Card -->
+      <section class="plant-table-card">
+
+        <!-- 1. Today Log -->
+        <div id="shift-view-today" class="plant-table-container">
+          <div class="plant-table-card__header">
+            <div class="plant-table-card__summary">
+              <i class="ph-fill ph-list-dashes" aria-hidden="true"></i>
+              <span class="view-title plant-table-card__title">31/12/2026 Log Report</span>
+            </div>
+            <div class="plant-table-card__actions">
+              <span class="record-count">1 Record</span>
+            </div>
+          </div>
+          <div class="user-table-wrapper">
+            <table class="user-table" style="width: 100%;">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="user-table-center" style="width: 50px;">Sr</th>
+                  <th class="user-table-center" style="width: 120px;">Shift</th>
+                  <th class="user-table-center" style="width: 140px;">TagNo</th>
+                  <th rowspan="2" class="user-table-center" style="width: auto;">Description</th>
+                  <th rowspan="2" class="user-table-center" style="width: 100px;">Name</th>
+                  <th rowspan="2" class="user-table-center" style="width: 70px;">Status</th>
+                  <th rowspan="2" class="user-table-center" style="width: 30%;">Remarks</th>
+                </tr>
+                <tr>
+                  <th class="user-table-center">Time</th>
+                  <th class="user-table-center user-table-border-right">TypeOfJob</th>
+                </tr>
+              </thead>
+              <tbody class="plant-table-body">
+                <tr class="user-table-row">
+                  <td class="user-table-center">1</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>A</span>
+                      <span class="color-secondary">6 AM To 2 PM</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span class="user-table-blue">BOIL-101</span>
+                      <span class="user-table-secondary">MAINTENANCE</span>
+                    </div>
+                  </td>
+                  <td>Sample shift job description for routine checkup.</td>
+                  <td class="user-table-center">John D.</td>
+                  <td class="user-table-center">OVER</td>
+                  <td>Sample remark: checked and found OK.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. PrevDay Log -->
+        <div id="shift-view-prev" class="plant-table-container is-hidden">
+          <div class="plant-table-card__header">
+            <div class="plant-table-card__summary">
+              <i class="ph-fill ph-list-dashes" aria-hidden="true"></i>
+              <span class="view-title plant-table-card__title">30/12/2026 Log Report</span>
+            </div>
+            <div class="plant-table-card__actions">
+              <span class="record-count">2 Records</span>
+            </div>
+          </div>
+          <div class="user-table-wrapper">
+            <table class="user-table" style="width: 100%;">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="user-table-center" style="width: 50px;">Sr</th>
+                  <th class="user-table-center" style="width: 120px;">Shift</th>
+                  <th class="user-table-center" style="width: 140px;">TagNo</th>
+                  <th rowspan="2" class="user-table-center" style="width: auto;">Description</th>
+                  <th rowspan="2" class="user-table-center" style="width: 100px;">Name</th>
+                  <th rowspan="2" class="user-table-center" style="width: 70px;">Status</th>
+                  <th rowspan="2" class="user-table-center" style="width: 30%;">Remarks</th>
+                </tr>
+                <tr>
+                  <th class="user-table-center">Time</th>
+                  <th class="user-table-center user-table-border-right">TypeOfJob</th>
+                </tr>
+              </thead>
+              <tbody class="plant-table-body">
+                <tr class="user-table-row">
+                  <td class="user-table-center">1</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>B</span>
+                      <span class="color-secondary">2 PM To 10 PM</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span class="user-table-blue">HY36713A</span>
+                      <span class="user-table-secondary">MAINTENANCE</span>
+                    </div>
+                  </td>
+                  <td>Sample description: control valve stroke checked.</td>
+                  <td class="user-table-center">V.A.AMIPARA</td>
+                  <td class="user-table-center">OVER</td>
+                  <td>Sample remark: valve working OK.</td>
+                </tr>
+                <tr class="user-table-row">
+                  <td class="user-table-center">2</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>B</span>
+                      <span class="color-secondary">2 PM To 10 PM</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span class="user-table-blue">DCS</span>
+                      <span class="user-table-secondary">DOCUMENTATION</span>
+                    </div>
+                  </td>
+                  <td>Sample description: DCS alarm status verified.</td>
+                  <td class="user-table-center">V.A.AMIPARA</td>
+                  <td class="user-table-center">OVER</td>
+                  <td>Sample remark: no off-net alarm observed.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. Weekly Log -->
+        <div id="shift-view-weekly" class="plant-table-container is-hidden">
+          <div class="plant-table-card__header">
+            <div class="plant-table-card__summary">
+              <i class="ph-fill ph-list-dashes" aria-hidden="true"></i>
+              <span class="view-title plant-table-card__title">Last week Log Book from 25/12/2026 To 31/12/2026</span>
+            </div>
+            <div class="plant-table-card__actions">
+              <span class="record-count">4 Records</span>
+            </div>
+          </div>
+          <div class="user-table-wrapper">
+            <table class="user-table" style="width: 100%;">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="user-table-center" style="width: 50px;">Sr</th>
+                  <th class="user-table-center" style="width: 120px;">Shift</th>
+                  <th class="user-table-center" style="width: 140px;">TagNo</th>
+                  <th rowspan="2" class="user-table-center" style="width: auto;">Description</th>
+                  <th rowspan="2" class="user-table-center" style="width: 100px;">Eng</th>
+                  <th rowspan="2" class="user-table-center" style="width: 70px;">Status</th>
+                  <th rowspan="2" class="user-table-center" style="width: 30%;">Remarks</th>
+                </tr>
+                <tr>
+                  <th class="user-table-center">Time</th>
+                  <th class="user-table-center user-table-border-right">TypeOfJob</th>
+                </tr>
+              </thead>
+              <tbody class="plant-table-body">
+                <tr class="user-table-date">
+                  <td colspan="7" >
+                    <i class="ph ph-calendar-blank fw-600" aria-hidden="true"></i>
+                    30/12/2026
+                  </td>
+                </tr>
+                <tr class="user-table-row">
+                  <td class="user-table-center">1</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>B</span>
+                      <span class="color-secondary">2 PM To 10 PM</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span class="user-table-blue">HY36713A</span>
+                      <span class="user-table-secondary">MAINTENANCE</span>
+                    </div>
+                  </td>
+                  <td>Sample description: control valve stroke checked.</td>
+                  <td class="user-table-center">V.A.AMIPARA</td>
+                  <td class="user-table-center">OVER</td>
+                  <td>Sample remark: valve working OK.</td>
+                </tr>
+                <tr class="user-table-row">
+                  <td class="user-table-center">2</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>B</span>
+                      <span class="color-secondary">2 PM To 10 PM</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span class="user-table-blue">DCS</span>
+                      <span class="user-table-secondary">DOCUMENTATION</span>
+                    </div>
+                  </td>
+                  <td>Sample description: DCS alarm status verified.</td>
+                  <td class="user-table-center">V.A.AMIPARA</td>
+                  <td class="user-table-center">OVER</td>
+                  <td>Sample remark: no off-net alarm observed.</td>
+                </tr>
+
+                <tr class="user-table-date">
+                  <td colspan="7" >
+                    <i class="ph ph-calendar-blank fw-600" aria-hidden="true"></i>
+                    29/12/2026
+                  </td>
+                </tr>
+                <tr class="user-table-row">
+                  <td class="user-table-center">3</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>A</span>
+                      <span class="color-secondary">6 AM To 2 PM</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span class="user-table-blue">NOTAG</span>
+                      <span class="user-table-secondary">MAINTENANCE</span>
+                    </div>
+                  </td>
+                  <td>Sample description: routine A shift plant round.</td>
+                  <td class="user-table-center">M.I.Vohra</td>
+                  <td class="user-table-center">OVER</td>
+                  <td>Sample remark: all parameters normal.</td>
+                </tr>
+                <tr class="user-table-row">
+                  <td class="user-table-center">4</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>B</span>
+                      <span class="color-secondary">9 PM To 10 PM</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span class="user-table-blue">LT35446</span>
+                      <span class="user-table-secondary">MAINTENANCE</span>
+                    </div>
+                  </td>
+                  <td>Sample description: level transmitter trend checked.</td>
+                  <td class="user-table-center">M.G.Maru</td>
+                  <td class="user-table-center">U/O</td>
+                  <td>Sample remark: kept under observation.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. Monthly Log -->
+        <div id="shift-view-monthly" class="plant-table-container is-hidden">
+          <div class="plant-table-card__header">
+            <div class="plant-table-card__summary">
+              <i class="ph-fill ph-list-dashes" aria-hidden="true"></i>
+              <span class="view-title plant-table-card__title">Last 90 days Log Book from 02/10/2026 To 31/12/2026</span>
+            </div>
+            <div class="plant-table-card__actions">
+              <span class="record-count">4 Records</span>
+            </div>
+          </div>
+          <div class="user-table-wrapper">
+            <table class="user-table" style="width: 100%;">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="user-table-center" style="width: 50px;">Sr</th>
+                  <th class="user-table-center" style="width: 120px;">Shift</th>
+                  <th class="user-table-center" style="width: 140px;">TagNo</th>
+                  <th rowspan="2" class="user-table-center" style="width: auto;">Description</th>
+                  <th rowspan="2" class="user-table-center" style="width: 100px;">Eng</th>
+                  <th rowspan="2" class="user-table-center" style="width: 70px;">Status</th>
+                  <th rowspan="2" class="user-table-center" style="width: 30%;">Remarks</th>
+                </tr>
+                <tr>
+                  <th class="user-table-center">Time</th>
+                  <th class="user-table-center user-table-border-right">TypeOfJob</th>
+                </tr>
+              </thead>
+              <tbody class="plant-table-body">
+                <tr class="user-table-date">
+                  <td colspan="7" >
+                    <i class="ph ph-calendar-blank fw-600" aria-hidden="true"></i>
+                    03/10/2026
+                  </td>
+                </tr>
+                <tr class="user-table-row">
+                  <td class="user-table-center">1</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>A</span>
+                      <span class="color-secondary">6 AM To 2 PM</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span class="user-table-blue">NOTAG</span>
+                      <span class="user-table-secondary">N.A.</span>
+                    </div>
+                  </td>
+                  <td>Sample description: routine A shift round.</td>
+                  <td class="user-table-center">M.D.MODI</td>
+                  <td class="user-table-center">OVER</td>
+                  <td>Sample remark: no pending jobs.</td>
+                </tr>
+                <tr class="user-table-row">
+                  <td class="user-table-center">2</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>B</span>
+                      <span class="color-secondary">5 PM To 6 PM</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span class="user-table-blue">NOTAG</span>
+                      <span class="user-table-secondary">MAINTENANCE</span>
+                    </div>
+                  </td>
+                  <td>Sample description: nitrogen tubing job attended.</td>
+                  <td class="user-table-center">M.G.Maru</td>
+                  <td class="user-table-center">OVER</td>
+                  <td>Sample remark: job completed OK.</td>
+                </tr>
+
+                <tr class="user-table-date">
+                  <td colspan="7" >
+                    <i class="ph ph-calendar-blank fw-600" aria-hidden="true"></i>
+                    04/10/2026
+                  </td>
+                </tr>
+                <tr class="user-table-row">
+                  <td class="user-table-center">3</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>A</span>
+                      <span class="color-secondary">6 AM To 2 PM</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span class="user-table-blue">TDI_DRUMMING</span>
+                      <span class="user-table-secondary">MAINTENANCE</span>
+                    </div>
+                  </td>
+                  <td>Sample description: air leakage and HMI checked.</td>
+                  <td class="user-table-center">P. A. BHAVSAR</td>
+                  <td class="user-table-center">U/P</td>
+                  <td>Sample remark: further job in G-shift.</td>
+                </tr>
+                <tr class="user-table-row">
+                  <td class="user-table-center">4</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>A</span>
+                      <span class="color-secondary">6 AM To 2 PM</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span class="user-table-blue">HS36702</span>
+                      <span class="user-table-secondary">MAINTENANCE</span>
+                    </div>
+                  </td>
+                  <td>Sample description: valve proxy adjusted and tested.</td>
+                  <td class="user-table-center">P. A. BHAVSAR</td>
+                  <td class="user-table-center">OVER</td>
+                  <td>Sample remark: clearance given to process.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+    </section>
+  </main>
+
+  <script>
+    $(document).ready(function () {
+      const urlParams = new URLSearchParams(window.location.search);
+      const validViews = ['today', 'prev', 'weekly', 'monthly'];
+      let activeView = urlParams.get('view') || 'today';
+      if (!validViews.includes(activeView)) activeView = 'today';
+
+      const setShiftView = (view, pushState = true) => {
+        activeView = view;
+        $('[data-shift-view]').each(function () {
+          $(this).toggleClass('is-active', $(this).data('shift-view') === view);
+        });
+        $('.plant-table-container').addClass('is-hidden');
+        $('#shift-view-' + view).removeClass('is-hidden');
+
+        if (pushState) {
+          const newUrl = new URL(window.location);
+          newUrl.searchParams.set('view', view);
+          window.history.pushState({}, '', newUrl);
+        }
+      };
+
+      $('[data-shift-view]').on('click', function () {
+        setShiftView($(this).data('shift-view'), true);
+      });
+
+      setShiftView(activeView, false);
+    });
+  </script>
+</body>
+</html>

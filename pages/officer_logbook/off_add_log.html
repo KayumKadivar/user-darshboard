@@ -1,15 +1,17 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Add Officer Log | GNFC</title>
-  
-  <link rel="stylesheet" href="../../css/phosphor.css">
-  <link rel="stylesheet" href="../../css/theme-vars.css">
-  <link rel="stylesheet" href="../../css/utilities.css">
-  <link rel="stylesheet" href="../../css/common.css">
-  <link rel="stylesheet" href="../../css/modal-ui.css">
+
+  <link rel="stylesheet" href="../../css/phosphor.css" />
+  <link rel="stylesheet" href="../../css/theme-vars.css" />
+  <link rel="stylesheet" href="../../css/utilities.css" />
+  <link rel="stylesheet" href="../../css/common.css" />
+  <link rel="stylesheet" href="../../css/modal-ui.css" />
+  <link rel="stylesheet" href="../../css/pages/officer_logbook.css">
   <link rel="stylesheet" href="../../css/pages/style.css">
 
   <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
@@ -17,34 +19,35 @@
   <script src="../../js/sidebar.js" defer></script>
   <script src="../../js/header.js" defer></script>
 </head>
+
 <body class="dashboard-body plant-page">
   <div class="sidebar-container"></div>
 
   <main class="main-wrapper plant-page__main">
-    <div id="header-container" data-title="Add Officer Log" data-breadcrumb="Officer Logbook:index.html,Add Log:active" data-back="plant_detail.html"></div>
+    <div id="header-container" data-title="Add Officer Log" data-breadcrumb="Officer Logbook:off.html,Plant Detail:plant_detail.html,Add Log:active"
+      data-back="plant_detail.html"></div>
 
     <div class="assign-content">
-      <div class="assign-full-container flex flex-col gap-10px" style="width: 100%;">
-        
+      <div class="assign-full-container flex flex-col gap-10px">
         <!-- Officer Log Form -->
         <div class="assign-form-card">
           <div class="assign-form-header">
             <i class="ph-duotone ph-note-pencil color-blue font-16px"></i>
-            <span class="fw-700 color-primary font-14px">CREATE NEW LOG ENTRY</span>
+            <span class="fw-700 color-primary font-14px">Officer's Log Book</span>
           </div>
 
           <div class="form-grid grid-cols-12 p-16px gap-16px">
-            
             <!-- Row 1: Date, Shift, Time -->
             <div class="form-field-wrapper col-span-4">
               <label class="assign-field-label">DATE SELECTION <span class="required">*</span></label>
               <div class="flex items-center gap-16px h-36px">
                 <label class="flex items-center gap-8px cursor-pointer">
-                  <input type="radio" name="date_opt" value="today" checked style="accent-color: var(--primary-color);">
+                  <input type="radio" name="date_opt" value="today" checked
+                    style="accent-color: var(--primary-color)" />
                   <span class="font-14px fw-500">Today</span>
                 </label>
                 <label class="flex items-center gap-8px cursor-pointer">
-                  <input type="radio" name="date_opt" value="prevday" style="accent-color: var(--primary-color);">
+                  <input type="radio" name="date_opt" value="prevday" style="accent-color: var(--primary-color)" />
                   <span class="font-14px fw-500">PrevDay</span>
                 </label>
               </div>
@@ -52,20 +55,72 @@
 
             <div class="form-field-wrapper col-span-4">
               <label class="assign-field-label">SHIFT <span class="required">*</span></label>
-              <select class="gnfc-modal-input" style="width: 100%;">
-                <option value="G">G (General)</option>
-                <option value="A">A Shift</option>
-                <option value="B">B Shift</option>
-                <option value="C">C Shift</option>
+              <select class="gnfc-modal-input">
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="G">G</option>
               </select>
             </div>
 
             <div class="form-field-wrapper col-span-4">
               <label class="assign-field-label">TIME (FROM - TO) <span class="required">*</span></label>
               <div class="flex items-center gap-8px">
-                <input type="time" class="gnfc-modal-input flex-1" style="width: 100%;">
+                <select id="timeFrom" class="gnfc-modal-input flex-1">
+                  <option value="">From</option>
+                  <option value="1 AM">1 AM</option>
+                  <option value="2 AM">2 AM</option>
+                  <option value="3 AM">3 AM</option>
+                  <option value="4 AM">4 AM</option>
+                  <option value="5 AM">5 AM</option>
+                  <option value="6 AM">6 AM</option>
+                  <option value="7 AM">7 AM</option>
+                  <option value="8 AM">8 AM</option>
+                  <option value="9 AM">9 AM</option>
+                  <option value="10 AM">10 AM</option>
+                  <option value="11 AM">11 AM</option>
+                  <option value="12 AM">12 AM</option>
+                  <option value="1 PM">1 PM</option>
+                  <option value="2 PM">2 PM</option>
+                  <option value="3 PM">3 PM</option>
+                  <option value="4 PM">4 PM</option>
+                  <option value="5 PM">5 PM</option>
+                  <option value="6 PM">6 PM</option>
+                  <option value="7 PM">7 PM</option>
+                  <option value="8 PM">8 PM</option>
+                  <option value="9 PM">9 PM</option>
+                  <option value="10 PM">10 PM</option>
+                  <option value="11 PM">11 PM</option>
+                  <option value="12 PM">12 PM</option>
+                </select>
                 <span class="fw-600 color-hint">-</span>
-                <input type="time" class="gnfc-modal-input flex-1" style="width: 100%;" >
+                <select id="timeTo" class="gnfc-modal-input flex-1">
+                  <option value="">To</option>
+                  <option value="1 AM">1 AM</option>
+                  <option value="2 AM">2 AM</option>
+                  <option value="3 AM">3 AM</option>
+                  <option value="4 AM">4 AM</option>
+                  <option value="5 AM">5 AM</option>
+                  <option value="6 AM">6 AM</option>
+                  <option value="7 AM">7 AM</option>
+                  <option value="8 AM">8 AM</option>
+                  <option value="9 AM">9 AM</option>
+                  <option value="10 AM">10 AM</option>
+                  <option value="11 AM">11 AM</option>
+                  <option value="12 AM">12 AM</option>
+                  <option value="1 PM">1 PM</option>
+                  <option value="2 PM">2 PM</option>
+                  <option value="3 PM">3 PM</option>
+                  <option value="4 PM">4 PM</option>
+                  <option value="5 PM">5 PM</option>
+                  <option value="6 PM">6 PM</option>
+                  <option value="7 PM">7 PM</option>
+                  <option value="8 PM">8 PM</option>
+                  <option value="9 PM">9 PM</option>
+                  <option value="10 PM">10 PM</option>
+                  <option value="11 PM">11 PM</option>
+                  <option value="12 PM">12 PM</option>
+                </select>
               </div>
             </div>
 
@@ -74,9 +129,9 @@
               <label class="assign-field-label">INST TAG <span class="required">*</span></label>
               <div class="flex items-center gap-8px">
                 <input id="assign-job-tag-input" type="text" placeholder="Search Tag (min 3 chars)..."
-                  class="gnfc-modal-input  uppercase flex-1" style="width: 100%;">
+                  class="gnfc-modal-input uppercase flex-1" />
                 <div class="flex-1">
-                  <select id="assign-job-tag-select" class="gnfc-modal-input" style="width: 100%;">
+                  <select id="assign-job-tag-select" class="gnfc-modal-input">
                     <option value="">-- Select --</option>
                     <option value="NOTAG">NOTAG</option>
                     <option value="BOIL-101">BOIL-101</option>
@@ -88,34 +143,53 @@
 
             <div class="form-field-wrapper col-span-4">
               <label class="assign-field-label">TYPE OF JOB <span class="required">*</span></label>
-              <select class="gnfc-modal-input" style="width: 100%;">
+              <select class="gnfc-modal-input">
                 <option value="">Select Job Type</option>
-                <option>PROCESS REQMT</option>
-                <option>CMS JOB</option>
-                <option>PM JOB</option>
-                <option>BREAKDOWN</option>
-                <option>N.A.</option>
+                <option value="DOCUMENTATION">DOCUMENTATION</option>
+                <option value="HOUSE KEEPING">HOUSE KEEPING</option>
+                <option value="ABNORMALITY">ABNORMALITY</option>
+                <option value="MODIFICATION">MODIFICATION</option>
+                <option value="ISO14000">ISO14000</option>
+                <option value="JOB REVIEW">JOB REVIEW</option>
+                <option value="EMAIL AND LOGBOOK REVIEW">
+                  EMAIL AND LOGBOOK REVIEW
+                </option>
+                <option value="JOB DISTRIBUTION">JOB DISTRIBUTION</option>
+                <option value="CONFIGURATION">CONFIGURATION</option>
+                <option value="MEETING">MEETING</option>
+                <option value="DETAIL ENGINEERING">DETAIL ENGINEERING</option>
+                <option value="VENDOR FOLLOWUP">VENDOR FOLLOWUP</option>
+                <option value="TRAINING">TRAINING</option>
+                <option value="HAZOP">HAZOP</option>
+                <option value="PROCUREMENT">PROCUREMENT</option>
+                <option value="INSPECTION">INSPECTION</option>
+                <option value="FIELD ROUND">FIELD ROUND</option>
+                <option value="CASH PURCHASE">CASH PURCHASE</option>
+                <option value="MAINTENANCE">MAINTENANCE</option>
+                <option value="N.A.">N.A.</option>
               </select>
             </div>
-   <div class="form-field-wrapper col-span-4">
+            <div class="form-field-wrapper col-span-4">
               <label class="assign-field-label">JOB STATUS <span class="required">*</span></label>
-              <select class="gnfc-modal-input" style="width: 100%;">
-                <option>Job Status</option>
-                <option>OPEN</option>
-                <option>DONE</option>
-                <option>OVER</option>
+              <select class="gnfc-modal-input">
+                <option value="">Job Status</option>
+                <option value="OVER">OVER</option>
+                <option value="PEND">PEND</option>
+                <option value="U/O">U/O</option>
+                <option value="U/P">U/P</option>
               </select>
             </div>
 
             <!-- Row 3: Description -->
             <div class="form-field-wrapper col-span-12">
               <label class="assign-field-label">JOB DESCRIPTION <span class="required">*</span></label>
-              <textarea rows="4" class="gnfc-modal-input" style="width: 100%;" placeholder="Detailed description of the job..." style="resize: vertical;"></textarea>
-            </div>         
+              <textarea rows="4" class="gnfc-modal-input" placeholder="Detailed description of the job..."
+                style="resize: vertical"></textarea>
+            </div>
 
             <div class="form-field-wrapper col-span-3">
               <label class="assign-field-label">TECH NAME</label>
-              <select class="gnfc-modal-input" style="width: 100%;">
+              <select class="gnfc-modal-input">
                 <option>NONE</option>
                 <option>Mike T.</option>
                 <option>Alex K.</option>
@@ -124,7 +198,7 @@
 
             <div class="form-field-wrapper col-span-3">
               <label class="assign-field-label">OFFICER'S NAME <span class="required">*</span></label>
-              <select class="gnfc-modal-input" style="width: 100%;">
+              <select class="gnfc-modal-input">
                 <option>ENG_TESTER</option>
                 <option>John D.</option>
                 <option>Sarah M.</option>
@@ -135,72 +209,78 @@
             <div class="form-field-wrapper col-span-4">
               <label class="assign-field-label">EXTRA DUTY HRS</label>
               <div class="flex gap-8px">
-                <select class="gnfc-modal-input flex-1" style="width: 100%;">
-                  <option>HR</option>
-                  <option>01</option>
-                  <option>02</option>
+                <select id="extraDutyHr" class="gnfc-modal-input flex-1">
+                  <option value="">HR</option>
                 </select>
-                <select class="gnfc-modal-input flex-1" style="width: 100%;">
-                  <option>MIN</option>
-                  <option>00</option>
-                  <option>15</option>
-                  <option>30</option>
+                <select id="extraDutyMin" class="gnfc-modal-input flex-1">
+                  <option value="">MIN</option>
                 </select>
               </div>
             </div>
 
             <div class="form-field-wrapper col-span-2 flex items-center justify-start">
               <label class="flex items-center gap-8px cursor-pointer">
-                <input type="checkbox" style="width: 16px; height: 16px; accent-color: var(--danger-color, #ef4444);">
-                <span class="font-14px fw-700" style="color: var(--danger-color, #ef4444);">Emergency Call</span>
+                <input type="checkbox" />
+                <span class="font-16px fw-600">Emergency Call</span>
               </label>
             </div>
 
             <!-- Footer Buttons -->
-            <div class="assign-form-footer col-span-12 pt-12px border-top-dark-border ">
-              <button type="button" class="gnfc-modal-btn gnfc-modal-btn-secondary" onclick="window.history.back();">Cancel</button>
-              <button type="button" class="gnfc-modal-btn gnfc-modal-btn-primary">Save</button>
+            <div class="assign-form-footer col-span-12 pt-12px border-top-dark-border">
+              <button type="button" class="gnfc-modal-btn gnfc-modal-btn-secondary" onclick="window.history.back()">
+                Cancel
+              </button>
+              <button type="button" class="gnfc-modal-btn gnfc-modal-btn-primary">
+                Save
+              </button>
             </div>
-
           </div>
         </div>
-
       </div>
     </div>
   </main>
 
   <script>
-    $(document).ready(function() {
+    $(document).ready(function () {
+      // Populate Extra Duty HR (0-24) and MIN (0-59)
+      for (let h = 0; h <= 24; h++) {
+        $("#extraDutyHr").append(`<option value="${h}">${h}</option>`);
+      }
+      for (let m = 0; m <= 59; m++) {
+        $("#extraDutyMin").append(`<option value="${m}">${m}</option>`);
+      }
+
       // 3 character auto-select mock functionality for INST TAG
-      $('#assign-job-tag-input').on('input', function() {
+      $("#assign-job-tag-input").on("input", function () {
         var val = $(this).val().toUpperCase();
         if (val.length >= 3) {
           // If typed 3 characters, try to auto-select matching option
           var matched = false;
-          $('#assign-job-tag-select option').each(function() {
+          $("#assign-job-tag-select option").each(function () {
             if ($(this).val().indexOf(val) !== -1) {
-              $('#assign-job-tag-select').val($(this).val());
+              $("#assign-job-tag-select").val($(this).val());
               matched = true;
               return false; // break
             }
           });
-          
+
           if (!matched) {
             // Revert to placeholder or empty if no match
-            $('#assign-job-tag-select').val('');
+            $("#assign-job-tag-select").val("");
           }
         }
       });
-      
+
       // Update input when dropdown changes
-      $('#assign-job-tag-select').on('change', function() {
-        if($(this).val() !== '') {
-          $('#assign-job-tag-input').val($(this).val());
+      $("#assign-job-tag-select").on("change", function () {
+        if ($(this).val() !== "") {
+          $("#assign-job-tag-input").val($(this).val());
         } else {
-          $('#assign-job-tag-input').val('');
+          $("#assign-job-tag-input").val("");
         }
       });
     });
   </script>
 </body>
+
 </html>

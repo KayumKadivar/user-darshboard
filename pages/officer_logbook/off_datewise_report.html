@@ -1,0 +1,266 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Date Wise Report | GNFC</title>
+
+  <link rel="stylesheet" href="../../css/phosphor.css">
+  <link rel="stylesheet" href="../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/modal-ui.css">
+  <link rel="stylesheet" href="../../css/pages/officer_logbook.css">
+  <link rel="stylesheet" href="../../css/pages/style.css">
+
+  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/theme-control.js"></script>
+  <script src="../../js/sidebar.js" defer></script>
+  <script src="../../js/header.js" defer></script>
+
+  <script>
+    window.activeSidebar = 'officer_logbook';
+    window.activePage = 'off_datewise_report';
+  </script>
+</head>
+<body class="dashboard-body plant-page">
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper plant-page__main">
+    <div id="header-container" data-title="Date Wise Report"
+      data-breadcrumb="Officer Logbook:off.html,Plant Detail:plant_detail.html,Date Wise Report:active"
+      data-back="plant_detail.html"></div>
+
+    <div class="dashboard-content">
+      <div class="assign-full-container flex flex-col gap-10px mx-auto">
+
+        <!-- Filter Card -->
+        <div class="assign-form-card">
+          <div class="assign-form-header flex justify-between items-center">
+            <div class="flex items-center gap-8px">
+              <i class="ph-duotone ph-funnel color-blue font-16px"></i>
+              <span class="fw-700 color-primary font-14px uppercase">FILTER CRITERIA</span>
+            </div>
+            <div class="fw-700 color-blue font-16px uppercase">
+              PLANT: BOILER
+            </div>
+          </div>
+
+          <div class="form-grid grid-cols-12 p-16px gap-16px">
+            <div class="form-field-wrapper col-span-4">
+              <label class="assign-field-label" for="startDateInput">START DATE</label>
+              <input type="date" id="startDateInput" class="gnfc-modal-input" style="width: 100%;" value="2026-12-01">
+            </div>
+
+            <div class="form-field-wrapper col-span-4">
+              <label class="assign-field-label" for="endDateInput">END DATE</label>
+              <input type="date" id="endDateInput" class="gnfc-modal-input" style="width: 100%;" value="2026-12-31">
+            </div>
+
+            <div class="col-span-4 flex items-center gap-8px" style="flex-wrap: nowrap; align-self: end;">
+              <button type="button" id="btnApplyDateFilter" class="jt-btn-primary">
+                <i class="ph-bold ph-lightning"></i> Apply
+              </button>
+              <button type="button" id="btnResetDateFilter" class="jt-btn-reset">
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Report Table Card -->
+        <section class="plant-table-card">
+          <div class="plant-table-card__header">
+            <div class="plant-table-card__summary">
+              <i class="ph-fill ph-list-dashes" aria-hidden="true"></i>
+              <span class="view-title plant-table-card__title" id="reportRangeTitle">Date wise Log Book Report during 01/12/2026 and 31/12/2026</span>
+            </div>
+            <div class="plant-table-card__actions">
+              <span class="record-count" id="recordCountBadge">4 Records</span>
+            </div>
+          </div>
+
+          <div class="user-table-wrapper">
+            <table class="user-table" style="width: 100%;">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="user-table-center" style="width: 50px;">Sr</th>
+                  <th class="user-table-center" style="width: 80px;">Shift</th>
+                  <th class="user-table-center" style="width: 140px;">Tag No</th>
+                  <th rowspan="2" class="user-table-center" style="width: auto;">Description</th>
+                  <th rowspan="2" class="user-table-center" style="width: 100px;">Name</th>
+                  <th rowspan="2" class="user-table-center" style="width: 70px;">Status</th>
+                  <th rowspan="2" class="user-table-center" style="width: 30%;">Remarks</th>
+                </tr>
+                <tr>
+                  <th class="user-table-center">Time</th>
+                  <th class="user-table-center user-table-border-right">Type Of Job</th>
+                </tr>
+              </thead>
+              <tbody class="plant-table-body" id="datewiseTableBody">
+                <!-- Date 1 -->
+                <tr class="user-table-date" data-date="2026-12-30">
+                  <td colspan="7" >
+                    <i class="ph ph-calendar-blank fw-600" aria-hidden="true"></i>
+                    30/12/2026
+                  </td>
+                </tr>
+                <tr class="user-table-row" data-date="2026-12-30" data-tag="BOIL-101">
+                  <td class="user-table-center user-table-secondary">1</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>A</span>
+                      <span class="color-secondary">08:00 AM</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span class="user-table-blue">BOIL-101</span>
+                      <span class="user-table-secondary">MAINTENANCE</span>
+                    </div>
+                  </td>
+                  <td>Routine checkup and pressure maintenance observed. Boiler is running under normal parameters.</td>
+                  <td class="user-table-center">John D.</td>
+                  <td class="user-table-center">OVER</td>
+                  <td>No abnormal readings.</td>
+                </tr>
+                <tr class="user-table-row" data-date="2026-12-30" data-tag="BOIL-104">
+                  <td class="user-table-center user-table-secondary">2</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>B</span>
+                      <span class="color-secondary">02:00 PM</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span class="user-table-blue">BOIL-104</span>
+                      <span class="user-table-secondary">INSPECTION</span>
+                    </div>
+                  </td>
+                  <td>Feed water control valve stroke checked and calibrated.</td>
+                  <td class="user-table-center">Sarah M.</td>
+                  <td class="user-table-center">OVER</td>
+                  <td>Valve response found OK.</td>
+                </tr>
+
+                <!-- Date 2 -->
+                <tr class="user-table-date" data-date="2026-12-28">
+                  <td colspan="7" >
+                    <i class="ph ph-calendar-blank fw-600" aria-hidden="true"></i>
+                    28/12/2026
+                  </td>
+                </tr>
+                <tr class="user-table-row" data-date="2026-12-28" data-tag="BOIL-108">
+                  <td class="user-table-center user-table-secondary">3</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>G</span>
+                      <span class="color-secondary">10:00 AM</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span class="user-table-blue">BOIL-108</span>
+                      <span class="user-table-secondary">FIELD ROUND</span>
+                    </div>
+                  </td>
+                  <td>Drum level transmitter zero check carried out during plant round.</td>
+                  <td class="user-table-center">John D.</td>
+                  <td class="user-table-center">OVER</td>
+                  <td>Reading matched local gauge.</td>
+                </tr>
+                <tr class="user-table-row" data-date="2026-12-28" data-tag="BOIL-112">
+                  <td class="user-table-center user-table-secondary">4</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>C</span>
+                      <span class="color-secondary">11:00 PM</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span class="user-table-blue">BOIL-112</span>
+                      <span class="user-table-secondary">ABNORMALITY</span>
+                    </div>
+                  </td>
+                  <td>UV flame scanner signal fluctuation observed and terminal tightened.</td>
+                  <td class="user-table-center">Sarah M.</td>
+                  <td class="user-table-center">PEND</td>
+                  <td>Under observation in next shift.</td>
+                </tr>
+
+                <tr id="datewiseEmptyRow" class="hidden">
+                  <td colspan="7" class="user-table-center" style="padding: 24px; color: var(--typo-hint);">
+                    No records found for selected date range.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    $(document).ready(function () {
+      const formatDisplayDate = (iso) => {
+        if (!iso) return '';
+        const parts = iso.split('-');
+        return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : iso;
+      };
+
+      const applyFilter = () => {
+        const startDate = $('#startDateInput').val();
+        const endDate = $('#endDateInput').val();
+
+        if (startDate && endDate) {
+          $('#reportRangeTitle').text(`Date wise Log Book Report during ${formatDisplayDate(startDate)} and ${formatDisplayDate(endDate)}`);
+        } else {
+          $('#reportRangeTitle').text('Date wise Log Book Report');
+        }
+
+        let totalVisible = 0;
+        const visibleDates = new Set();
+
+        $('#datewiseTableBody tr.user-table-row').each(function () {
+          const $row = $(this);
+          const rowDate = $row.data('date') || '';
+
+          let match = true;
+          if (startDate && rowDate < startDate) match = false;
+          if (endDate && rowDate > endDate) match = false;
+
+          if (match) {
+            totalVisible++;
+            visibleDates.add(rowDate);
+            $row.show();
+            $row.find('td:first').text(totalVisible);
+          } else {
+            $row.hide();
+          }
+        });
+
+        $('#datewiseTableBody tr.user-table-date').each(function () {
+          const d = $(this).data('date') || '';
+          $(this).toggle(visibleDates.has(d));
+        });
+
+        $('#recordCountBadge').text(`${totalVisible} Record${totalVisible === 1 ? '' : 's'}`);
+        $('#datewiseEmptyRow').toggleClass('hidden', totalVisible > 0).toggle(totalVisible === 0);
+      };
+
+      $('#btnApplyDateFilter').on('click', applyFilter);
+      $('#btnResetDateFilter').on('click', function () {
+        $('#startDateInput').val('2026-12-01');
+        $('#endDateInput').val('2026-12-31');
+        applyFilter();
+      });
+
+      applyFilter();
+    });
+  </script>
+</body>
+</html>

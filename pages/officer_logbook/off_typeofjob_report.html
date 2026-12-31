@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../../css/utilities.css">
   <link rel="stylesheet" href="../../css/common.css">
   <link rel="stylesheet" href="../../css/modal-ui.css">
+  <link rel="stylesheet" href="../../css/pages/officer_logbook.css">
   <link rel="stylesheet" href="../../css/pages/style.css">
 
   <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
@@ -26,9 +27,9 @@
   <div class="sidebar-container"></div>
 
   <main class="main-wrapper plant-page__main">
-    <div id="header-container" data-title="Type Of Job Report" data-breadcrumb="Officer Logbook:index.html,Plant Detail:plant_detail.html,Type Of Job Report:active" data-back="plant_detail.html"></div>
+    <div id="header-container" data-title="Type Of Job Report" data-breadcrumb="Officer Logbook:off.html,Plant Detail:plant_detail.html,Type Of Job Report:active" data-back="plant_detail.html"></div>
 
-    <div class="assign-content p-24px custom-scroll">
+    <div class="dashboard-content">
       <div class="assign-full-container flex flex-col gap-10px mx-auto">
         
         <!-- Filter Card -->
@@ -43,7 +44,7 @@
             </div>
           </div>
 
-          <div class="form-grid grid-cols-12 p-16px gap-24px">
+          <div class="form-grid grid-cols-12 p-16px gap-16px">
             <div class="form-field-wrapper col-span-4">
               <label class="assign-field-label">START DATE</label>
               <input type="date" class="gnfc-modal-input w-full" value="2026-05-23">
@@ -84,41 +85,133 @@
         </div>
 
         <!-- Report Table Card -->
-        <div class="assign-form-card">
-          <div class="assign-form-header justify-center" style="text-align: center;">
-            <span class="fw-700 color-primary font-16px uppercase" style="color: #000;">Type OF Job Report</span>
+        <section class="plant-table-card">
+          <div class="plant-table-card__header">
+            <div class="plant-table-card__summary">
+              <i class="ph-fill ph-list-dashes" aria-hidden="true"></i>
+              <span class="view-title plant-table-card__title">Type Of Job Report</span>
+            </div>
+            <div class="plant-table-card__actions">
+              <span class="record-count">4 Records</span>
+            </div>
           </div>
 
           <div class="user-table-wrapper">
-            <table class="user-table w-full">
+            <table class="user-table" style="width: 100%;">
               <thead>
                 <!-- Row 1 of Header -->
                 <tr>
-                  <th rowspan="2" class="user-table-center w-50px">Sr</th>
-                  <th class="user-table-center w-80px">Shift</th>
-                  <th class="user-table-center w-120px">TagNo</th>
-                  <th rowspan="2" class="user-table-center">Description</th>
-                  <th class="user-table-center w-100px">Off. Name</th>
-                  <th rowspan="2" class="user-table-center w-80px">Status</th>
-                  <th rowspan="2" class="user-table-center w-150px">Remarks</th>
+                  <th rowspan="2" class="user-table-center" style="width: 50px;">Sr</th>
+                  <th class="user-table-center" style="width: 80px;">Shift</th>
+                  <th class="user-table-center" style="width: 140px;">Tag No</th>
+                  <th rowspan="2" class="user-table-center" style="width: auto;">Description</th>
+                  <th rowspan="2" class="user-table-center" style="width: 100px;">Name</th>
+                  <th rowspan="2" class="user-table-center" style="width: 70px;">Status</th>
+                  <th rowspan="2" class="user-table-center" style="width: 30%;">Remarks</th>
                 </tr>
                 <!-- Row 2 of Header -->
                 <tr>
                   <th class="user-table-center">Time</th>
-                  <th class="user-table-center">TypeOfJob</th>
-                  <th class="user-table-center">Tech</th>
+                  <th class="user-table-center user-table-border-right">Type Of Job</th>
                 </tr>
               </thead>
-              <tbody class="user-table-center">
-                <!-- Example Empty Row -->
-                <tr>
-                  <td colspan="7" class="py-24px color-hint font-14px text-center">No records found for selected type of job.</td>
+              <tbody class="plant-table-body">
+                <!-- Date 1 -->
+                <tr class="user-table-date">
+                  <td colspan="7">
+                    <i class="ph ph-calendar-blank fw-600" aria-hidden="true"></i>
+                    30/12/2026
+                  </td>
+                </tr>
+                <tr class="user-table-row">
+                  <td class="user-table-center user-table-secondary">1</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>A</span>
+                      <span class="color-secondary">08:00 AM</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span class="user-table-blue">BOIL-101</span>
+                      <span class="user-table-secondary">MAINTENANCE</span>
+                    </div>
+                  </td>
+                  <td>Routine checkup and pressure maintenance observed. Boiler is running under normal parameters.</td>
+                  <td class="user-table-center">John D.</td>
+                  <td class="user-table-center">OVER</td>
+                  <td>No abnormal readings.</td>
+                </tr>
+                <tr class="user-table-row">
+                  <td class="user-table-center user-table-secondary">2</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>B</span>
+                      <span class="color-secondary">02:00 PM</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span class="user-table-blue">BOIL-104</span>
+                      <span class="user-table-secondary">INSPECTION</span>
+                    </div>
+                  </td>
+                  <td>Feed water control valve stroke checked and calibrated.</td>
+                  <td class="user-table-center">Sarah M.</td>
+                  <td class="user-table-center">OVER</td>
+                  <td>Valve response found OK.</td>
+                </tr>
+
+                <!-- Date 2 -->
+                <tr class="user-table-date">
+                  <td colspan="7">
+                    <i class="ph ph-calendar-blank fw-600" aria-hidden="true"></i>
+                    28/12/2026
+                  </td>
+                </tr>
+                <tr class="user-table-row">
+                  <td class="user-table-center user-table-secondary">3</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>G</span>
+                      <span class="color-secondary">10:00 AM</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span class="user-table-blue">BOIL-108</span>
+                      <span class="user-table-secondary">FIELD ROUND</span>
+                    </div>
+                  </td>
+                  <td>Drum level transmitter zero check carried out during plant round.</td>
+                  <td class="user-table-center">John D.</td>
+                  <td class="user-table-center">OVER</td>
+                  <td>Reading matched local gauge.</td>
+                </tr>
+                <tr class="user-table-row">
+                  <td class="user-table-center user-table-secondary">4</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>C</span>
+                      <span class="color-secondary">11:00 PM</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span class="user-table-blue">BOIL-112</span>
+                      <span class="user-table-secondary">ABNORMALITY</span>
+                    </div>
+                  </td>
+                  <td>UV flame scanner signal fluctuation observed and terminal tightened.</td>
+                  <td class="user-table-center">Sarah M.</td>
+                  <td class="user-table-center">PEND</td>
+                  <td>Under observation in next shift.</td>
                 </tr>
               </tbody>
             </table>
           </div>
           
-        </div>
+        </section>
 
       </div>
     </div>

@@ -17,7 +17,6 @@ $(function () {
          <div class="admin-sidebar-logo">
            <img src="${basePath}assets/images/gnfc-sidebar-logo-short.png" alt="GNFC Logo" class="sidebar-logo-img">
            <span class="logo-text">GNFC IIMS</span>
-           <i class="ph-bold ph-x sidebar-close-btn cursor-pointer"></i>
         </div>
 
       <nav class="sidebar-nav">
@@ -33,7 +32,7 @@ $(function () {
         </a>
 
         <!-- Logs -->
-        <a href="${basePath}pages/officer_logbook/index.html" class="sidebar-link" data-id="officer_logbook">
+        <a href="${basePath}pages/officer_logbook/off.html" class="sidebar-link" data-id="officer_logbook">
           <i class="ph ph-bold ph-notebook"></i>
           <span class="sidebar-text">Officer Logbook</span>
         </a> 

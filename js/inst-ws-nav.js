@@ -14,6 +14,7 @@ function renderInstWsNav(activePageId) {
 
     // Determine active report label
     const reportsItems = [
+        { id: 'all_report', label: 'All Report' },
         { id: 'remark_reports', label: 'Remark Report' },
         { id: 'jobwise_filter', label: 'Job Wise Filter' },
         { id: 'searchwise_filter', label: 'Search Wise Filter' },
@@ -34,15 +35,16 @@ function renderInstWsNav(activePageId) {
           <div class="plant-nav-separator"></div>
           
           <div class="plant-nav-dropdown-wrap" data-custom-dropdown>
-            <button type="button" class="plant-nav-pill ${isDropdownActive(['job_types', 'instrument_types', 'remark_reports', 'tagwise_filter', 'jobwise_filter', 'searchwise_filter', 'monthly_report', 'datewise_report', 'namewise_report', 'name_date_report'])}" data-toggle="reports-dd">
+            <button type="button" class="plant-nav-pill ${isDropdownActive(['all_report', 'job_types', 'instrument_types', 'remark_reports', 'tagwise_filter', 'jobwise_filter', 'searchwise_filter', 'monthly_report', 'datewise_report', 'namewise_report', 'name_date_report'])}" data-toggle="reports-dd">
               <i class="ph-bold ph-chart-bar filter-icon"></i> ${reportsLabel}
               <i class="ph-bold ph-caret-down dropdown-caret"></i>
             </button>
             <div id="reports-dd" class="pn-dropdown-portal">
               <!--  <a href="${prefixToParent}job_types.html" class="pn-dropdown-item ${isActive('job_types')}"><i class="ph-bold ph-wrench"></i> Type Of Job</a>  -->
                <!-- <a href="${prefixToParent}instrument_types.html" class="pn-dropdown-item ${isActive('instrument_types')}"><i class="ph-bold ph-cpu"></i> Type Of Inst</a> -->
+                <a href="${prefixToInstWs}inst_ws_all_report.html" class="pn-dropdown-item ${isActive('all_report')}"><i class="ph-bold ph-files"></i> All Report</a>
                 <a href="${prefixToInstWs}inst_ws_remarks_report.html" class="pn-dropdown-item ${isActive('remark_reports')}"><i class="ph-bold ph-note"></i> Remark Report</a>
-
+    
                 <a href="${prefixToInstWs}inst_ws_jobwiserfilter.html" class="pn-dropdown-item ${isActive('jobwise_filter')}"><i class="ph-bold ph-magnifying-glass"></i> Job Wise Filter</a>
                 <a href="${prefixToInstWs}inst_ws_searchwise_filter.html" class="pn-dropdown-item ${isActive('searchwise_filter')}"><i class="ph-bold ph-magnifying-glass-plus"></i> Search Wise Filter</a>
                 <a href="${prefixToInstWs}inst_ws_monthly_report.html" class="pn-dropdown-item ${isActive('monthly_report')}"><i class="ph-bold ph-calendar-blank"></i> Monthly Report</a>

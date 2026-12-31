@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Officer's Log Book | GNFC</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="../../css/phosphor.css">
+  <link rel="stylesheet" href="../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/pages/officer_logbook.css">
+  <link rel="stylesheet" href="../../css/pages/style.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+
+  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/theme-control.js"></script>
+  <script src="../../js/sidebar.js" defer></script>
+  <script src="../../js/header.js" defer></script>
+
+  <script>
+    window.activePage = 'officer_logbook';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <div class="sidebar-container"></div>
+
+  <main class="technician-main">
+
+    <div id="header-container" data-title="Officer's Logbook" data-breadcrumb="Dashboard:../../dashboard.html,Officer Logbook:active"
+      data-back="../../dashboard.html">
+    </div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="off-wrapper">
+
+        <!-- Unified Filter & Summary Bar -->
+        <div class="off-topbar animate-fade-in">
+          <div class="off-topbar-left">
+            <div class="off-time-group">
+              <span class="off-time-label">
+                <span class="off-time-icon">
+                  <i class="ph-fill ph-calendar-blank"></i>
+                </span>
+                <span>Time Range</span>
+              </span>
+
+              <div class="off-switcher" role="group" aria-label="Time Range">
+                <button type="button" data-view="today" class="ui-switcher-btn is-active">Today</button>
+                <button type="button" data-view="prev" class="ui-switcher-btn">Prev Day</button>
+                <button type="button" data-view="weekly" class="ui-switcher-btn">Weekly</button>
+              </div>
+            </div>
+
+            <div class="off-divider" aria-hidden="true"></div>
+
+            <div class="off-manager-group">
+              <span class="manager-label">Manager & Above:</span>
+              <select class="manager-select" aria-label="Manager and Above">
+                <option value="">Select Name</option>
+                <option value="1">Manager 1</option>
+                <option value="2">Manager 2</option>
+              </select>
+              <button type="button" class="dt-btn">O.T.</button>
+            </div>
+          </div>
+
+          <div class="off-total-pill">
+            <i class="ph-bold ph-factory"></i>
+            <span>Total Units: <span id="total-count">19</span></span>
+          </div>
+        </div>
+
+        <!-- ENGINEER (Select Plant Unit) Section -->
+        <section class="off-section-card animate-fade-in">
+          <div class="off-section-header">
+            <h3 class="off-section-title">ENGINEER (Select Plant Unit)</h3>
+
+            <div class="off-section-actions">
+              <a href="#" class="off-old-reports-link">Old Reports</a>
+            </div>
+          </div>
+
+          <div id="plant-grid" class="off-plant-grid">
+            <a href="#" class="off-plant-card" data-plant="AA">
+              <div class="off-plant-card-body"><span class="off-plant-card-label">Unit Code</span><span
+                  class="off-plant-card-name">AA</span></div>
+              <i class="ph ph-caret-right off-plant-card-chevron"></i>
+            </a>
+            <a href="#" class="off-plant-card" data-plant="AAQM">
+              <div class="off-plant-card-body"><span class="off-plant-card-label">Unit Code</span><span
+                  class="off-plant-card-name">AAQM</span></div>
+              <i class="ph ph-caret-right off-plant-card-chevron"></i>
+            </a>
+            <a href="#" class="off-plant-card" data-plant="AVM">
+              <div class="off-plant-card-body"><span class="off-plant-card-label">Unit Code</span><span
+                  class="off-plant-card-name">AVM</span></div>
+              <i class="ph ph-caret-right off-plant-card-chevron"></i>
+            </a>
+            <a href="#" class="off-plant-card" data-plant="ANIPF">
+              <div class="off-plant-card-body"><span class="off-plant-card-label">Unit Code</span><span
+                  class="off-plant-card-name">ANIPF</span></div>
+              <i class="ph ph-caret-right off-plant-card-chevron"></i>
+            </a>
+            <a href="#" class="off-plant-card" data-plant="ANITDI">
+              <div class="off-plant-card-body"><span class="off-plant-card-label">Unit Code</span><span
+                  class="off-plant-card-name">ANITDI</span></div>
+              <i class="ph ph-caret-right off-plant-card-chevron"></i>
+            </a>
+            <a href="#" class="off-plant-card" data-plant="ASGP">
+              <div class="off-plant-card-body"><span class="off-plant-card-label">Unit Code</span><span
+                  class="off-plant-card-name">ASGP</span></div>
+              <i class="ph ph-caret-right off-plant-card-chevron"></i>
+            </a>
+            <a href="#" class="off-plant-card" data-plant="BAGG">
+              <div class="off-plant-card-body"><span class="off-plant-card-label">Unit Code</span><span
+                  class="off-plant-card-name">BAGG</span></div>
+              <i class="ph ph-caret-right off-plant-card-chevron"></i>
+            </a>
+            <a href="#" class="off-plant-card" data-plant="BOILER">
+              <div class="off-plant-card-body"><span class="off-plant-card-label">Unit Code</span><span
+                  class="off-plant-card-name">BOILER</span></div>
+              <i class="ph ph-caret-right off-plant-card-chevron"></i>
+            </a>
+            <a href="#" class="off-plant-card" data-plant="CMS">
+              <div class="off-plant-card-body"><span class="off-plant-card-label">Unit Code</span><span
+                  class="off-plant-card-name">CMS</span></div>
+              <i class="ph ph-caret-right off-plant-card-chevron"></i>
+            </a>
+            <a href="#" class="off-plant-card" data-plant="CPSU">
+              <div class="off-plant-card-body"><span class="off-plant-card-label">Unit Code</span><span
+                  class="off-plant-card-name">CPSU</span></div>
+              <i class="ph ph-caret-right off-plant-card-chevron"></i>
+            </a>
+            <a href="#" class="off-plant-card" data-plant="DM">
+              <div class="off-plant-card-body"><span class="off-plant-card-label">Unit Code</span><span
+                  class="off-plant-card-name">DM</span></div>
+              <i class="ph ph-caret-right off-plant-card-chevron"></i>
+            </a>
+            <a href="#" class="off-plant-card" data-plant="FA">
+              <div class="off-plant-card-body"><span class="off-plant-card-label">Unit Code</span><span
+                  class="off-plant-card-name">FA</span></div>
+              <i class="ph ph-caret-right off-plant-card-chevron"></i>
+            </a>
+            <a href="#" class="off-plant-card" data-plant="INSTWS">
+              <div class="off-plant-card-body"><span class="off-plant-card-label">Unit Code</span><span
+                  class="off-plant-card-name">INSTWS</span></div>
+              <i class="ph ph-caret-right off-plant-card-chevron"></i>
+            </a>
+            <a href="#" class="off-plant-card" data-plant="M1">
+              <div class="off-plant-card-body"><span class="off-plant-card-label">Unit Code</span><span
+                  class="off-plant-card-name">M1</span></div>
+              <i class="ph ph-caret-right off-plant-card-chevron"></i>
+            </a>
+            <a href="#" class="off-plant-card" data-plant="M2">
+              <div class="off-plant-card-body"><span class="off-plant-card-label">Unit Code</span><span
+                  class="off-plant-card-name">M2</span></div>
+              <i class="ph ph-caret-right off-plant-card-chevron"></i>
+            </a>
+            <a href="#" class="off-plant-card" data-plant="MINMAX">
+              <div class="off-plant-card-body"><span class="off-plant-card-label">Unit Code</span><span
+                  class="off-plant-card-name">MINMAX</span></div>
+              <i class="ph ph-caret-right off-plant-card-chevron"></i>
+            </a>
+            <a href="#" class="off-plant-card" data-plant="NPP">
+              <div class="off-plant-card-body"><span class="off-plant-card-label">Unit Code</span><span
+                  class="off-plant-card-name">NPP</span></div>
+              <i class="ph ph-caret-right off-plant-card-chevron"></i>
+            </a>
+            <a href="#" class="off-plant-card" data-plant="SPP">
+              <div class="off-plant-card-body"><span class="off-plant-card-label">Unit Code</span><span
+                  class="off-plant-card-name">SPP</span></div>
+              <i class="ph ph-caret-right off-plant-card-chevron"></i>
+            </a>
+            <a href="#" class="off-plant-card" data-plant="UREA">
+              <div class="off-plant-card-body"><span class="off-plant-card-label">Unit Code</span><span
+                  class="off-plant-card-name">UREA</span></div>
+              <i class="ph ph-caret-right off-plant-card-chevron"></i>
+            </a>
+          </div>
+        </section>
+
+        <!-- Shift Logbook Quick Access Section -->
+        <section class="off-section-card animate-fade-in">
+          <div class="off-section-header">
+            <h3 class="off-section-title">Shift Logbook Quick Access</h3>
+
+            <div class="off-section-actions">
+              <button type="button" onclick="window.location.href='old_shift_log.html'"
+                class="off-action-btn off-action-btn--blue">
+                <i class="ph-bold ph-clock-counter-clockwise" aria-hidden="true"></i>
+                <span>Old Shift Log</span>
+              </button>
+              <button type="button" onclick="window.location.href='logbook_login_info.html'"
+                class="off-action-btn off-action-btn--green">
+                <i class="ph-bold ph-user-list" aria-hidden="true"></i>
+                <span>Logbook Login Info</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="off-qa-grid">
+            <button type="button" id="qa-today" class="off-qa-card">
+              <div class="off-qa-icon off-qa-icon--amber">
+                <i class="ph-fill ph-calendar-check"></i>
+              </div>
+              <div class="off-qa-content">
+                <p class="off-qa-label">View Report</p>
+                <h4 class="off-qa-title">Today</h4>
+              </div>
+              <i class="ph-bold ph-arrow-up-right off-qa-arrow"></i>
+            </button>
+
+            <button type="button" id="qa-prev" class="off-qa-card">
+              <div class="off-qa-icon off-qa-icon--teal">
+                <i class="ph-fill ph-clock-counter-clockwise"></i>
+              </div>
+              <div class="off-qa-content">
+                <p class="off-qa-label">View Report</p>
+                <h4 class="off-qa-title">Previous Day</h4>
+              </div>
+              <i class="ph-bold ph-arrow-up-right off-qa-arrow"></i>
+            </button>
+
+            <button type="button" id="qa-weekly" class="off-qa-card">
+              <div class="off-qa-icon off-qa-icon--blue">
+                <i class="ph-fill ph-calendar-plus"></i>
+              </div>
+              <div class="off-qa-content">
+                <p class="off-qa-label">View Report</p>
+                <h4 class="off-qa-title">Weekly</h4>
+              </div>
+              <i class="ph-bold ph-arrow-up-right off-qa-arrow"></i>
+            </button>
+
+            <button type="button" id="qa-monthly" class="off-qa-card">
+              <div class="off-qa-icon off-qa-icon--slate">
+                <i class="ph-fill ph-calendar"></i>
+              </div>
+              <div class="off-qa-content">
+                <p class="off-qa-label">View Report</p>
+                <h4 class="off-qa-title">Monthly</h4>
+              </div>
+              <i class="ph-bold ph-arrow-up-right off-qa-arrow"></i>
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    $(document).ready(function () {
+      const $timeButtons = $(".ui-switcher-btn");
+      let selectedView = localStorage.getItem('officerLogbookSelectedView') || "today";
+
+      function renderPlantCards() {
+        const $cards = $("[data-plant]");
+        $cards.each(function () {
+          const code = $(this).data("plant");
+          $(this).attr("href", `plant_detail.html?plant=${code}&view=${selectedView}`);
+        });
+      }
+
+      function setSelectedView(viewName, persist = true) {
+        selectedView = ["today", "prev", "weekly"].includes(viewName) ? viewName : "today";
+
+        $timeButtons.each(function () {
+          $(this).toggleClass("is-active", $(this).data("view") === selectedView);
+        });
+
+        if (persist) {
+          localStorage.setItem('officerLogbookSelectedView', selectedView);
+        }
+
+        renderPlantCards();
+      }
+
+      $timeButtons.on("click", function () {
+        setSelectedView($(this).data("view"), true);
+      });
+
+      // Shift Logbook Quick Access links
+      $("#qa-today").on("click", () => { window.location.href = "shift_logbook.html?view=today"; });
+      $("#qa-prev").on("click", () => { window.location.href = "shift_logbook.html?view=prev"; });
+      $("#qa-weekly").on("click", () => { window.location.href = "shift_logbook.html?view=weekly"; });
+      $("#qa-monthly").on("click", () => { window.location.href = "shift_logbook.html?view=monthly"; });
+
+      // Initial render
+      setSelectedView(selectedView, false);
+    });
+  </script>
+
+</body>
+
+</html>

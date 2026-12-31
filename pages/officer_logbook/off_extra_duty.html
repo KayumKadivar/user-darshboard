@@ -1,31 +1,39 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Extra Duty Report | GNFC</title>
-  
+  <title>Extra Duty Hours | GNFC</title>
+
   <link rel="stylesheet" href="../../css/phosphor.css">
   <link rel="stylesheet" href="../../css/theme-vars.css">
   <link rel="stylesheet" href="../../css/utilities.css">
   <link rel="stylesheet" href="../../css/common.css">
   <link rel="stylesheet" href="../../css/modal-ui.css">
+  <link rel="stylesheet" href="../../css/pages/officer_logbook.css">
   <link rel="stylesheet" href="../../css/pages/style.css">
 
   <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
   <script src="../../js/theme-control.js"></script>
   <script src="../../js/sidebar.js" defer></script>
   <script src="../../js/header.js" defer></script>
+
+  <script>
+    window.activeSidebar = 'officer_logbook';
+    window.activePage = 'off_extra_duty';
+  </script>
 </head>
 <body class="dashboard-body plant-page">
   <div class="sidebar-container"></div>
 
   <main class="main-wrapper plant-page__main">
-    <div id="header-container" data-title="Extra Duty Report" data-breadcrumb="Officer Logbook:index.html,Extra Duty:active" data-back="plant_detail.html"></div>
+    <div id="header-container" data-title="Extra Duty Hours"
+      data-breadcrumb="Officer Logbook:off.html,Plant Detail:plant_detail.html,Extra Duty Hours:active"
+      data-back="plant_detail.html"></div>
 
-    <div class="assign-content p-24px custom-scroll">
+    <div class="dashboard-content">
       <div class="assign-full-container flex flex-col gap-10px mx-auto">
-        
+
         <!-- Filter Card -->
         <div class="assign-form-card">
           <div class="assign-form-header flex justify-between items-center">
@@ -38,71 +46,178 @@
             </div>
           </div>
 
-          <div class="form-grid grid-cols-12 p-16px gap-24px">
-            <div class="form-field-wrapper col-span-4">
-              <label class="assign-field-label">START DATE (dd/mm/yy)</label>
-              <input type="date" class="gnfc-modal-input w-full" value="2026-05-01">
-            </div>
-            
-            <div class="form-field-wrapper col-span-4">
-              <label class="assign-field-label">END DATE (dd/mm/yy)</label>
-              <input type="date" class="gnfc-modal-input w-full" value="2026-05-31">
+          <div class="form-grid grid-cols-12 p-16px gap-16px">
+            <div class="form-field-wrapper col-span-3">
+              <label class="assign-field-label" for="startDateInput">START DATE</label>
+              <input type="date" id="startDateInput" class="gnfc-modal-input" style="width: 100%;" value="2026-11-01">
             </div>
 
-            <div class="form-field-wrapper col-span-4">
-              <label class="assign-field-label">SELECT NAME :</label>
-              <div class="flex items-center gap-8px">
-                <select class="gnfc-modal-input flex-1">
-                  <option value="ALL">ALL</option>
-                  <option value="ENG_TESTER">ENG_TESTER</option>
-                </select>
-                <button type="button" class="gnfc-modal-btn gnfc-modal-btn-secondary">Monthly Statement</button>
-              </div>
+            <div class="form-field-wrapper col-span-3">
+              <label class="assign-field-label" for="endDateInput">END DATE</label>
+              <input type="date" id="endDateInput" class="gnfc-modal-input" style="width: 100%;" value="2026-12-31">
+            </div>
+
+            <div class="form-field-wrapper col-span-3">
+              <label class="assign-field-label" for="nameFilterSelect">SELECT NAME :</label>
+              <select id="nameFilterSelect" class="gnfc-modal-input" style="width: 100%;">
+                <option value="">ALL</option>
+                <option value="ARP">ARP</option>
+                <option value="BSU">BSU</option>
+                <option value="John D.">John D.</option>
+                <option value="Sarah M.">Sarah M.</option>
+              </select>
+            </div>
+
+            <div class="col-span-3 flex items-center gap-8px" style="flex-wrap: nowrap; align-self: end;">
+              <button type="button" id="btnApplyExtraDuty" class="jt-btn-primary">
+                <i class="ph-bold ph-lightning"></i> Apply
+              </button>
+              <button type="button" id="btnResetExtraDuty" class="jt-btn-reset">
+                Reset
+              </button>
             </div>
           </div>
         </div>
 
         <!-- Report Table Card -->
-        <div class="assign-form-card">
-          <div class="assign-form-header">
-            <i class="ph-duotone ph-table color-blue font-16px"></i>
-            <span class="fw-700 color-primary font-14px uppercase">EXTRA DUTY REPORT</span>
+        <section class="plant-table-card">
+          <div class="plant-table-card__header">
+            <div class="plant-table-card__summary">
+              <i class="ph-fill ph-timer" aria-hidden="true"></i>
+              <span class="view-title plant-table-card__title">Extra Duty Hours</span>
+            </div>
+            <div class="plant-table-card__actions">
+              <span class="record-count" id="recordCountBadge">2 Records</span>
+            </div>
           </div>
 
           <div class="user-table-wrapper">
-            <table class="user-table w-full">
+            <table class="user-table" style="width: 100%;">
               <thead>
-                <!-- Row 1 of Header -->
                 <tr>
-                  <th rowspan="2" class="user-table-center w-100px">Date</th>
-                  <th class="user-table-center w-80px">Shift</th>
-                  <th class="user-table-center w-120px">TagNo</th>
-                  <th rowspan="2" class="user-table-center">Description</th>
-                  <th class="user-table-center w-100px">Off. Name</th>
-                  <th rowspan="2" class="user-table-center w-80px">Status</th>
-                  <th rowspan="2" class="user-table-center w-150px">Remarks</th>
-                  <th rowspan="2" class="user-table-center w-80px">H:M</th>
+                  <th rowspan="2" class="user-table-center" style="width: 100px;">Date</th>
+                  <th class="user-table-center" style="width: 80px;">Shift</th>
+                  <th class="user-table-center" style="width: 140px;">Tag No</th>
+                  <th rowspan="2" class="user-table-center" style="width: auto;">Description</th>
+                  <th class="user-table-center" style="width: 100px;">Off. Name</th>
+                  <th rowspan="2" class="user-table-center" style="width: 70px;">Status</th>
+                  <th rowspan="2" class="user-table-center" style="width: 30%;">Remarks</th>
+                  <th rowspan="2" class="user-table-center" style="width: 70px;">H:M</th>
                 </tr>
-                <!-- Row 2 of Header -->
                 <tr>
                   <th class="user-table-center">Time</th>
-                  <th class="user-table-center">TypeOfJob</th>
-                  <th class="user-table-center">Tech</th>
+                  <th class="user-table-center">Type Of Job</th>
+                  <th class="user-table-center user-table-border-right">Tech</th>
                 </tr>
               </thead>
-              <tbody class="user-table-center">
-                <!-- Example Empty Row -->
-                <tr>
-                  <td colspan="8" class="py-24px color-hint font-14px text-center">No extra duty records found.</td>
+              <tbody class="plant-table-body" id="extraDutyTableBody">
+                <tr class="user-table-row" data-date="2026-11-28" data-name="ARP">
+                  <td class="user-table-center">28/11/2026</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>C</span>
+                      <span class="color-secondary">11:00 PM</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span class="user-table-blue">BOIL-102</span>
+                      <span class="user-table-secondary">ABNORMALITY</span>
+                    </div>
+                  </td>
+                  <td>Emergency drum level transmitter calibration attended after shift hours.</td>
+                  <td>
+                    <div class="user-table-cell-stack user-table-center">
+                      <span>ARP</span>
+                      <span class="user-table-secondary">MSA</span>
+                    </div>
+                  </td>
+                  <td class="user-table-center">OVER</td>
+                  <td>Checked and normalized.</td>
+                  <td class="user-table-center">02:30</td>
+                </tr>
+
+                <tr class="user-table-row" data-date="2026-11-22" data-name="BSU">
+                  <td class="user-table-center">22/11/2026</td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span>B</span>
+                      <span class="color-secondary">06:30 PM</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="user-table-cell-stack">
+                      <span class="user-table-blue">BOIL-109</span>
+                      <span class="user-table-secondary">MAINTENANCE</span>
+                    </div>
+                  </td>
+                  <td>Control valve actuator diaphragm replaced and stroke tested.</td>
+                  <td>
+                    <div class="user-table-cell-stack user-table-center">
+                      <span>BSU</span>
+                      <span class="user-table-secondary">Mike T.</span>
+                    </div>
+                  </td>
+                  <td class="user-table-center">OVER</td>
+                  <td>Valve stroke tested OK.</td>
+                  <td class="user-table-center">03:00</td>
+                </tr>
+
+                <tr id="extraDutyEmptyRow" class="hidden">
+                  <td colspan="8" class="user-table-center" style="padding: 24px; color: var(--typo-hint);">
+                    No extra duty records found.
+                  </td>
                 </tr>
               </tbody>
             </table>
           </div>
-          
-        </div>
+        </section>
 
       </div>
     </div>
   </main>
+
+  <script>
+    $(document).ready(function () {
+      const applyFilter = () => {
+        const startDate = $('#startDateInput').val();
+        const endDate = $('#endDateInput').val();
+        const selectedName = $('#nameFilterSelect').val().trim().toUpperCase();
+
+        let visibleCount = 0;
+
+        $('#extraDutyTableBody tr.user-table-row').each(function () {
+          const $row = $(this);
+          const rowDate = $row.data('date') || '';
+          const rowName = String($row.data('name') || '').toUpperCase();
+
+          let match = true;
+          if (startDate && rowDate < startDate) match = false;
+          if (endDate && rowDate > endDate) match = false;
+          if (selectedName && rowName !== selectedName) match = false;
+
+          if (match) {
+            visibleCount++;
+            $row.show();
+          } else {
+            $row.hide();
+          }
+        });
+
+        $('#recordCountBadge').text(`${visibleCount} Record${visibleCount === 1 ? '' : 's'}`);
+        $('#extraDutyEmptyRow').toggleClass('hidden', visibleCount > 0).toggle(visibleCount === 0);
+      };
+
+      $('#btnApplyExtraDuty').on('click', applyFilter);
+      $('#btnResetExtraDuty').on('click', function () {
+        $('#startDateInput').val('2026-11-01');
+        $('#endDateInput').val('2026-12-31');
+        $('#nameFilterSelect').val('');
+        applyFilter();
+      });
+
+      applyFilter();
+    });
+  </script>
 </body>
 </html>
