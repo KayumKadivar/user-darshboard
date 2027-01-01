@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="utility.css">
 
   <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/vendor/sweetalert2.all.min.js"></script>
   <script src="../../js/theme-control.js"></script>
   <script src="../../js/sidebar.js" defer></script>
   <script src="../../js/header.js" defer></script>
@@ -30,7 +31,7 @@
 
   <main class="main-wrapper">
     <!-- Header Placeholder -->
-    <div id="header-container" data-title="Posting Area" data-back="utility.html"></div>
+    <div id="header-container" data-title="Posting Area" data-breadcrumb="Utility:utility.html,Posting Area:active" data-back="utility.html"></div>
 
     <div class="dashboard-content dashboard-scroll">
       <div class="utility-page-content">
@@ -51,47 +52,47 @@
           <table class="user-table">
             <thead>
               <tr>
-                <th>Sr</th>
-                <th>Description</th>
-                <th>By</th>
-                <th>Feedback</th>
+                <th style="width: 55px;">Sr</th>
+                <th style="width: auto;">Description</th>
+                <th style="width: 110px;">By</th>
+                <th style="width: 115px;">Date</th>
+                <th style="width: 160px;">Feedback</th>
               </tr>
             </thead>
             <tbody id="posting-table-body">
               <tr>
                 <td>1</td>
-                <td>Please Add Test</td>
-                <td>PMP<br><span class="utility-subtext" >10/03/2015</span></td>
-                <td></td>
+                <td>Sample suggestion: Add export to PDF option in logbook reports.</td>
+                <td>USER_A</td>
+                <td>10/03/2026</td>
+                <td>Reviewed</td>
               </tr>
               <tr>
                 <td>2</td>
-                <td>When adding tag to history keep eng. name as original at job entry time or provide facility to change name.</td>
-                <td>DVP<br><span class="utility-subtext" >01/01/2015</span></td>
-                <td></td>
+                <td>Sample suggestion: Keep original engineer name when adding tag to history.</td>
+                <td>USER_B</td>
+                <td>15/04/2026</td>
+                <td>In Progress</td>
               </tr>
               <tr>
                 <td>3</td>
-                <td>Pl. increase present file upload size from 10MB.</td>
-                <td>DVP<br><span class="utility-subtext" >01/01/2015</span></td>
+                <td>Sample idea: Increase file upload size limit in document explorer.</td>
+                <td>USER_C</td>
+                <td>22/05/2026</td>
                 <td></td>
               </tr>
               <tr>
                 <td>4</td>
-                <td>While splitting BOM, currently we have to remove/cut/copy items one by one. There should be facility for remove/cut particular item directly by selecting it.</td>
-                <td>SAV<br><span class="utility-subtext" >17/01/2014</span></td>
+                <td>Sample view: Provide quick selection when splitting BOM items.</td>
+                <td>USER_A</td>
+                <td>08/07/2026</td>
                 <td></td>
               </tr>
               <tr>
                 <td>5</td>
-                <td>INDENT REQUESTED BY - (I),(II)---H(1)---(HL) IT IS COMING IIMS SOFT COPY IT IS REQUIRED TO COME IN PRINT HARD COPY ALSO.</td>
-                <td>JBM<br><span class="utility-subtext" >06/01/2014</span></td>
-                <td></td>
-              </tr>
-              <tr>
-                <td>6</td>
-                <td>NOT ABLE TO WRITE PREVIOUS DAY LOG BOOK</td>
-                <td>K.H.Gajera<br><span class="utility-subtext" >22/05/2013</span></td>
+                <td>Sample request: Support print-friendly hard copy layout for indent slips.</td>
+                <td>USER_D</td>
+                <td>19/09/2026</td>
                 <td></td>
               </tr>
             </tbody>
@@ -156,11 +157,19 @@
         tr.innerHTML =
           '<td>' + sr + '</td>' +
           '<td>' + desc + '</td>' +
-          '<td>ENG_TESTER<br><span class="utility-subtext" >17/12/2026</span></td>' +
+          '<td>USER_A</td>' +
+          '<td>17/12/2026</td>' +
           '<td></td>';
         tbody.appendChild(tr);
         closeModal();
         form.reset();
+        Swal.fire({
+          icon: 'success',
+          title: 'Saved!',
+          text: 'Posting area record has been saved.',
+          timer: 1500,
+          showConfirmButton: false
+        });
       });
     })();
   </script>

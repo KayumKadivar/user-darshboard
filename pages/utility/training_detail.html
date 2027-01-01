@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="utility.css">
 
   <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/vendor/sweetalert2.all.min.js"></script>
   <script src="../../js/theme-control.js"></script>
   <script src="../../js/sidebar.js" defer></script>
   <script src="../../js/header.js" defer></script>
@@ -30,7 +31,7 @@
 
   <main class="main-wrapper">
     <!-- Header Placeholder -->
-    <div id="header-container" data-title="Training Detail" data-back="utility.html"></div>
+    <div id="header-container" data-title="Training Detail" data-breadcrumb="Utility:utility.html,Training Detail:active" data-back="utility.html"></div>
 
     <div class="dashboard-content dashboard-scroll">
       <div class="utility-page-content">
@@ -88,20 +89,78 @@
           <table class="user-table">
             <thead>
               <tr>
-                <th>Sr</th>
-                <th>Name</th>
-                <th>Designation</th>
-                <th>ECNO</th>
-                <th>Mode / Type of Training</th>
-                <th>Subject</th>
-                <th>Duration</th>
-                <th>Place</th>
-                <th>By</th>
+                <th style="width: 50px;">Sr</th>
+                <th style="width: 150px;">Name</th>
+                <th style="width: 120px;">Designation</th>
+                <th style="width: 75px;">ECNO</th>
+                <th style="width: 135px;">Mode of Training</th>
+                <th style="width: 145px;">Type of Training</th>
+                <th style="width: auto;">Subject</th>
+                <th style="width: 125px;">Duration</th>
+                <th style="width: 110px;">Place</th>
+                <th style="width: 80px;">By</th>
               </tr>
             </thead>
             <tbody id="training-table-body">
               <tr>
-                <td class="utility-empty-cell--danger" colspan="9" >NO RECORD FOUND</td>
+                <td>1</td>
+                <td>Sample Employee 1</td>
+                <td>Sr. Tech. (I)</td>
+                <td>183</td>
+                <td>INHOUSE</td>
+                <td>HRD</td>
+                <td>Personal Growth &amp; Communication Skills</td>
+                <td>27-29/07/2025</td>
+                <td>Bharuch</td>
+                <td>USER_A</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Sample Employee 1</td>
+                <td>Sr. Tech. (I)</td>
+                <td>183</td>
+                <td>INHOUSE</td>
+                <td>TECHNICAL</td>
+                <td>Instrument Maintenance Practices</td>
+                <td>16/02/2025</td>
+                <td>Bharuch</td>
+                <td>USER_A</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Sample Employee 2</td>
+                <td>Tech. (I)</td>
+                <td>245</td>
+                <td>INHOUSE</td>
+                <td>FIRE AND SAFETY</td>
+                <td>Fire &amp; Safety Training</td>
+                <td>10/05/2025</td>
+                <td>Bharuch</td>
+                <td>USER_B</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Sample Employee 3</td>
+                <td>Eng. (I)</td>
+                <td>312</td>
+                <td>OUTSIDE</td>
+                <td>TECHNICAL</td>
+                <td>Industrial Process Control Seminar</td>
+                <td>18-20/08/2025</td>
+                <td>Mumbai</td>
+                <td>USER_A</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>Sample Employee 4</td>
+                <td>Sr. Eng. (I)</td>
+                <td>408</td>
+                <td>OUTSIDE</td>
+                <td>SAP</td>
+                <td>SAP Plant Maintenance Workshop</td>
+                <td>04-06/11/2025</td>
+                <td>Vadodara</td>
+                <td>USER_B</td>
               </tr>
             </tbody>
           </table>
@@ -129,15 +188,15 @@
           <div class="utility-grid-2" >
             <div>
               <label class="gnfc-modal-label utility-no-transform" for="tr-name">Name</label>
-              <input type="text" id="tr-name" class="gnfc-modal-input" required>
+              <input type="text" id="tr-name" class="gnfc-modal-input">
             </div>
             <div>
               <label class="gnfc-modal-label utility-no-transform" for="tr-ecno">EcNo</label>
-              <input type="text" id="tr-ecno" class="gnfc-modal-input" value="3101671" required>
+              <input type="text" id="tr-ecno" class="gnfc-modal-input" value="3101671">
             </div>
             <div>
               <label class="gnfc-modal-label utility-no-transform" for="tr-designation">Designation</label>
-              <input type="text" id="tr-designation" class="gnfc-modal-input" required>
+              <input type="text" id="tr-designation" class="gnfc-modal-input">
             </div>
           </div>
 
@@ -189,47 +248,6 @@
 
   <script>
     (function () {
-      const records = [];
-      const tbody = document.getElementById('training-table-body');
-      const filterType = document.getElementById('filter-training-type');
-      const filterEcno = document.getElementById('filter-ecno');
-      const filterName = document.getElementById('filter-name');
-
-      function renderTable() {
-        const typeVal = filterType.value;
-        const ecnoRaw = filterEcno.value.trim();
-        const ecnoVal = /^\d+$/.test(ecnoRaw) ? ecnoRaw : '';
-        const nameVal = filterName.value.trim().toLowerCase();
-
-        const filtered = records.filter(r => {
-          if (typeVal !== 'ALL' && r.type !== typeVal) return false;
-          if (ecnoVal && !r.ecno.includes(ecnoVal)) return false;
-          if (nameVal && !r.name.toLowerCase().includes(nameVal)) return false;
-          return true;
-        });
-
-        if (filtered.length === 0) {
-          tbody.innerHTML = '<tr><td class="utility-empty-cell--danger" colspan="9" >NO RECORD FOUND</td></tr>';
-          return;
-        }
-
-        tbody.innerHTML = filtered.map((r, idx) =>
-          '<tr>' +
-          '<td>' + (idx + 1) + '</td>' +
-          '<td>' + r.name + '</td>' +
-          '<td>' + r.designation + '</td>' +
-          '<td>' + r.ecno + '</td>' +
-          '<td>' + r.mode + ' / ' + r.type + '</td>' +
-          '<td>' + r.subject + '</td>' +
-          '<td>' + r.duration + '</td>' +
-          '<td>' + r.place + '</td>' +
-          '<td>ENG_TESTER</td>' +
-          '</tr>'
-        ).join('');
-      }
-
-      document.getElementById('btn-training-go').addEventListener('click', renderTable);
-
       const modal = document.getElementById('add-training-modal');
       const openBtn = document.getElementById('btn-add-training');
       const closeBtn = document.getElementById('close-training-modal');
@@ -248,20 +266,16 @@
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        records.push({
-          name: document.getElementById('tr-name').value.trim(),
-          ecno: document.getElementById('tr-ecno').value.trim(),
-          designation: document.getElementById('tr-designation').value.trim(),
-          mode: document.getElementById('tr-mode').value,
-          place: document.getElementById('tr-place').value.trim(),
-          type: document.getElementById('tr-type').value,
-          duration: document.getElementById('tr-duration').value.trim(),
-          subject: document.getElementById('tr-subject').value.trim()
-        });
-        renderTable();
         closeModal();
         form.reset();
         document.getElementById('tr-ecno').value = '3101671';
+        Swal.fire({
+          icon: 'success',
+          title: 'Saved!',
+          text: 'Training detail has been saved.',
+          timer: 1500,
+          showConfirmButton: false
+        });
       });
     })();
   </script>

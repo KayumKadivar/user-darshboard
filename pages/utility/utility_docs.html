@@ -10,10 +10,12 @@
   <link rel="stylesheet" href="../../css/theme-vars.css">
   <link rel="stylesheet" href="../../css/utilities.css">
   <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/modal-ui.css">
   <link rel="stylesheet" href="../../css/pages/style.css">
   <link rel="stylesheet" href="utility.css">
 
   <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/vendor/sweetalert2.all.min.js"></script>
   <script src="../../js/theme-control.js"></script>
   <script src="../../js/sidebar.js" defer></script>
   <script src="../../js/header.js" defer></script>
@@ -29,25 +31,25 @@
 
   <main class="main-wrapper">
     <!-- Header Placeholder -->
-    <div id="header-container" data-title="Utility Documents" data-back="utility.html"></div>
+    <div id="header-container" data-title="Utility Documents" data-breadcrumb="Utility:utility.html,Utility Documents:active" data-back="utility.html"></div>
 
     <div class="dashboard-content dashboard-scroll">
       <div class="utility-page-content">
 
         <!-- Document Browser Header -->
-        <div class="utility-page-header" >
-          <div>
-            <h1 class="utility-page-title utility-page-title--strong" >
-              Utility Documents
-            </h1>
-            <p class="utility-page-subtitle utility-page-subtitle--blue" id="doc-path-label">
-              UTILITY / HUMAN RESOURCES / GROUP WISE POSTING
-            </p>
+        <div class="utility-explorer-strip">
+          <div class="utility-explorer-top">
+            <div class="utility-explorer-title-wrap">
+              <i class="ph-fill ph-folder utility-explorer-icon"></i>
+              <h1 class="utility-explorer-title">Utility Documents</h1>
+            </div>
+            <div class="utility-explorer-path" id="doc-path-label">UTILITY/SAMPLE FOLDER/DOCUMENTS/</div>
           </div>
-          <div class="utility-flex-row utility-flex-row--gap-16 utility-text-md">
-            <span>Total : <strong class="utility-text-strong" >6 (385 kb)</strong></span>
-            <span>Folders : <strong class="utility-text-strong" >0 (0kb)</strong></span>
-            <span>Files : <strong class="utility-text-strong" >6 (385kb)</strong></span>
+
+          <div class="utility-explorer-stats">
+            <span><strong>Total Content:</strong> <span id="stat-total-cnt">2</span> (<span id="stat-total-kb">106</span> kb)</span>
+            <span><strong>Folders:</strong> <span id="stat-folder-cnt">0</span> (<span id="stat-folder-kb">0</span> kb)</span>
+            <span><strong>Files:</strong> <span id="stat-file-cnt">2</span> (<span id="stat-file-kb">106</span> kb)</span>
           </div>
         </div>
 
@@ -62,15 +64,39 @@
               <i class="ph-bold ph-arrow-u-up-left"></i>
               <span>Back</span>
             </button>
-            <button type="button" id="btn-doc-search" class="utility-quick-btn" title="Search File">
+            <a href="utility_docs_search.html" class="utility-quick-btn utility-quick-btn--primary" title="Search File">
               <i class="ph-bold ph-magnifying-glass"></i>
               <span>Search</span>
+            </a>
+            <a href="utility_docs_repair.html" class="utility-quick-btn" title="Repair documents names for invalid characters">
+              <i class="ph-bold ph-wrench"></i>
+              <span>Repair</span>
+            </a>
+            <a href="utility_docs_sent.html" class="utility-quick-btn" title="Sent Items (Mail)">
+              <i class="ph-bold ph-envelope-simple"></i>
+              <span>Sent Items (Mail)</span>
+            </a>
+            <button type="button" id="btn-move-buffer" class="utility-quick-btn" title="Move From Buffer">
+              <i class="ph-bold ph-tray"></i>
+              <span>Move From Buffer</span>
+            </button>
+            <button type="button" id="btn-paste-cut" class="utility-quick-btn utility-quick-btn--primary utility-hidden" title="Paste Cut Item">
+              <i class="ph-bold ph-clipboard"></i>
+              <span>Paste</span>
+            </button>
+            <button type="button" id="btn-save-files-server" class="utility-quick-btn utility-quick-btn--primary" title="Save File(s) To Server">
+              <i class="ph-bold ph-upload-simple"></i>
+              <span>Upload</span>
+            </button>
+            <button type="button" id="btn-new-folder" class="utility-quick-btn" title="Create New Folder">
+              <i class="ph-bold ph-folder-plus"></i>
+              <span>New Folder</span>
             </button>
           </div>
-          <button type="button" id="btn-doc-deleted" class="utility-quick-btn utility-quick-btn--danger" title="Deleted Documents">
+          <a href="utility_docs_deleted.html" class="utility-quick-btn utility-quick-btn--danger" title="Deleted Documents">
             <i class="ph-bold ph-trash"></i>
             <span>Deleted Documents</span>
-          </button>
+          </a>
         </div>
 
         <!-- Documents Table -->
@@ -78,288 +104,763 @@
           <table class="user-table" id="docs-main-table">
             <thead>
               <tr>
-                <th class="sortable-th utility-sortable" data-col="0" data-type="text" >Name <i class="ph ph-caret-up-down sort-icon"></i></th>
-                <th class="sortable-th utility-sortable" data-col="1" data-type="text" >Type <i class="ph ph-caret-up-down sort-icon"></i></th>
-                <th class="sortable-th utility-sortable" data-col="2" data-type="size" >Size <i class="ph ph-caret-up-down sort-icon"></i></th>
-                <th class="sortable-th utility-sortable" data-col="3" data-type="date" >Last Modified <i class="ph ph-caret-up-down sort-icon"></i></th>
+                <th class="user-table-center" style="width: 42px;">
+                  <a href="doc_log.html" class="utility-log-icon-link" title="Documentation Log">
+                    <i class="ph-bold ph-clipboard-text"></i>
+                  </a>
+                </th>
+                <th class="sortable-th utility-sortable" data-col="1" data-type="text" style="width: auto;">Name <i class="ph ph-caret-up-down sort-icon"></i></th>
+                <th class="sortable-th utility-sortable" data-col="2" data-type="text" style="width: 28%;">Type <i class="ph ph-caret-up-down sort-icon"></i></th>
+                <th class="sortable-th utility-sortable" data-col="3" data-type="size" style="width: 110px;">Size <i class="ph ph-caret-up-down sort-icon"></i></th>
+                <th class="sortable-th utility-sortable" data-col="4" data-type="date" style="width: 180px;">Last Modified <i class="ph ph-caret-up-down sort-icon"></i></th>
+                <th style="width: 170px;">Actions</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <a class="utility-doc-link" href="#doc" >
-                    <i class="ph-bold ph-file-text"></i>
-                    <span>employees personal details.123</span>
-                  </a>
-                </td>
-                <td>123 File</td>
-                <td>69kb</td>
-                <td>25/05/2009 ASM</td>
-              </tr>
-              <tr>
-                <td>
-                  <a class="utility-doc-link" href="#doc" >
-                    <i class="ph-bold ph-file-xls utility-text-green" ></i>
-                    <span>inst.officers foreign trg..xls</span>
-                  </a>
-                </td>
-                <td>Microsoft Excel Worksheet</td>
-                <td>37kb</td>
-                <td>25/11/2010 TMV</td>
-              </tr>
-              <tr>
-                <td>
-                  <a class="utility-doc-link" href="#doc" >
-                    <i class="ph-bold ph-file-xls utility-text-green" ></i>
-                    <span>inst.officers in-house trg..xls</span>
-                  </a>
-                </td>
-                <td>Microsoft Excel Worksheet</td>
-                <td>110kb</td>
-                <td>25/11/2010 TMV</td>
-              </tr>
-              <tr>
-                <td>
-                  <a class="utility-doc-link" href="#doc" >
-                    <i class="ph-bold ph-file-xls utility-text-green" ></i>
-                    <span>inst.officers outside trg..xls</span>
-                  </a>
-                </td>
-                <td>Microsoft Excel Worksheet</td>
-                <td>63kb</td>
-                <td>25/11/2010 TMV</td>
-              </tr>
-              <tr>
-                <td>
-                  <a class="utility-doc-link" href="#doc" >
-                    <i class="ph-bold ph-file-xls utility-text-green" ></i>
-                    <span>inst.staff in-house trg.xls</span>
-                  </a>
-                </td>
-                <td>Microsoft Excel Worksheet</td>
-                <td>66kb</td>
-                <td>25/11/2010 TMV</td>
-              </tr>
-              <tr>
-                <td>
-                  <a class="utility-doc-link" href="#doc" >
-                    <i class="ph-bold ph-file-xls utility-text-green" ></i>
-                    <span>inst.staff outside trg.xls</span>
-                  </a>
-                </td>
-                <td>Microsoft Excel Worksheet</td>
-                <td>40kb</td>
-                <td>25/11/2010 TMV</td>
-              </tr>
-            </tbody>
+            <tbody id="docs-tbody"></tbody>
           </table>
-        </div>
-
-        <!-- Search File View -->
-        <div class="utility-view-hidden" id="view-docs-search" >
-          <div class="utility-section-header" >
-            <h2 class="utility-section-title" >Search File</h2>
-            <button type="button" class="utility-quick-btn btn-return-docs">Back</button>
-          </div>
-          <div class="utility-flex-row" >
-            <input class="utility-input utility-input--search" type="text" id="doc-search-input" placeholder="Search document or folder..." >
-            <button type="button" id="doc-search-go" class="utility-quick-btn">Go</button>
-            <label class="utility-check-label" >
-              <input type="checkbox" id="doc-search-folder-only">
-              <span>For folder names only</span>
-            </label>
-          </div>
-          <div class="utility-table-scroll" >
-            <table class="user-table">
-              <thead>
-                <tr>
-                  <th>Document</th>
-                  <th>Location</th>
-                  <th>Date</th>
-                  <th>Time</th>
-                  <th>By</th>
-                </tr>
-              </thead>
-              <tbody id="doc-search-results">
-                <tr>
-                  <td class="utility-empty-cell" colspan="5" >Enter a keyword and click Go to search.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Deleted Documents View -->
-        <div class="utility-view-hidden" id="view-docs-deleted" >
-          <div class="utility-section-header" >
-            <h2 class="utility-section-title utility-section-title--red" >Deleted Documents !!!</h2>
-            <button type="button" class="utility-quick-btn btn-return-docs">Back</button>
-          </div>
-          <div class="utility-table-scroll" >
-            <table class="user-table">
-              <thead>
-                <tr>
-                  <th>Document</th>
-                  <th>Location</th>
-                  <th>Date</th>
-                  <th>Time</th>
-                  <th>By</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><a class="utility-link" href="#doc" >scrap disposal form.lwp</a></td>
-                  <td>/UTILITY/ENGINEERING TOOLS/COMMUNICATION FORMATS/</td>
-                  <td>29/04/2016</td>
-                  <td>11:25:09</td>
-                  <td>KJB</td>
-                  <td><span class="utility-text-red utility-icon-action" >✕</span> &nbsp; <span class="utility-text-green utility-icon-action" >↩</span></td>
-                </tr>
-                <tr>
-                  <td><a class="utility-link" href="#doc" >payment format.lwp</a></td>
-                  <td>/UTILITY/ENGINEERING TOOLS/COMMUNICATION FORMATS/</td>
-                  <td>29/04/2016</td>
-                  <td>11:25:51</td>
-                  <td>KJB</td>
-                  <td><span class="utility-text-red utility-icon-action" >✕</span> &nbsp; <span class="utility-text-green utility-icon-action" >↩</span></td>
-                </tr>
-                <tr>
-                  <td><a class="utility-link" href="#doc" >mr oct 15.doc</a></td>
-                  <td>/UTILITY/REPORTS/MONTHLY/2015/</td>
-                  <td>07/11/2015</td>
-                  <td>8:42:29</td>
-                  <td>ASM</td>
-                  <td><span class="utility-text-red utility-icon-action" >✕</span> &nbsp; <span class="utility-text-green utility-icon-action" >↩</span></td>
-                </tr>
-                <tr>
-                  <td><a class="utility-link" href="#doc" >3 mr mar_16.doc</a></td>
-                  <td>/UTILITY/REPORTS/MONTHLY/2016/</td>
-                  <td>02/04/2016</td>
-                  <td>15:03:03</td>
-                  <td>ASM</td>
-                  <td><span class="utility-text-red utility-icon-action" >✕</span> &nbsp; <span class="utility-text-green utility-icon-action" >↩</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
         </div>
 
       </div>
     </div>
   </main>
 
+  <!-- Move From Buffer Modal -->
+  <div id="modal-move-from-buffer" class="gnfc-modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="gnfc-modal-shell gnfc-modal-shell--medium">
+      <div class="gnfc-modal-header">
+        <h3 class="gnfc-modal-title">Move From Buffer</h3>
+        <button type="button" class="gnfc-modal-close" data-close-buffer="modal-move-from-buffer">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+      <div class="gnfc-modal-body utility-modal-body--flush p-16px">
+        <div class="utility-table-scroll">
+          <table class="user-table" id="buffer-table">
+            <thead>
+              <tr>
+                <th style="width: auto;">Item Name</th>
+                <th style="width: 100px; text-align: center;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="buffer-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button type="button" class="gnfc-modal-btn gnfc-modal-btn-secondary" data-close-buffer="modal-move-from-buffer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Move Confirmation Modal (2nd Step) -->
+  <div id="modal-move-buffer-confirm" class="gnfc-modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="gnfc-modal-shell gnfc-modal-shell--medium">
+      <div class="gnfc-modal-header">
+        <h3 class="gnfc-modal-title">Move From Buffer</h3>
+        <button type="button" class="gnfc-modal-close" data-close-buffer="modal-move-buffer-confirm">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+      <div class="gnfc-modal-body">
+        <div class="utility-move-stack">
+          <div class="utility-move-flow">
+            <div class="utility-move-box">
+              <i class="ph-fill ph-folder utility-explorer-icon"></i>
+              <div class="utility-move-box-info">
+                <span class="utility-move-box-label">Item to Move</span>
+                <span id="confirm-selected-folder" class="utility-move-box-value">ADMIN</span>
+              </div>
+              <span class="utility-move-badge">FOLDER</span>
+            </div>
+
+            <div class="utility-move-arrow">
+              <i class="ph-bold ph-arrow-down"></i>
+            </div>
+
+            <div class="utility-move-box">
+              <i class="ph-bold ph-hard-drives utility-text-blue utility-explorer-icon"></i>
+              <div class="utility-move-box-info">
+                <span class="utility-move-box-label">Destination</span>
+                <span id="confirm-server-location" class="utility-move-box-value utility-move-box-value--blue">UTILITY/SAMPLE FOLDER/DOCUMENTS/</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="utility-move-warning">
+            <i class="ph-bold ph-warning"></i>
+            <span>Ensure the item is not open in the FTP page before proceeding. The move may fail if the item is currently in use.</span>
+          </div>
+        </div>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button type="button" id="btn-back-to-buffer" class="gnfc-modal-btn gnfc-modal-btn-secondary">
+          <i class="ph-bold ph-arrow-left"></i> Back
+        </button>
+        <button type="button" class="gnfc-modal-btn gnfc-modal-btn-secondary" data-close-buffer="modal-move-buffer-confirm">Cancel</button>
+        <button type="button" id="btn-confirm-move-final" class="gnfc-modal-btn gnfc-modal-btn-primary">
+          <i class="ph-bold ph-arrows-left-right"></i> Confirm Move
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save File(s) To Server Modal -->
+  <div id="modal-save-files-server" class="gnfc-modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="gnfc-modal-shell gnfc-modal-shell--medium">
+      <div class="gnfc-modal-header">
+        <h3 class="gnfc-modal-title">Save File(s) To Server</h3>
+        <button type="button" class="gnfc-modal-close" id="btn-close-upload-x">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+      <div class="gnfc-modal-body">
+        <div class="utility-move-stack">
+          <div class="utility-upload-dest">
+            FILE(S) WILL BE SAVED TO : <span id="upload-dest-path">UTILITY/SAMPLE FOLDER/DOCUMENTS/</span>
+          </div>
+
+          <div id="upload-rows-container" class="utility-upload-list"></div>
+
+          <div class="utility-flex-between">
+            <button type="button" id="btn-more-upload-rows" class="utility-upload-more">More..</button>
+            <p class="utility-upload-note">Note: Max size 10 MB at a time !!</p>
+          </div>
+        </div>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button type="button" id="btn-cancel-upload" class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+        <button type="button" id="btn-save-files-confirm" class="gnfc-modal-btn gnfc-modal-btn-primary">
+          <i class="ph-bold ph-floppy-disk"></i> Save
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create New Folder Modal -->
+  <div id="modal-create-new-folder" class="gnfc-modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="gnfc-modal-shell gnfc-modal-shell--medium">
+      <div class="gnfc-modal-header">
+        <h3 class="gnfc-modal-title">Create New Folder</h3>
+        <button type="button" class="gnfc-modal-close" id="btn-close-folder-x">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+      <div class="gnfc-modal-body">
+        <div class="utility-move-stack">
+          <div class="utility-upload-dest">
+            PARENT PATH : <span id="new-folder-parent-path">UTILITY/SAMPLE FOLDER/DOCUMENTS/</span>
+          </div>
+
+          <div class="utility-flex-row utility-flex-row--gap-12">
+            <label for="new-folder-name-input" class="utility-text-strong utility-text-md">Enter Folder Name :</label>
+            <input type="text" id="new-folder-name-input" class="gnfc-modal-input flex-1" placeholder="e.g. NEW_REPORTS">
+          </div>
+        </div>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button type="button" id="btn-cancel-create-folder" class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+        <button type="button" id="btn-confirm-create-folder" class="gnfc-modal-btn gnfc-modal-btn-primary">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rename File Modal -->
+  <div id="modal-rename-file" class="gnfc-modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="gnfc-modal-shell gnfc-modal-shell--medium">
+      <div class="gnfc-modal-header">
+        <h3 class="gnfc-modal-title">Rename File</h3>
+        <button type="button" class="gnfc-modal-close" id="btn-close-rename-x">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+      <div class="gnfc-modal-body">
+        <div class="utility-move-stack">
+          <div class="utility-rename-meta">
+            <div class="utility-rename-meta-row">
+              <span class="utility-rename-meta-label">Location :</span>
+              <span id="rename-location-label" class="utility-rename-meta-val"></span>
+            </div>
+            <div class="utility-rename-meta-row">
+              <span class="utility-rename-meta-label">File Name :</span>
+              <span id="rename-current-name-label" class="utility-rename-meta-val"></span>
+            </div>
+          </div>
+
+          <div class="utility-flex-row utility-flex-row--gap-12">
+            <label for="rename-new-name-input" class="utility-text-strong utility-text-md">Enter New FileName :</label>
+            <input type="text" id="rename-new-name-input" class="gnfc-modal-input flex-1">
+          </div>
+        </div>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button type="button" id="btn-cancel-rename" class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+        <button type="button" id="btn-confirm-rename" class="gnfc-modal-btn gnfc-modal-btn-primary">Rename</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Send Mail Modal -->
+  <div id="modal-send-mail" class="gnfc-modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="gnfc-modal-shell gnfc-modal-shell--medium">
+      <div class="gnfc-modal-header">
+        <h3 class="gnfc-modal-title">Send Mail</h3>
+        <button type="button" class="gnfc-modal-close" id="btn-close-mail-x">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+      <div class="gnfc-modal-body">
+        <div class="utility-mail-form">
+          <div class="utility-mail-row">
+            <label for="mail-to-input" class="utility-mail-label">To :</label>
+            <div class="utility-mail-field">
+              <div class="utility-mail-to-controls">
+                <button type="button" id="btn-mail-all" class="gnfc-modal-btn gnfc-modal-btn-secondary">All</button>
+                <select id="mail-to-select" class="gnfc-modal-input flex-1">
+                  <option value="">-- Select Recipient --</option>
+                  <option value="user1@example.com">USER1 user1@example.com</option>
+                  <option value="user2@example.com">USER2 user2@example.com</option>
+                  <option value="user3@example.com">USER3 user3@example.com</option>
+                  <option value="user4@example.com">USER4 user4@example.com</option>
+                  <option value="user5@example.com">USER5 user5@example.com</option>
+                </select>
+              </div>
+              <input type="text" id="mail-to-input" class="gnfc-modal-input" placeholder="Selected recipient email(s)...">
+            </div>
+          </div>
+
+          <div class="utility-mail-row">
+            <label for="mail-subject-input" class="utility-mail-label">Subject :</label>
+            <div class="utility-mail-field">
+              <input type="text" id="mail-subject-input" class="gnfc-modal-input" placeholder="Enter email subject...">
+            </div>
+          </div>
+
+          <div class="utility-mail-row">
+            <span class="utility-mail-label">Attachment :</span>
+            <div class="utility-mail-field">
+              <span id="mail-attachment-info" class="utility-mail-attachment-name"></span>
+              <label class="utility-mail-checkbox-row">
+                <input type="checkbox" id="mail-link-only">
+                <span>As a link only (If file size is greater than 1 MB)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="utility-mail-row">
+            <label for="mail-message-input" class="utility-mail-label">Message :</label>
+            <div class="utility-mail-field">
+              <textarea id="mail-message-input" class="gnfc-modal-input utility-mail-textarea" placeholder="Enter your message..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="gnfc-modal-footer">
+        <a href="utility_docs_sent.html" class="gnfc-modal-btn gnfc-modal-btn-secondary">
+          <i class="ph-bold ph-envelope-open"></i> Sent Items
+        </a>
+        <button type="button" id="btn-send-mail-confirm" class="gnfc-modal-btn gnfc-modal-btn-primary">
+          <i class="ph-bold ph-paper-plane-tilt"></i> Send
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copy to Buffer Modal -->
+  <div id="modal-copy-buffer" class="gnfc-modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="gnfc-modal-shell gnfc-modal-shell--narrow">
+      <div class="gnfc-modal-header">
+        <h3 class="gnfc-modal-title">Copy to Buffer</h3>
+        <button type="button" class="gnfc-modal-close" id="btn-close-copy-buffer-x">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+      <div class="gnfc-modal-body">
+        <div class="utility-upload-dest">
+          Selected file: <span id="copy-buffer-filename"></span>
+        </div>
+      </div>
+      <div class="gnfc-modal-footer">
+        <button type="button" id="btn-cancel-copy-buffer" class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+        <button type="button" id="btn-confirm-copy-buffer" class="gnfc-modal-btn gnfc-modal-btn-primary">Copy</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       const params = new URLSearchParams(window.location.search);
       const docPath = params.get('path');
-      if (docPath) {
-        document.getElementById('doc-path-label').textContent = docPath.replace(/\//g, ' / ');
+
+      // ── Dynamic Document State ──
+      const DOC_STATE = {
+        currentPath: docPath ? docPath.replace(/\//g, '/') : 'UTILITY/SAMPLE FOLDER/DOCUMENTS/',
+        items: [
+          {
+            name: 'sample_document_1.doc',
+            typeLabel: 'Microsoft Word Document',
+            sizeKb: 69,
+            modifiedDate: '25/05/2026',
+            modifiedBy: 'USER_A',
+            isFolder: false
+          },
+          {
+            name: 'sample_report_2.xls',
+            typeLabel: 'Microsoft Excel Worksheet',
+            sizeKb: 37,
+            modifiedDate: '25/11/2026',
+            modifiedBy: 'USER_B',
+            isFolder: false
+          }
+        ]
+      };
+
+      const mainTbody = document.getElementById('docs-tbody');
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
 
-      const viewList = document.getElementById('view-docs-list');
-      const viewSearch = document.getElementById('view-docs-search');
-      const viewDeleted = document.getElementById('view-docs-deleted');
-
-      function showView(target) {
-        viewList.style.display = target === 'list' ? 'block' : 'none';
-        viewSearch.style.display = target === 'search' ? 'flex' : 'none';
-        viewDeleted.style.display = target === 'deleted' ? 'flex' : 'none';
+      function getTodayStr() {
+        const now = new Date();
+        const dd = String(now.getDate()).padStart(2, '0');
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const yyyy = now.getFullYear();
+        return dd + '/' + mm + '/' + yyyy;
       }
 
-      document.getElementById('btn-doc-back').addEventListener('click', function () {
-        if (viewList.style.display === 'none') {
-          showView('list');
-        } else {
-          window.history.back();
+      function getNowTimeStr() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mi = String(now.getMinutes()).padStart(2, '0');
+        const ss = String(now.getSeconds()).padStart(2, '0');
+        return hh + ':' + mi + ':' + ss;
+      }
+
+      // ── Documentation Log Storage Helper ──
+      const LOG_STORAGE_KEY = 'utility_doc_log_v1';
+      const DOC_LOG_DATA = (function () {
+        try {
+          const raw = localStorage.getItem(LOG_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (err) {
+          // ignore storage errors
         }
-      });
+        return [
+          {
+            item: 'sample_document_1.doc',
+            location: 'UTILITY/SAMPLE FOLDER/DOCUMENTS/',
+            action: 'Save File',
+            date: '25/05/2026',
+            time: '10:15:32',
+            by: 'USER_A'
+          },
+          {
+            item: 'sample_report_2.xls',
+            location: 'UTILITY/SAMPLE FOLDER/DOCUMENTS/',
+            action: 'Save File',
+            date: '25/11/2026',
+            time: '14:42:18',
+            by: 'USER_B'
+          }
+        ];
+      })();
 
-      document.getElementById('btn-doc-search').addEventListener('click', function () {
-        showView('search');
-      });
-
-      document.getElementById('btn-doc-deleted').addEventListener('click', function () {
-        showView('deleted');
-      });
-
-      document.querySelectorAll('.btn-return-docs').forEach(btn => {
-        btn.addEventListener('click', function () {
-          showView('list');
+      function logDocAction(itemName, actionType, locationPath, userBy) {
+        DOC_LOG_DATA.unshift({
+          item: itemName,
+          location: locationPath || DOC_STATE.currentPath,
+          action: actionType,
+          date: getTodayStr(),
+          time: getNowTimeStr(),
+          by: userBy || 'USER_A'
         });
-      });
+        try {
+          localStorage.setItem(LOG_STORAGE_KEY, JSON.stringify(DOC_LOG_DATA));
+        } catch (err) {
+          // ignore storage errors
+        }
+      }
 
-      const searchableItems = [
-        { name: 'employees personal details.123', location: '/UTILITY/HUMAN RESOURCES/GROUP WISE POSTING/', date: '25/05/2009', time: '10:15:00', by: 'ASM', isFolder: false },
-        { name: 'inst.officers foreign trg..xls', location: '/UTILITY/HUMAN RESOURCES/GROUP WISE POSTING/', date: '25/11/2010', time: '14:20:00', by: 'TMV', isFolder: false },
-        { name: 'inst.officers in-house trg..xls', location: '/UTILITY/HUMAN RESOURCES/GROUP WISE POSTING/', date: '25/11/2010', time: '14:22:00', by: 'TMV', isFolder: false },
-        { name: 'inst.officers outside trg..xls', location: '/UTILITY/HUMAN RESOURCES/GROUP WISE POSTING/', date: '25/11/2010', time: '14:25:00', by: 'TMV', isFolder: false },
-        { name: 'inst.staff in-house trg.xls', location: '/UTILITY/HUMAN RESOURCES/GROUP WISE POSTING/', date: '25/11/2010', time: '14:28:00', by: 'TMV', isFolder: false },
-        { name: 'inst.staff outside trg.xls', location: '/UTILITY/HUMAN RESOURCES/GROUP WISE POSTING/', date: '25/11/2010', time: '14:30:00', by: 'TMV', isFolder: false },
-        { name: 'GROUP WISE POSTING', location: '/UTILITY/HUMAN RESOURCES/', date: '25/11/2010', time: '09:00:00', by: 'TMV', isFolder: true },
-        { name: 'REAL ASSET OF DEPT', location: '/UTILITY/HUMAN RESOURCES/', date: '25/11/2010', time: '09:05:00', by: 'ASM', isFolder: true },
-        { name: 'COMMUNICATION FORMATS', location: '/UTILITY/ENGINEERING TOOLS/', date: '29/04/2016', time: '11:20:00', by: 'KJB', isFolder: true },
-        { name: 'MANUALS', location: '/UTILITY/', date: '12/03/2015', time: '10:00:00', by: 'ASM', isFolder: true }
-      ];
+      function getItemIconClass(item) {
+        if (item.isFolder) return 'ph-fill ph-folder utility-text-orange';
+        const ext = (item.name.split('.').pop() || '').toLowerCase();
+        if (ext === 'doc' || ext === 'docx') return 'ph-bold ph-file-doc utility-text-blue';
+        if (ext === 'xls' || ext === 'xlsx') return 'ph-bold ph-file-xls utility-text-green';
+        if (ext === 'pdf') return 'ph-bold ph-file-pdf utility-text-red';
+        return 'ph-bold ph-file-text';
+      }
 
-      const searchInput = document.getElementById('doc-search-input');
-      const folderOnlyCheckbox = document.getElementById('doc-search-folder-only');
-      const searchResultsBody = document.getElementById('doc-search-results');
+      function getUploadFileTypeLabel(name) {
+        const ext = (name.split('.').pop() || '').toLowerCase();
+        if (ext === 'doc' || ext === 'docx') return 'Microsoft Word Document';
+        if (ext === 'xls' || ext === 'xlsx') return 'Microsoft Excel Worksheet';
+        if (ext === 'pdf') return 'PDF Document';
+        return (ext ? ext.toUpperCase() + ' ' : '') + 'File';
+      }
 
-      function runDocSearch() {
-        const query = searchInput.value.trim().toLowerCase();
-        const folderOnly = folderOnlyCheckbox.checked;
+      function renderStats() {
+        let folderCount = 0;
+        let folderKb = 0;
+        let fileCount = 0;
+        let fileKb = 0;
 
-        const matches = searchableItems.filter(item => {
-          if (folderOnly && !item.isFolder) return false;
-          if (!query) return true;
-          return item.name.toLowerCase().includes(query) || item.location.toLowerCase().includes(query);
+        DOC_STATE.items.forEach(item => {
+          const kb = Number(item.sizeKb) || 0;
+          if (item.isFolder) {
+            folderCount += 1;
+            folderKb += kb;
+          } else {
+            fileCount += 1;
+            fileKb += kb;
+          }
         });
 
-        if (matches.length === 0) {
-          searchResultsBody.innerHTML = '<tr><td class="utility-empty-cell" colspan="5" >No matching documents found.</td></tr>';
+        document.getElementById('doc-path-label').textContent = DOC_STATE.currentPath;
+        document.getElementById('stat-total-cnt').textContent = folderCount + fileCount;
+        document.getElementById('stat-total-kb').textContent = folderKb + fileKb;
+        document.getElementById('stat-folder-cnt').textContent = folderCount;
+        document.getElementById('stat-folder-kb').textContent = folderKb;
+        document.getElementById('stat-file-cnt').textContent = fileCount;
+        document.getElementById('stat-file-kb').textContent = fileKb;
+      }
+
+      let cutItemName = null;
+      const pasteBtn = document.getElementById('btn-paste-cut');
+
+      function updatePasteButtonVisibility() {
+        if (cutItemName) {
+          pasteBtn.classList.remove('utility-hidden');
+        } else {
+          pasteBtn.classList.add('utility-hidden');
+        }
+      }
+
+      function renderTable() {
+        if (DOC_STATE.items.length === 0) {
+          mainTbody.innerHTML = '<tr><td class="utility-empty-cell" colspan="6">No files or folders found.</td></tr>';
+          updatePasteButtonVisibility();
           return;
         }
 
-        searchResultsBody.innerHTML = matches.map(item =>
+        mainTbody.innerHTML = DOC_STATE.items.map((item, idx) => {
+          const isCut = cutItemName && cutItemName === item.name;
+          return (
+            '<tr class="' + (isCut ? 'utility-row-cut' : '') + '">' +
+            '<td class="user-table-center"><a href="doc_log.html?item=' + encodeURIComponent(item.name) + '" class="utility-log-icon-link" title="Documentation Log"><i class="ph-bold ph-clipboard-text"></i></a></td>' +
+            '<td><a class="utility-doc-link" href="#doc"><i class="' + getItemIconClass(item) + '"></i><span>' + escapeHtml(item.name) + '</span></a></td>' +
+            '<td>' + escapeHtml(item.typeLabel) + '</td>' +
+            '<td>' + (Number(item.sizeKb) || 0) + 'kb</td>' +
+            '<td>' + escapeHtml(item.modifiedDate + ' ' + item.modifiedBy) + '</td>' +
+            '<td>' +
+            '<div class="utility-action-group">' +
+            '<button type="button" class="utility-icon-btn utility-icon-btn--primary btn-row-rename" data-index="' + idx + '" title="Rename"><i class="ph-bold ph-pencil-simple"></i></button>' +
+            '<button type="button" class="utility-icon-btn utility-icon-btn--danger btn-row-delete" data-index="' + idx + '" title="Delete"><i class="ph-bold ph-trash"></i></button>' +
+            '<button type="button" class="utility-icon-btn btn-row-cut" data-index="' + idx + '" title="Cut"><i class="ph-bold ph-scissors"></i></button>' +
+            '<button type="button" class="utility-icon-btn btn-row-mail" data-index="' + idx + '" title="Mail"><i class="ph-bold ph-envelope-simple"></i></button>' +
+            '<button type="button" class="utility-icon-btn btn-row-copy-buffer" data-index="' + idx + '" title="Copy to Buffer"><i class="ph-bold ph-copy"></i></button>' +
+            '</div>' +
+            '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        updatePasteButtonVisibility();
+      }
+
+      function renderAll() {
+        renderStats();
+        renderTable();
+      }
+
+      document.getElementById('btn-doc-back').addEventListener('click', function () {
+        window.history.back();
+      });
+
+      // ── Move From Buffer Functionality ──
+      const BUFFER_DATA = [
+        { name: 'ADMIN', type: 'Folder', sizeKb: 120 },
+        { name: 'SAMPLE_ARCHIVE', type: 'Folder', sizeKb: 85 },
+        { name: 'USER_GUIDES', type: 'Folder', sizeKb: 64 },
+        { name: 'TEMPLATES', type: 'Folder', sizeKb: 42 }
+      ];
+
+      let selectedBufferIndex = -1;
+      const bufferModal = document.getElementById('modal-move-from-buffer');
+      const confirmModal = document.getElementById('modal-move-buffer-confirm');
+      const bufferTbody = document.getElementById('buffer-tbody');
+
+      function renderBufferList() {
+        if (BUFFER_DATA.length === 0) {
+          bufferTbody.innerHTML = '<tr><td class="utility-empty-cell" colspan="2">Buffer is empty.</td></tr>';
+          return;
+        }
+        bufferTbody.innerHTML = BUFFER_DATA.map((item, idx) =>
           '<tr>' +
-          '<td><a class="utility-doc-link" href="#doc" >' +
-          '<i class="ph-bold ' + (item.isFolder ? 'ph-folder' : 'ph-file-text') + '"></i>' +
-          '<span>' + item.name + '</span></a></td>' +
-          '<td>' + item.location + '</td>' +
-          '<td>' + item.date + '</td>' +
-          '<td>' + item.time + '</td>' +
-          '<td>' + item.by + '</td>' +
+          '<td><span class="utility-doc-link"><i class="ph-fill ph-folder utility-text-orange"></i><span>' + escapeHtml(item.name) + '</span></span></td>' +
+          '<td class="utility-empty-cell"><button type="button" class="utility-btn-move btn-move-item" data-index="' + idx + '">Move</button></td>' +
           '</tr>'
         ).join('');
       }
 
-      document.getElementById('doc-search-go').addEventListener('click', runDocSearch);
-      searchInput.addEventListener('keydown', function (e) {
+      document.getElementById('btn-move-buffer').addEventListener('click', function () {
+        renderBufferList();
+        bufferModal.classList.add('is-open');
+      });
+
+      bufferTbody.addEventListener('click', function (e) {
+        const btn = e.target.closest('.btn-move-item');
+        if (!btn) return;
+        selectedBufferIndex = parseInt(btn.getAttribute('data-index'), 10);
+        const item = BUFFER_DATA[selectedBufferIndex];
+        if (!item) return;
+
+        document.getElementById('confirm-selected-folder').textContent = item.name;
+        document.getElementById('confirm-server-location').textContent = DOC_STATE.currentPath;
+
+        bufferModal.classList.remove('is-open');
+        confirmModal.classList.add('is-open');
+      });
+
+      document.getElementById('btn-back-to-buffer').addEventListener('click', function () {
+        confirmModal.classList.remove('is-open');
+        bufferModal.classList.add('is-open');
+      });
+
+      document.getElementById('btn-confirm-move-final').addEventListener('click', function () {
+        if (selectedBufferIndex < 0 || !BUFFER_DATA[selectedBufferIndex]) return;
+        const item = BUFFER_DATA[selectedBufferIndex];
+
+        DOC_STATE.items.unshift({
+          name: item.name,
+          typeLabel: '<Folder>',
+          sizeKb: item.sizeKb,
+          modifiedDate: getTodayStr(),
+          modifiedBy: 'USER_A',
+          isFolder: true
+        });
+
+        BUFFER_DATA.splice(selectedBufferIndex, 1);
+        selectedBufferIndex = -1;
+
+        logDocAction(item.name, 'Move From Buffer', DOC_STATE.currentPath, 'USER_A');
+        renderAll();
+        confirmModal.classList.remove('is-open');
+
+        Swal.fire({
+          icon: 'success',
+          title: 'Moved: ' + item.name,
+          timer: 1500,
+          showConfirmButton: false
+        });
+      });
+
+      document.querySelectorAll('[data-close-buffer]').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const targetId = btn.getAttribute('data-close-buffer');
+          document.getElementById(targetId).classList.remove('is-open');
+        });
+      });
+
+      // ── Save File(s) To Server Functionality ──
+      const uploadModal = document.getElementById('modal-save-files-server');
+      const uploadContainer = document.getElementById('upload-rows-container');
+      const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
+
+      function createUploadRow() {
+        const row = document.createElement('div');
+        row.className = 'utility-upload-row';
+        row.innerHTML = '<input type="file" class="utility-upload-input">';
+        return row;
+      }
+
+      function resetUploadRows() {
+        uploadContainer.innerHTML = '';
+        for (let i = 0; i < 5; i++) {
+          uploadContainer.appendChild(createUploadRow());
+        }
+      }
+
+      document.getElementById('btn-save-files-server').addEventListener('click', function () {
+        document.getElementById('upload-dest-path').textContent = DOC_STATE.currentPath;
+        resetUploadRows();
+        uploadModal.classList.add('is-open');
+      });
+
+      document.getElementById('btn-more-upload-rows').addEventListener('click', function () {
+        uploadContainer.appendChild(createUploadRow());
+      });
+
+      function closeUploadModal() {
+        uploadModal.classList.remove('is-open');
+        resetUploadRows();
+      }
+
+      document.getElementById('btn-cancel-upload').addEventListener('click', closeUploadModal);
+      document.getElementById('btn-close-upload-x').addEventListener('click', closeUploadModal);
+
+      document.getElementById('btn-save-files-confirm').addEventListener('click', function () {
+        const inputs = uploadContainer.querySelectorAll('input[type="file"]');
+        const files = [];
+        let totalBytes = 0;
+
+        inputs.forEach(inp => {
+          if (inp.files && inp.files.length > 0) {
+            for (const f of inp.files) {
+              files.push(f);
+              totalBytes += f.size;
+            }
+          }
+        });
+
+        if (files.length === 0) {
+          Swal.fire({
+            icon: 'warning',
+            title: 'No Files Selected',
+            text: 'Please select at least one file to upload.'
+          });
+          return;
+        }
+
+        if (totalBytes > MAX_UPLOAD_BYTES) {
+          Swal.fire({
+            icon: 'error',
+            title: 'Size Limit Exceeded',
+            text: 'Combined file size exceeds the 10 MB limit!'
+          });
+          return;
+        }
+
+        const todayStr = getTodayStr();
+        files.forEach(f => {
+          const kb = Math.max(1, Math.round(f.size / 1024));
+          DOC_STATE.items.push({
+            name: f.name,
+            typeLabel: getUploadFileTypeLabel(f.name),
+            sizeKb: kb,
+            modifiedDate: todayStr,
+            modifiedBy: 'USER_A',
+            isFolder: false
+          });
+          logDocAction(f.name, 'Save File', DOC_STATE.currentPath, 'USER_A');
+        });
+
+        renderAll();
+        closeUploadModal();
+
+        Swal.fire({
+          icon: 'success',
+          title: 'Uploaded!',
+          text: files.length + ' file(s) saved to server.',
+          timer: 1600,
+          showConfirmButton: false
+        });
+      });
+
+      // ── Create New Folder Functionality ──
+      const folderModal = document.getElementById('modal-create-new-folder');
+      const folderNameInput = document.getElementById('new-folder-name-input');
+
+      function closeFolderModal() {
+        folderModal.classList.remove('is-open');
+        folderNameInput.value = '';
+      }
+
+      document.getElementById('btn-new-folder').addEventListener('click', function () {
+        document.getElementById('new-folder-parent-path').textContent = DOC_STATE.currentPath;
+        folderNameInput.value = '';
+        folderModal.classList.add('is-open');
+        setTimeout(() => folderNameInput.focus(), 50);
+      });
+
+      document.getElementById('btn-cancel-create-folder').addEventListener('click', closeFolderModal);
+      document.getElementById('btn-close-folder-x').addEventListener('click', closeFolderModal);
+
+      function handleCreateFolder() {
+        const name = folderNameInput.value.trim();
+
+        if (!name) {
+          Swal.fire({
+            icon: 'warning',
+            title: 'Folder Name Required',
+            text: 'Please enter a folder name.'
+          });
+          return;
+        }
+
+        if (/[\\/:*?"<>|]/.test(name)) {
+          Swal.fire({
+            icon: 'error',
+            title: 'Invalid Characters',
+            text: 'Folder name cannot contain \\ / : * ? " < > |'
+          });
+          return;
+        }
+
+        const isDuplicate = DOC_STATE.items.some(
+          item => item.name.toLowerCase() === name.toLowerCase()
+        );
+
+        if (isDuplicate) {
+          Swal.fire({
+            icon: 'error',
+            title: 'Duplicate Folder',
+            text: `A folder or file named "${name}" already exists.`
+          });
+          return;
+        }
+
+        DOC_STATE.items.unshift({
+          name: name,
+          typeLabel: '<Folder>',
+          sizeKb: 0,
+          modifiedDate: getTodayStr(),
+          modifiedBy: 'USER_A',
+          isFolder: true
+        });
+
+        logDocAction(name, 'Create Folder', DOC_STATE.currentPath, 'USER_A');
+        renderAll();
+        closeFolderModal();
+
+        Swal.fire({
+          icon: 'success',
+          title: 'Folder Created!',
+          text: `"${name}" has been created.`,
+          timer: 1500,
+          showConfirmButton: false
+        });
+      }
+
+      document.getElementById('btn-confirm-create-folder').addEventListener('click', handleCreateFolder);
+      folderNameInput.addEventListener('keydown', function (e) {
         if (e.key === 'Enter') {
           e.preventDefault();
-          runDocSearch();
+          handleCreateFolder();
         }
       });
-      folderOnlyCheckbox.addEventListener('change', runDocSearch);
 
       // Ascending / Descending sorting on table headers
       const mainTable = document.getElementById('docs-main-table');
-      const mainTbody = mainTable.querySelector('tbody');
       let sortState = { col: -1, asc: true };
 
-      function parseSize(text) {
-        return parseFloat(text.replace(/[^0-9.]/g, '')) || 0;
-      }
-
       function parseDateStr(text) {
-        const match = text.match(/(\d{2})\/(\d{2})\/(\d{4})/);
+        const match = String(text).match(/(\d{2})\/(\d{2})\/(\d{4})/);
         if (!match) return 0;
         return new Date(match[3], match[2] - 1, match[1]).getTime();
       }
 
       mainTable.querySelectorAll('th.sortable-th').forEach(th => {
         th.addEventListener('click', function () {
+          if (DOC_STATE.items.length === 0) return;
+
           const col = parseInt(th.getAttribute('data-col'), 10);
           const type = th.getAttribute('data-type');
           sortState.asc = sortState.col === col ? !sortState.asc : true;
@@ -372,24 +873,263 @@
             ? 'ph-bold ph-caret-up sort-icon'
             : 'ph-bold ph-caret-down sort-icon';
 
-          const rows = Array.from(mainTbody.querySelectorAll('tr'));
-          rows.sort((a, b) => {
-            const aText = a.children[col].textContent.trim();
-            const bText = b.children[col].textContent.trim();
+          DOC_STATE.items.sort((a, b) => {
             let cmp = 0;
-            if (type === 'size') {
-              cmp = parseSize(aText) - parseSize(bText);
-            } else if (type === 'date') {
-              cmp = parseDateStr(aText) - parseDateStr(bText);
+            if (col === 3 || type === 'size') {
+              cmp = (Number(a.sizeKb) || 0) - (Number(b.sizeKb) || 0);
+            } else if (col === 4 || type === 'date') {
+              cmp = parseDateStr(a.modifiedDate) - parseDateStr(b.modifiedDate);
+            } else if (col === 2) {
+              cmp = a.typeLabel.localeCompare(b.typeLabel, undefined, { sensitivity: 'base' });
             } else {
-              cmp = aText.localeCompare(bText, undefined, { sensitivity: 'base' });
+              cmp = a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
             }
             return sortState.asc ? cmp : -cmp;
           });
 
-          rows.forEach(r => mainTbody.appendChild(r));
+          renderTable();
         });
       });
+
+      // ── Row-Level Actions (Rename, Delete, Cut/Paste, Mail, Copy to Buffer) ──
+      let activeRowIndex = -1;
+
+      const renameModal = document.getElementById('modal-rename-file');
+      const renameLocationLabel = document.getElementById('rename-location-label');
+      const renameCurrentLabel = document.getElementById('rename-current-name-label');
+      const renameNewInput = document.getElementById('rename-new-name-input');
+
+      const mailModal = document.getElementById('modal-send-mail');
+      const mailToSelect = document.getElementById('mail-to-select');
+      const mailToInput = document.getElementById('mail-to-input');
+      const mailSubjectInput = document.getElementById('mail-subject-input');
+      const mailAttachmentInfo = document.getElementById('mail-attachment-info');
+      const mailLinkOnly = document.getElementById('mail-link-only');
+      const mailMessageInput = document.getElementById('mail-message-input');
+
+      const copyBufferModal = document.getElementById('modal-copy-buffer');
+      const copyBufferFilename = document.getElementById('copy-buffer-filename');
+
+      function closeRenameModal() {
+        renameModal.classList.remove('is-open');
+        activeRowIndex = -1;
+      }
+
+      function closeMailModal() {
+        mailModal.classList.remove('is-open');
+        activeRowIndex = -1;
+      }
+
+      function closeCopyBufferModal() {
+        copyBufferModal.classList.remove('is-open');
+        activeRowIndex = -1;
+      }
+
+      mainTbody.addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-index]');
+        if (!btn) return;
+
+        const idx = parseInt(btn.getAttribute('data-index'), 10);
+        const item = DOC_STATE.items[idx];
+        if (!item) return;
+
+        if (btn.classList.contains('btn-row-rename')) {
+          activeRowIndex = idx;
+          renameLocationLabel.textContent = DOC_STATE.currentPath;
+          renameCurrentLabel.textContent = item.name;
+          renameNewInput.value = item.name;
+          renameModal.classList.add('is-open');
+          setTimeout(() => renameNewInput.focus(), 50);
+          return;
+        }
+
+        if (btn.classList.contains('btn-row-delete')) {
+          Swal.fire({
+            icon: 'warning',
+            title: 'Delete "' + item.name + '"?',
+            text: 'Are you sure you want to delete this ' + (item.isFolder ? 'folder' : 'file') + '?',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, Delete',
+            cancelButtonText: 'Cancel',
+            confirmButtonColor: '#ef4444'
+          }).then(result => {
+            if (!result.isConfirmed) return;
+            DOC_STATE.items.splice(idx, 1);
+            if (cutItemName === item.name) {
+              cutItemName = null;
+            }
+            logDocAction(item.name, item.isFolder ? 'Delete Folder' : 'Delete File', DOC_STATE.currentPath, 'USER_A');
+            renderAll();
+            Swal.fire({
+              icon: 'success',
+              title: 'Deleted!',
+              text: '"' + item.name + '" has been removed.',
+              timer: 1500,
+              showConfirmButton: false
+            });
+          });
+          return;
+        }
+
+        if (btn.classList.contains('btn-row-cut')) {
+          cutItemName = cutItemName === item.name ? null : item.name;
+          renderTable();
+          return;
+        }
+
+        if (btn.classList.contains('btn-row-mail')) {
+          activeRowIndex = idx;
+          mailToSelect.value = '';
+          mailToInput.value = '';
+          mailSubjectInput.value = item.name;
+          mailAttachmentInfo.textContent = item.name + ' (' + (Number(item.sizeKb) || 0) + ' KB)';
+          mailLinkOnly.checked = false;
+          mailMessageInput.value = '';
+          mailModal.classList.add('is-open');
+          return;
+        }
+
+        if (btn.classList.contains('btn-row-copy-buffer')) {
+          activeRowIndex = idx;
+          copyBufferFilename.textContent = item.name;
+          copyBufferModal.classList.add('is-open');
+        }
+      });
+
+      // Paste Cut Item
+      pasteBtn.addEventListener('click', function () {
+        if (!cutItemName) return;
+        const pastedName = cutItemName;
+        cutItemName = null;
+        renderTable();
+        Swal.fire({
+          icon: 'success',
+          title: 'Pasted!',
+          text: '"' + pastedName + '" moved to ' + DOC_STATE.currentPath,
+          timer: 1500,
+          showConfirmButton: false
+        });
+      });
+
+      // Rename Modal Handlers
+      function handleRenameConfirm() {
+        if (activeRowIndex < 0 || !DOC_STATE.items[activeRowIndex]) return;
+        const item = DOC_STATE.items[activeRowIndex];
+        const newName = renameNewInput.value.trim();
+
+        if (!newName) {
+          Swal.fire({ icon: 'warning', title: 'Name Required', text: 'Please enter a new name.' });
+          return;
+        }
+
+        if (/[\\/:*?"<>|]/.test(newName)) {
+          Swal.fire({ icon: 'error', title: 'Invalid Characters', text: 'Name cannot contain \\ / : * ? " < > |' });
+          return;
+        }
+
+        const isDuplicate = DOC_STATE.items.some((other, i) => i !== activeRowIndex && other.name.toLowerCase() === newName.toLowerCase());
+        if (isDuplicate) {
+          Swal.fire({ icon: 'error', title: 'Duplicate Name', text: `An item named "${newName}" already exists.` });
+          return;
+        }
+
+        if (cutItemName === item.name) {
+          cutItemName = newName;
+        }
+        item.name = newName;
+        if (!item.isFolder) {
+          item.typeLabel = getUploadFileTypeLabel(newName);
+        }
+        item.modifiedDate = getTodayStr();
+
+        logDocAction(newName, item.isFolder ? 'Rename Folder' : 'Rename File', DOC_STATE.currentPath, 'USER_A');
+        renderTable();
+        closeRenameModal();
+
+        Swal.fire({
+          icon: 'success',
+          title: 'Renamed!',
+          text: `Renamed to "${newName}".`,
+          timer: 1500,
+          showConfirmButton: false
+        });
+      }
+
+      document.getElementById('btn-confirm-rename').addEventListener('click', handleRenameConfirm);
+      document.getElementById('btn-cancel-rename').addEventListener('click', closeRenameModal);
+      document.getElementById('btn-close-rename-x').addEventListener('click', closeRenameModal);
+      renameNewInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleRenameConfirm();
+        }
+      });
+
+      // Send Mail Modal Handlers
+      document.getElementById('btn-mail-all').addEventListener('click', function () {
+        const allEmails = Array.from(mailToSelect.options)
+          .map(opt => opt.value)
+          .filter(Boolean);
+        mailToInput.value = allEmails.join(', ');
+      });
+
+      mailToSelect.addEventListener('change', function () {
+        const selected = mailToSelect.value;
+        if (!selected) return;
+        const current = mailToInput.value
+          .split(',')
+          .map(s => s.trim())
+          .filter(Boolean);
+        if (!current.includes(selected)) {
+          current.push(selected);
+        }
+        mailToInput.value = current.join(', ');
+        mailToSelect.value = '';
+      });
+
+      document.getElementById('btn-close-mail-x').addEventListener('click', closeMailModal);
+      document.getElementById('btn-send-mail-confirm').addEventListener('click', function () {
+        const recipients = mailToInput.value.trim();
+        if (!recipients) {
+          Swal.fire({ icon: 'warning', title: 'Recipient Required', text: 'Please select or enter at least one recipient.' });
+          return;
+        }
+        closeMailModal();
+        Swal.fire({
+          icon: 'success',
+          title: 'Mail Sent!',
+          text: 'Email queued for: ' + recipients,
+          timer: 1600,
+          showConfirmButton: false
+        });
+      });
+
+      // Copy to Buffer Modal Handlers
+      document.getElementById('btn-cancel-copy-buffer').addEventListener('click', closeCopyBufferModal);
+      document.getElementById('btn-close-copy-buffer-x').addEventListener('click', closeCopyBufferModal);
+      document.getElementById('btn-confirm-copy-buffer').addEventListener('click', function () {
+        if (activeRowIndex < 0 || !DOC_STATE.items[activeRowIndex]) return;
+        const item = DOC_STATE.items[activeRowIndex];
+        const exists = BUFFER_DATA.some(b => b.name.toLowerCase() === item.name.toLowerCase());
+        if (!exists) {
+          BUFFER_DATA.unshift({
+            name: item.name,
+            type: item.isFolder ? 'Folder' : 'File',
+            sizeKb: Number(item.sizeKb) || 0
+          });
+        }
+        closeCopyBufferModal();
+        Swal.fire({
+          icon: 'success',
+          title: 'Copied to Buffer!',
+          text: '"' + item.name + '" is now available in Move From Buffer.',
+          timer: 1600,
+          showConfirmButton: false
+        });
+      });
+
+      // Initial render
+      renderAll();
     })();
   </script>
 </body>

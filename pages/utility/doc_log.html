@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation Log | GNFC Instrument</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="../../css/phosphor.css">
+  <link rel="stylesheet" href="../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/pages/style.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="utility.css">
+
+  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/vendor/sweetalert2.all.min.js"></script>
+  <script src="../../js/theme-control.js"></script>
+  <script src="../../js/sidebar.js" defer></script>
+  <script src="../../js/header.js" defer></script>
+
+  <script>
+    window.activePage = 'utility';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="Documentation Log" data-breadcrumb="Utility:utility.html,Utility Documents:utility_docs.html,Documentation Log:active" data-back="utility_docs.html"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="utility-page-content">
+
+        <!-- Page Header Card -->
+        <div class="utility-explorer-strip">
+          <div class="utility-explorer-top">
+            <div class="utility-explorer-title-wrap">
+              <i class="ph-fill ph-clipboard-text utility-explorer-icon"></i>
+              <h1 class="utility-explorer-title">Documentation Log</h1>
+            </div>
+            <div class="utility-flex-row utility-flex-row--gap-10">
+              <a href="utility.html" class="utility-quick-btn" title="Home">
+                <i class="ph-bold ph-house"></i>
+                <span>Home</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="utility-log-filter-bar">
+          <div class="utility-log-filter-group">
+            <label for="doc-log-item-filter" class="utility-log-filter-label">Find By Item :</label>
+            <input type="text" id="doc-log-item-filter" class="utility-input flex-1" placeholder="Search file or folder name...">
+          </div>
+          <div class="utility-log-filter-group">
+            <label for="doc-log-action-filter" class="utility-log-filter-label">Find By Action :</label>
+            <select id="doc-log-action-filter" class="utility-select flex-1">
+              <option value="" selected>NO CHOICE</option>
+              <option value="Save File">Save File</option>
+              <option value="Rename File">Rename File</option>
+              <option value="Delete File">Delete File</option>
+              <option value="Rename Folder">Rename Folder</option>
+              <option value="Delete Folder">Delete Folder</option>
+              <option value="Create Folder">Create Folder</option>
+            </select>
+          </div>
+          <div class="utility-log-filter-actions">
+            <button type="button" id="btn-doc-log-go" class="utility-quick-btn utility-quick-btn--primary">Go</button>
+            <button type="button" id="btn-doc-log-reset" class="utility-quick-btn">Reset</button>
+          </div>
+        </div>
+
+        <!-- Documentation Log Table -->
+        <div class="utility-table-scroll">
+          <table class="user-table" id="doc-log-table">
+            <thead>
+              <tr>
+                <th style="width: 24%;">Item</th>
+                <th style="width: auto;">Location</th>
+                <th style="width: 140px;">Action</th>
+                <th style="width: 110px;">Date</th>
+                <th style="width: 95px;">Time</th>
+                <th style="width: 80px;">By</th>
+              </tr>
+            </thead>
+            <tbody id="doc-log-tbody">
+              <tr>
+                <td>sample_document_1.doc</td>
+                <td>UTILITY/SAMPLE FOLDER/DOCUMENTS/</td>
+                <td>Save File</td>
+                <td>25/05/2026</td>
+                <td>10:15:32</td>
+                <td>USER_A</td>
+              </tr>
+              <tr>
+                <td>sample_report_2.xls</td>
+                <td>UTILITY/SAMPLE FOLDER/DOCUMENTS/</td>
+                <td>Save File</td>
+                <td>25/11/2026</td>
+                <td>14:42:18</td>
+                <td>USER_B</td>
+              </tr>
+              <tr>
+                <td>sample_document_1.doc</td>
+                <td>UTILITY/SAMPLE FOLDER/DOCUMENTS/</td>
+                <td>Rename File</td>
+                <td>28/11/2026</td>
+                <td>09:30:05</td>
+                <td>USER_A</td>
+              </tr>
+              <tr>
+                <td>ARCHIVE_2025</td>
+                <td>UTILITY/SAMPLE FOLDER/</td>
+                <td>Create Folder</td>
+                <td>01/12/2026</td>
+                <td>11:05:44</td>
+                <td>USER_A</td>
+              </tr>
+              <tr>
+                <td>old_draft_notes.doc</td>
+                <td>UTILITY/SAMPLE FOLDER/DOCUMENTS/</td>
+                <td>Delete File</td>
+                <td>10/12/2026</td>
+                <td>16:22:10</td>
+                <td>USER_B</td>
+              </tr>
+              <tr>
+                <td>TEMP_DOCS</td>
+                <td>UTILITY/SAMPLE FOLDER/</td>
+                <td>Rename Folder</td>
+                <td>15/12/2026</td>
+                <td>13:18:50</td>
+                <td>USER_A</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const tbody = document.getElementById('doc-log-tbody');
+      const itemInput = document.getElementById('doc-log-item-filter');
+      const actionSelect = document.getElementById('doc-log-action-filter');
+
+      function filterLogRows() {
+        const itemQuery = itemInput.value.trim().toLowerCase();
+        const actionQuery = actionSelect.value;
+
+        Array.from(tbody.querySelectorAll('tr')).forEach(tr => {
+          const itemText = tr.children[0].textContent.trim().toLowerCase();
+          const actionText = tr.children[2].textContent.trim();
+          const matchesItem = !itemQuery || itemText.includes(itemQuery);
+          const matchesAction = !actionQuery || actionText === actionQuery;
+          tr.classList.toggle('utility-hidden', !(matchesItem && matchesAction));
+        });
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const itemParam = params.get('item');
+      if (itemParam) {
+        itemInput.value = itemParam;
+      }
+
+      document.getElementById('btn-doc-log-go').addEventListener('click', filterLogRows);
+      document.getElementById('btn-doc-log-reset').addEventListener('click', function () {
+        itemInput.value = '';
+        actionSelect.value = '';
+        filterLogRows();
+      });
+      itemInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          filterLogRows();
+        }
+      });
+
+      filterLogRows();
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deleted Documents | GNFC Instrument</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="../../css/phosphor.css">
+  <link rel="stylesheet" href="../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/pages/style.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="utility.css">
+
+  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/vendor/sweetalert2.all.min.js"></script>
+  <script src="../../js/theme-control.js"></script>
+  <script src="../../js/sidebar.js" defer></script>
+  <script src="../../js/header.js" defer></script>
+
+  <script>
+    window.activePage = 'utility';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="Deleted Documents" data-breadcrumb="Utility:utility.html,Utility Documents:utility_docs.html,Deleted Documents:active" data-back="utility_docs.html"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="utility-page-content">
+
+        <!-- Page Header Card -->
+        <div class="utility-explorer-strip">
+          <div class="utility-explorer-top">
+            <div class="utility-explorer-title-wrap">
+              <i class="ph-fill ph-trash utility-explorer-icon utility-text-red"></i>
+              <h1 class="utility-explorer-title utility-section-title--red">Deleted Documents !!!</h1>
+            </div>
+            <div class="utility-flex-row utility-flex-row--gap-12">
+              <div class="utility-explorer-path">UTILITY / DOCUMENTS / DELETED</div>
+              <button type="button" id="btn-clear-all-deleted" class="utility-quick-btn utility-quick-btn--danger" title="Delete All Deleted Documents">
+                <i class="ph-bold ph-trash"></i>
+                <span>Delete All</span>
+              </button>
+              <a href="utility.html" class="utility-quick-btn" title="Home">
+                <i class="ph-bold ph-house"></i>
+                <span>Home</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deleted Documents Table -->
+        <div class="utility-table-scroll">
+          <table class="user-table" id="deleted-docs-table">
+            <thead>
+              <tr>
+                <th style="width: 24%;">Document</th>
+                <th style="width: auto;">Location</th>
+                <th style="width: 110px;">Date</th>
+                <th style="width: 95px;">Time</th>
+                <th style="width: 80px;">By</th>
+                <th style="width: 90px;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <a class="utility-doc-link" href="#doc">
+                    <i class="ph-bold ph-file-doc utility-text-blue"></i>
+                    <span>sample_document_1.doc</span>
+                  </a>
+                </td>
+                <td>/UTILITY/SAMPLE FOLDER/DOCUMENTS/</td>
+                <td>29/04/2026</td>
+                <td>11:25:09</td>
+                <td>USER_A</td>
+                <td>
+                  <div class="utility-action-group">
+                    <button type="button" class="utility-icon-btn utility-icon-btn--danger btn-perm-delete" title="Delete Permanently"><i class="ph-bold ph-trash"></i></button>
+                    <button type="button" class="utility-icon-btn utility-icon-btn--restore btn-restore-doc" title="Restore"><i class="ph-bold ph-arrow-counter-clockwise"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="utility-doc-link" href="#doc">
+                    <i class="ph-bold ph-file-xls utility-text-green"></i>
+                    <span>sample_report_2.xls</span>
+                  </a>
+                </td>
+                <td>/UTILITY/SAMPLE FOLDER/REPORTS/</td>
+                <td>29/04/2026</td>
+                <td>11:25:51</td>
+                <td>USER_B</td>
+                <td>
+                  <div class="utility-action-group">
+                    <button type="button" class="utility-icon-btn utility-icon-btn--danger btn-perm-delete" title="Delete Permanently"><i class="ph-bold ph-trash"></i></button>
+                    <button type="button" class="utility-icon-btn utility-icon-btn--restore btn-restore-doc" title="Restore"><i class="ph-bold ph-arrow-counter-clockwise"></i></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const tbody = document.querySelector('#deleted-docs-table tbody');
+      const clearAllBtn = document.getElementById('btn-clear-all-deleted');
+
+      function checkEmpty() {
+        if (!tbody.querySelector('tr') || tbody.querySelector('.utility-empty-cell')) {
+          tbody.innerHTML = '<tr><td class="utility-empty-cell" colspan="6">No deleted documents found.</td></tr>';
+        }
+      }
+
+      tbody.addEventListener('click', function (e) {
+        const btn = e.target.closest('.btn-perm-delete, .btn-restore-doc');
+        if (!btn) return;
+        const row = btn.closest('tr');
+        const fileName = row ? row.querySelector('td:first-child')?.textContent.trim() : 'this document';
+        const isDelete = btn.classList.contains('btn-perm-delete');
+
+        Swal.fire({
+          title: isDelete ? 'Delete Permanently?' : 'Restore Document?',
+          text: isDelete
+            ? `Are you sure you want to permanently delete "${fileName}"?`
+            : `Are you sure you want to restore "${fileName}"?`,
+          icon: isDelete ? 'warning' : 'question',
+          showCancelButton: true,
+          confirmButtonColor: isDelete ? '#ef4444' : '#16a34a',
+          confirmButtonText: isDelete ? 'Yes, Delete' : 'Yes, Restore',
+          cancelButtonText: 'Cancel'
+        }).then((result) => {
+          if (result.isConfirmed) {
+            if (row) row.remove();
+            checkEmpty();
+            Swal.fire({
+              icon: 'success',
+              title: isDelete ? 'Deleted!' : 'Restored!',
+              text: isDelete
+                ? `"${fileName}" has been permanently deleted.`
+                : `"${fileName}" has been restored.`,
+              timer: 1500,
+              showConfirmButton: false
+            });
+          }
+        });
+      });
+
+      clearAllBtn.addEventListener('click', function () {
+        if (tbody.querySelector('.utility-empty-cell')) {
+          Swal.fire({
+            icon: 'info',
+            title: 'Already Empty',
+            text: 'There are no deleted documents to clear.'
+          });
+          return;
+        }
+
+        Swal.fire({
+          title: 'Delete All Documents?',
+          text: 'This will permanently delete all deleted documents from the list.',
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#ef4444',
+          confirmButtonText: 'Yes, Delete All',
+          cancelButtonText: 'Cancel'
+        }).then((result) => {
+          if (result.isConfirmed) {
+            tbody.innerHTML = '<tr><td class="utility-empty-cell" colspan="6">No deleted documents found.</td></tr>';
+            Swal.fire({
+              icon: 'success',
+              title: 'Deleted!',
+              text: 'All deleted documents have been permanently deleted.',
+              timer: 1500,
+              showConfirmButton: false
+            });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>

@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="utility.css">
 
   <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/vendor/sweetalert2.all.min.js"></script>
   <script src="../../js/theme-control.js"></script>
   <script src="../../js/sidebar.js" defer></script>
   <script src="../../js/header.js" defer></script>
@@ -30,7 +31,7 @@
 
   <main class="main-wrapper">
     <!-- Header Placeholder -->
-    <div id="header-container" data-title="Department Tour Detail" data-back="utility.html"></div>
+    <div id="header-container" data-title="Department Tour Detail" data-breadcrumb="Utility:utility.html,Department Tour Detail:active" data-back="utility.html"></div>
 
     <div class="dashboard-content dashboard-scroll">
       <div class="utility-page-content">
@@ -75,17 +76,43 @@
           <table class="user-table">
             <thead>
               <tr>
-                <th>Sr</th>
-                <th>Name / Ecno</th>
-                <th>Des.</th>
-                <th>Period / Total Days</th>
-                <th>Purpose</th>
-                <th>Company / Place</th>
+                <th rowspan="2" style="width: 50px;">Sr</th>
+                <th style="width: 160px;">Name</th>
+                <th rowspan="2" style="width: 100px;">Des.</th>
+                <th style="width: 150px;">Period</th>
+                <th rowspan="2" style="width: auto;">Purpose</th>
+                <th style="width: 220px;">Company</th>
+              </tr>
+              <tr>
+                <th>Ecno</th>
+                <th>Total Days</th>
+                <th>Place</th>
               </tr>
             </thead>
             <tbody id="tour-table-body">
               <tr>
-                <td class="utility-empty-cell" colspan="6" >No tour records for this month. Click + Add to create one.</td>
+                <td>1</td>
+                <td><div class="user-table-cell-stack"><span>Sample Engineer 1</span><span>10856</span></div></td>
+                <td>Sr. Eng.</td>
+                <td><div class="user-table-cell-stack"><span>04/12/2026 - 06/12/2026</span><span>3 Days</span></div></td>
+                <td>DCS Analyzer Calibration &amp; Vendor FAT Inspection</td>
+                <td><div class="user-table-cell-stack"><span>Yokogawa India Ltd.</span><span>Bengaluru</span></div></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><div class="user-table-cell-stack"><span>Sample Engineer 2</span><span>10924</span></div></td>
+                <td>Eng. (I)</td>
+                <td><div class="user-table-cell-stack"><span>12/12/2026 - 13/12/2026</span><span>2 Days</span></div></td>
+                <td>Control Valve Overhaul &amp; Actuator Testing</td>
+                <td><div class="user-table-cell-stack"><span>Emerson Process Mgmt.</span><span>Vadodara</span></div></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><div class="user-table-cell-stack"><span>Sample Engineer 3</span><span>11042</span></div></td>
+                <td>Tech. (I)</td>
+                <td><div class="user-table-cell-stack"><span>20/12/2026 - 21/12/2026</span><span>2 Days</span></div></td>
+                <td>Safety PLC Hardware Spares Procurement</td>
+                <td><div class="user-table-cell-stack"><span>Honeywell Automation</span><span>Pune</span></div></td>
               </tr>
             </tbody>
           </table>
@@ -116,7 +143,7 @@
             </div>
             <div>
               <label class="gnfc-modal-label utility-no-transform" for="tour-days">Total Days</label>
-              <input type="number" id="tour-days" class="gnfc-modal-input" min="1" value="1" required>
+              <input type="number" id="tour-days" class="gnfc-modal-input" min="1" required>
             </div>
             <div>
               <label class="gnfc-modal-label utility-no-transform" for="tour-company">Company</label>
@@ -189,8 +216,16 @@
 
   <script>
     (function () {
+      const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
       const monthSelect = document.getElementById('tour-month-select');
       const yearSelect = document.getElementById('tour-year-select');
+      const monthLabel = document.getElementById('tour-month-label');
+
+      function updateMonthHeader() {
+        const mIdx = parseInt(monthSelect.value, 10);
+        const yr = parseInt(yearSelect.value, 10);
+        monthLabel.textContent = MONTHS[mIdx] + ' ' + yr;
+      }
 
       document.getElementById('tour-prev-month').addEventListener('click', function () {
         let m = parseInt(monthSelect.value, 10) - 1;
@@ -200,6 +235,7 @@
         if (yearSelect.querySelector('option[value="' + y + '"]')) {
           yearSelect.value = y;
         }
+        updateMonthHeader();
       });
 
       document.getElementById('tour-next-month').addEventListener('click', function () {
@@ -210,15 +246,17 @@
         if (yearSelect.querySelector('option[value="' + y + '"]')) {
           yearSelect.value = y;
         }
+        updateMonthHeader();
       });
+
+      monthSelect.addEventListener('change', updateMonthHeader);
+      yearSelect.addEventListener('change', updateMonthHeader);
 
       const modal = document.getElementById('add-tour-modal');
       const openBtn = document.getElementById('btn-add-tour');
       const closeBtn = document.getElementById('close-tour-modal');
       const cancelBtn = document.getElementById('cancel-tour-modal');
       const form = document.getElementById('add-tour-form');
-      const tbody = document.getElementById('tour-table-body');
-      let rowCount = 0;
 
       function openModal() { modal.classList.add('is-open'); }
       function closeModal() { modal.classList.remove('is-open'); }
@@ -232,19 +270,15 @@
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        if (rowCount === 0) tbody.innerHTML = '';
-        rowCount++;
-        const tr = document.createElement('tr');
-        tr.innerHTML =
-          '<td>' + rowCount + '</td>' +
-          '<td>ENG_TESTER / 10856</td>' +
-          '<td>ENG</td>' +
-          '<td>' + document.getElementById('tour-period').value + ' (' + document.getElementById('tour-days').value + ' Days)</td>' +
-          '<td>' + document.getElementById('tour-purpose').value + '</td>' +
-          '<td>' + document.getElementById('tour-company').value + ' / ' + document.getElementById('tour-place').value + '</td>';
-        tbody.appendChild(tr);
         closeModal();
         form.reset();
+        Swal.fire({
+          icon: 'success',
+          title: 'Saved!',
+          text: 'Tour detail has been saved.',
+          timer: 1500,
+          showConfirmButton: false
+        });
       });
     })();
   </script>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Industry Information | GNFC Instrument Web World</title>
+
+  <link rel="stylesheet" href="../../css/phosphor.css">
+  <link rel="stylesheet" href="../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/pages/style.css">
+  <link rel="stylesheet" href="../../css/modal-ui.css">
+  <link rel="stylesheet" href="utility.css">
+
+  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/vendor/sweetalert2.all.min.js"></script>
+  <script src="../../js/theme-control.js"></script>
+  <script src="../../js/sidebar.js" defer></script>
+  <script src="../../js/header.js" defer></script>
+  <script>
+    window.activePage = 'utility';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="Industry Information" data-breadcrumb="Utility:utility.html,Industry Information:active" data-back="utility.html"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="utility-page-content">
+
+        <!-- Page Header -->
+        <div class="utility-page-header">
+          <div>
+            <h1 class="utility-page-title">Industry Information</h1>
+          </div>
+          <div class="utility-flex-row utility-flex-row--gap-10">
+            <button type="button" id="btn-add-industry" class="utility-quick-btn utility-quick-btn--primary">
+              <i class="ph-bold ph-plus"></i>
+              <span>Add</span>
+            </button>
+            <a href="utility.html" class="utility-quick-btn" title="Home">
+              <i class="ph-bold ph-house"></i>
+              <span>Home</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 8-Filter Search Section -->
+        <div class="utility-industry-filter-card">
+          <div class="utility-industry-filter-grid">
+            <div class="utility-industry-filter-field">
+              <label class="gnfc-modal-label utility-no-transform" for="filter-item">Search By Item</label>
+              <input type="text" id="filter-item" class="gnfc-modal-input" placeholder="e.g. DCS, PLC, Valves...">
+            </div>
+            <div class="utility-industry-filter-field">
+              <label class="gnfc-modal-label utility-no-transform" for="filter-person">Search By Person</label>
+              <input type="text" id="filter-person" class="gnfc-modal-input" placeholder="Contact person name...">
+            </div>
+            <div class="utility-industry-filter-field">
+              <label class="gnfc-modal-label utility-no-transform" for="filter-party">Search By Party</label>
+              <input type="text" id="filter-party" class="gnfc-modal-input" placeholder="Industry name...">
+            </div>
+            <div class="utility-industry-filter-field">
+              <label class="gnfc-modal-label utility-no-transform" for="filter-address">Search By Address</label>
+              <input type="text" id="filter-address" class="gnfc-modal-input" placeholder="Address...">
+            </div>
+            <div class="utility-industry-filter-field">
+              <label class="gnfc-modal-label utility-no-transform" for="filter-city">Search By City</label>
+              <input type="text" id="filter-city" class="gnfc-modal-input" placeholder="City...">
+            </div>
+            <div class="utility-industry-filter-field">
+              <label class="gnfc-modal-label utility-no-transform" for="filter-dealer">Search By Dealer/Representative</label>
+              <input type="text" id="filter-dealer" class="gnfc-modal-input" placeholder="Dealer / Representative...">
+            </div>
+            <div class="utility-industry-filter-field">
+              <label class="gnfc-modal-label utility-no-transform" for="filter-date-before">Search By Date Before</label>
+              <input type="date" id="filter-date-before" class="gnfc-modal-input">
+            </div>
+            <div class="utility-industry-filter-field">
+              <label class="gnfc-modal-label utility-no-transform" for="filter-date-after">Search By Date After</label>
+              <input type="date" id="filter-date-after" class="gnfc-modal-input">
+            </div>
+          </div>
+          <div class="utility-industry-filter-actions">
+            <button type="button" id="btn-industry-reset" class="utility-quick-btn">
+              <i class="ph-bold ph-arrow-counter-clockwise"></i>
+              <span>Reset</span>
+            </button>
+            <button type="button" id="btn-industry-search" class="utility-quick-btn utility-quick-btn--primary">
+              <i class="ph-bold ph-magnifying-glass"></i>
+              <span>Search</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Industry Information Table -->
+        <div class="utility-table-scroll">
+          <table class="user-table" id="industry-table">
+            <thead>
+              <tr>
+                <th style="width: 55px;">Sr</th>
+                <th style="width: 20%;">Industry Name</th>
+                <th style="width: 16%;">Item</th>
+                <th style="width: 32%;">Address</th>
+                <th style="width: auto;">Contact Persons</th>
+              </tr>
+            </thead>
+            <tbody id="industry-tbody">
+              <tr data-id="1" data-name="Sample Industry 1" data-item="Sample Item 1 (DCS, PLC)" data-address="Sample Plot 101, Industrial Area, City A - 100001" data-phone="011-12345678" data-website="www.sample1.example.com" data-person="Sample Person 1" data-mobile="9800000001" data-city="City A" data-entry-date="2026-02-01" data-fax="011-12345679" data-email="contact1@example.com" data-notes="Sample note 1" data-dealer="Sample Dealer 1">
+                <td class="user-table-center"><button type="button" class="utility-industry-sr-btn btn-edit-industry" data-id="1" title="Edit Record">1</button></td>
+                <td>Sample Industry 1</td>
+                <td>Sample Item 1 (DCS, PLC)</td>
+                <td>
+                  <div class="utility-industry-meta-list">
+                    <div>Sample Plot 101, Industrial Area, City A - 100001</div>
+                    <div class="utility-industry-meta-line"><strong>Phone:</strong> 011-12345678</div>
+                    <div class="utility-industry-meta-line"><strong>Website:</strong> www.sample1.example.com</div>
+                    <div class="utility-industry-meta-line"><strong>Date:</strong> 01/02/2026</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="utility-industry-meta-list">
+                    <div class="utility-industry-meta-line"><strong>Contact Person:</strong> Sample Person 1</div>
+                    <div class="utility-industry-meta-line"><strong>Mobile:</strong> 9800000001</div>
+                    <div class="utility-industry-meta-line"><strong>Contact Fax:</strong> 011-12345679</div>
+                    <div class="utility-industry-meta-line"><strong>Email:</strong> contact1@example.com</div>
+                    <div class="utility-industry-meta-line"><strong>City:</strong> City A</div>
+                    <div class="utility-industry-meta-line"><strong>Dealer/Representative Of:</strong> Sample Dealer 1</div>
+                  </div>
+                </td>
+              </tr>
+              <tr data-id="2" data-name="Sample Industry 2" data-item="Sample Item 2 (Valves, Transmitters)" data-address="Sample Plot 202, Industrial Estate, City B - 200002" data-phone="022-87654321" data-website="www.sample2.example.com" data-person="Sample Person 2" data-mobile="9800000002" data-city="City B" data-entry-date="2026-05-15" data-fax="022-87654322" data-email="contact2@example.com" data-notes="Sample note 2" data-dealer="Sample Dealer 2">
+                <td class="user-table-center"><button type="button" class="utility-industry-sr-btn btn-edit-industry" data-id="2" title="Edit Record">2</button></td>
+                <td>Sample Industry 2</td>
+                <td>Sample Item 2 (Valves, Transmitters)</td>
+                <td>
+                  <div class="utility-industry-meta-list">
+                    <div>Sample Plot 202, Industrial Estate, City B - 200002</div>
+                    <div class="utility-industry-meta-line"><strong>Phone:</strong> 022-87654321</div>
+                    <div class="utility-industry-meta-line"><strong>Website:</strong> www.sample2.example.com</div>
+                    <div class="utility-industry-meta-line"><strong>Date:</strong> 15/05/2026</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="utility-industry-meta-list">
+                    <div class="utility-industry-meta-line"><strong>Contact Person:</strong> Sample Person 2</div>
+                    <div class="utility-industry-meta-line"><strong>Mobile:</strong> 9800000002</div>
+                    <div class="utility-industry-meta-line"><strong>Contact Fax:</strong> 022-87654322</div>
+                    <div class="utility-industry-meta-line"><strong>Email:</strong> contact2@example.com</div>
+                    <div class="utility-industry-meta-line"><strong>City:</strong> City B</div>
+                    <div class="utility-industry-meta-line"><strong>Dealer/Representative Of:</strong> Sample Dealer 2</div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Add / Edit Industry Information Modal -->
+  <div id="modal-industry-form" class="gnfc-modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="gnfc-modal-shell gnfc-modal-shell--wide">
+      <div class="gnfc-modal-header">
+        <h2 class="gnfc-modal-title" id="industry-modal-title">Add Industry Information</h2>
+        <button type="button" id="btn-close-industry-modal" class="gnfc-modal-close" aria-label="Close">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+
+      <form id="industry-form">
+        <div class="gnfc-modal-body">
+          <div class="utility-industry-form-grid">
+            <div class="utility-industry-form-full">
+              <label class="gnfc-modal-label utility-no-transform" for="ind-name">Industry Name</label>
+              <input type="text" id="ind-name" class="gnfc-modal-input" required>
+            </div>
+
+            <div>
+              <label class="gnfc-modal-label utility-no-transform" for="ind-address">Address</label>
+              <textarea id="ind-address" class="gnfc-modal-input" rows="3"></textarea>
+            </div>
+            <div>
+              <label class="gnfc-modal-label utility-no-transform" for="ind-item">Item</label>
+              <textarea id="ind-item" class="gnfc-modal-input" rows="3"></textarea>
+            </div>
+
+            <div>
+              <label class="gnfc-modal-label utility-no-transform" for="ind-phone">Phone</label>
+              <input type="text" id="ind-phone" class="gnfc-modal-input">
+            </div>
+            <div>
+              <label class="gnfc-modal-label utility-no-transform" for="ind-website">Website</label>
+              <input type="text" id="ind-website" class="gnfc-modal-input" placeholder="e.g. www.example.com">
+            </div>
+
+            <div>
+              <label class="gnfc-modal-label utility-no-transform" for="ind-contact-person">Contact Person</label>
+              <input type="text" id="ind-contact-person" class="gnfc-modal-input">
+            </div>
+            <div>
+              <label class="gnfc-modal-label utility-no-transform" for="ind-mobile">Mobile / Phone</label>
+              <input type="text" id="ind-mobile" class="gnfc-modal-input">
+            </div>
+
+            <div>
+              <label class="gnfc-modal-label utility-no-transform" for="ind-city">City</label>
+              <input type="text" id="ind-city" class="gnfc-modal-input">
+            </div>
+            <div>
+              <label class="gnfc-modal-label utility-no-transform" for="ind-entry-date">Entry Date</label>
+              <input type="date" id="ind-entry-date" class="gnfc-modal-input">
+            </div>
+
+            <div>
+              <label class="gnfc-modal-label utility-no-transform" for="ind-fax">Fax</label>
+              <input type="text" id="ind-fax" class="gnfc-modal-input">
+            </div>
+            <div>
+              <label class="gnfc-modal-label utility-no-transform" for="ind-email">Email</label>
+              <input type="email" id="ind-email" class="gnfc-modal-input" placeholder="contact@example.com">
+            </div>
+
+            <div>
+              <label class="gnfc-modal-label utility-no-transform" for="ind-notes">Other Notes</label>
+              <input type="text" id="ind-notes" class="gnfc-modal-input">
+            </div>
+            <div>
+              <label class="gnfc-modal-label utility-no-transform" for="ind-dealer">Dealer/Representative Of</label>
+              <input type="text" id="ind-dealer" class="gnfc-modal-input">
+            </div>
+          </div>
+        </div>
+
+        <div class="gnfc-modal-footer">
+          <button type="button" id="btn-delete-industry" class="gnfc-modal-btn gnfc-modal-btn-danger gnfc-modal-btn-left utility-hidden">
+            <i class="ph-bold ph-trash"></i> Delete
+          </button>
+          <button type="button" id="btn-cancel-industry" class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+          <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary">
+            <i class="ph-bold ph-floppy-disk"></i> Save
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let editingRow = null;
+
+      const tbody = document.getElementById('industry-tbody');
+      const modal = document.getElementById('modal-industry-form');
+      const modalTitle = document.getElementById('industry-modal-title');
+      const form = document.getElementById('industry-form');
+      const deleteBtn = document.getElementById('btn-delete-industry');
+
+      const fItem = document.getElementById('filter-item');
+      const fPerson = document.getElementById('filter-person');
+      const fParty = document.getElementById('filter-party');
+      const fAddress = document.getElementById('filter-address');
+      const fCity = document.getElementById('filter-city');
+      const fDealer = document.getElementById('filter-dealer');
+      const fDateBefore = document.getElementById('filter-date-before');
+      const fDateAfter = document.getElementById('filter-date-after');
+
+      function filterRows() {
+        const qItem = fItem.value.trim().toLowerCase();
+        const qPerson = fPerson.value.trim().toLowerCase();
+        const qParty = fParty.value.trim().toLowerCase();
+        const qAddress = fAddress.value.trim().toLowerCase();
+        const qCity = fCity.value.trim().toLowerCase();
+        const qDealer = fDealer.value.trim().toLowerCase();
+        const qBefore = fDateBefore.value;
+        const qAfter = fDateAfter.value;
+
+        Array.from(tbody.querySelectorAll('tr')).forEach(tr => {
+          const item = (tr.dataset.item || '').toLowerCase();
+          const person = (tr.dataset.person || '').toLowerCase();
+          const party = (tr.dataset.name || '').toLowerCase();
+          const address = (tr.dataset.address || '').toLowerCase();
+          const city = (tr.dataset.city || '').toLowerCase();
+          const dealer = (tr.dataset.dealer || '').toLowerCase();
+          const entryDate = tr.dataset.entryDate || '';
+
+          let visible = true;
+          if (qItem && !item.includes(qItem)) visible = false;
+          if (qPerson && !person.includes(qPerson)) visible = false;
+          if (qParty && !party.includes(qParty)) visible = false;
+          if (qAddress && !address.includes(qAddress)) visible = false;
+          if (qCity && !city.includes(qCity)) visible = false;
+          if (qDealer && !dealer.includes(qDealer)) visible = false;
+          if (qBefore && entryDate && entryDate > qBefore) visible = false;
+          if (qAfter && entryDate && entryDate < qAfter) visible = false;
+
+          tr.classList.toggle('utility-hidden', !visible);
+        });
+      }
+
+      function openAddModal() {
+        editingRow = null;
+        modalTitle.textContent = 'Add Industry Information';
+        form.reset();
+        deleteBtn.classList.add('utility-hidden');
+        modal.classList.add('is-open');
+      }
+
+      function openEditModal(tr) {
+        if (!tr) return;
+        editingRow = tr;
+        modalTitle.textContent = 'Edit Industry Information';
+        document.getElementById('ind-name').value = tr.dataset.name || '';
+        document.getElementById('ind-address').value = tr.dataset.address || '';
+        document.getElementById('ind-item').value = tr.dataset.item || '';
+        document.getElementById('ind-phone').value = tr.dataset.phone || '';
+        document.getElementById('ind-website').value = tr.dataset.website || '';
+        document.getElementById('ind-contact-person').value = tr.dataset.person || '';
+        document.getElementById('ind-mobile').value = tr.dataset.mobile || '';
+        document.getElementById('ind-city').value = tr.dataset.city || '';
+        document.getElementById('ind-entry-date').value = tr.dataset.entryDate || '';
+        document.getElementById('ind-fax').value = tr.dataset.fax || '';
+        document.getElementById('ind-email').value = tr.dataset.email || '';
+        document.getElementById('ind-notes').value = tr.dataset.notes || '';
+        document.getElementById('ind-dealer').value = tr.dataset.dealer || '';
+        deleteBtn.classList.remove('utility-hidden');
+        modal.classList.add('is-open');
+      }
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        editingRow = null;
+      }
+
+      document.getElementById('btn-add-industry').addEventListener('click', openAddModal);
+      document.getElementById('btn-close-industry-modal').addEventListener('click', closeModal);
+      document.getElementById('btn-cancel-industry').addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      tbody.addEventListener('click', function (e) {
+        const btn = e.target.closest('.btn-edit-industry');
+        if (!btn) return;
+        openEditModal(btn.closest('tr'));
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        closeModal();
+        Swal.fire({
+          icon: 'success',
+          title: 'Saved!',
+          text: 'Industry information has been saved.',
+          timer: 1500,
+          showConfirmButton: false
+        });
+      });
+
+      deleteBtn.addEventListener('click', function () {
+        if (!editingRow) return;
+        const name = editingRow.dataset.name || 'Record';
+        Swal.fire({
+          icon: 'warning',
+          title: 'Delete "' + name + '"?',
+          text: 'Are you sure you want to delete this industry record?',
+          showCancelButton: true,
+          confirmButtonText: 'Yes, Delete',
+          cancelButtonText: 'Cancel',
+          confirmButtonColor: '#ef4444'
+        }).then(result => {
+          if (!result.isConfirmed) return;
+          editingRow.remove();
+          closeModal();
+          Swal.fire({
+            icon: 'success',
+            title: 'Deleted!',
+            text: 'Industry record has been deleted.',
+            timer: 1500,
+            showConfirmButton: false
+          });
+        });
+      });
+
+      document.getElementById('btn-industry-search').addEventListener('click', filterRows);
+      document.getElementById('btn-industry-reset').addEventListener('click', function () {
+        [fItem, fPerson, fParty, fAddress, fCity, fDealer, fDateBefore, fDateAfter].forEach(el => {
+          el.value = '';
+        });
+        filterRows();
+      });
+
+      [fItem, fPerson, fParty, fAddress, fCity, fDealer].forEach(input => {
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            filterRows();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>

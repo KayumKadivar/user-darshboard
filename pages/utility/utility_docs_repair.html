@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Repair Document Names | GNFC Instrument</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="../../css/phosphor.css">
+  <link rel="stylesheet" href="../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/pages/style.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="utility.css">
+
+  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/vendor/sweetalert2.all.min.js"></script>
+  <script src="../../js/theme-control.js"></script>
+  <script src="../../js/sidebar.js" defer></script>
+  <script src="../../js/header.js" defer></script>
+
+  <script>
+    window.activePage = 'utility';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar Container -->
+  <div class="sidebar-container"></div>
+
+  <main class="main-wrapper">
+    <!-- Header Placeholder -->
+    <div id="header-container" data-title="Repair Document Names" data-breadcrumb="Utility:utility.html,Utility Documents:utility_docs.html,Repair Names:active" data-back="utility_docs.html"></div>
+
+    <div class="dashboard-content dashboard-scroll">
+      <div class="utility-page-content">
+
+        <!-- Page Header Card -->
+        <div class="utility-explorer-strip">
+          <div class="utility-explorer-top">
+            <div class="utility-explorer-title-wrap">
+              <i class="ph-fill ph-wrench utility-explorer-icon"></i>
+              <h1 class="utility-explorer-title">Document tracking system: IIMS</h1>
+            </div>
+            <div class="utility-flex-row utility-flex-row--gap-12">
+              <div class="utility-explorer-path">UTILITY / DOCUMENTS / REPAIR</div>
+              <a href="utility.html" class="utility-quick-btn" title="Home">
+                <i class="ph-bold ph-house"></i>
+                <span>Home</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Repair Tool Card -->
+        <div class="utility-detail-card utility-detail-card--auto">
+          <div class="utility-description-box">
+            This tool will repair all file names which contain invalid characters in their name. Always run "Repair" whenever you encounter error while opening a folder.
+          </div>
+
+          <div class="utility-flex-row utility-flex-row--gap-12">
+            <label for="repair-folder-select" class="utility-text-strong utility-text-md">Select Folder :</label>
+            <select id="repair-folder-select" class="utility-select utility-select--wide utility-h-36">
+              <option value="ALL">ALL</option>
+              <option value="/UTILITY/SAMPLE FOLDER/DOCUMENTS/">/UTILITY/SAMPLE FOLDER/DOCUMENTS/</option>
+              <option value="/UTILITY/SAMPLE FOLDER/REPORTS/">/UTILITY/SAMPLE FOLDER/REPORTS/</option>
+            </select>
+            <button type="button" id="btn-run-repair" class="utility-quick-btn utility-quick-btn--primary utility-h-36">
+              <i class="ph-bold ph-check"></i>
+              <span>Repair</span>
+            </button>
+            <a href="utility_docs.html" class="utility-quick-btn utility-h-36">
+              <span>Cancel</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      document.getElementById('btn-run-repair').addEventListener('click', function () {
+        const folder = document.getElementById('repair-folder-select').value;
+        Swal.fire({
+          icon: 'success',
+          title: 'Repair Completed!',
+          text: `All filenames in "${folder}" have been checked and repaired.`,
+          confirmButtonText: 'OK'
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>
