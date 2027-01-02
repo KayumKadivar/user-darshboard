@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Assign Today CMS | GNFC E-Logbook</title>
+  <title>Assign CMS | GNFC E-Logbook</title>
 
   <!-- Shared Styles -->
   <link rel="stylesheet" href="../../../css/phosphor.css">
@@ -34,8 +34,8 @@
   <main class="main-wrapper plant-page__main">
 
     <!-- Top Dynamic Header -->
-    <div id="header-container" data-title="Assign Today CMS"
-      data-breadcrumb="Logbook:../technicianlogbook.html,CMS Logbook:cms_logbook.html,Assign Today:active"
+    <div id="header-container" data-title="Assign CMS"
+      data-breadcrumb="Logbook:../technicianlogbook.html,CMS Logbook:cms_logbook.html,Assign:active"
       data-back="cms_logbook.html"></div>
 
     <div class="dashboard-content dashboard-scroll">
@@ -67,66 +67,35 @@
         <div class="assign-form-card">
           <div class="assign-form-header">
             <i class="ph-duotone ph-note-pencil color-blue font-16px"></i>
-            <span class="fw-700 color-primary font-14px">JOB ASSIGNMENT FORM</span>
+            <span class="fw-700 color-primary font-14px">Job Assignment</span>
           </div>
 
-          <form id="assign-today-cms-form" class="form-grid grid-cols-12 p-16px">
-            <!-- Row 1: Date, Assigned to, By -->
-            <div class="col-span-4">
-              <label class="gnfc-modal-label">Date <span class="required">*</span></label>
+          <form id="assign-today-cms-form" class="form-grid grid-cols-12 p-16px gap-12px">
+            <!-- Row 1: Date, Assigned to, By, Plant -->
+            <div class="col-span-3">
+              <label class="gnfc-modal-label text-none">Date <span class="required">*</span></label>
               <input type="text" class="gnfc-modal-input" id="assign-date" value="16/06/2026" required>
             </div>
-            <div class="col-span-4">
-              <label class="gnfc-modal-label">Assigned to <span class="required">*</span></label>
-              <div class="flex flex-col gap-6px">
-                <select id="assigned-to-select" class="gnfc-modal-input">
-                  <option value="">Select Tech</option>
-                  <option value="MHT">MHT</option>
-                  <option value="RKN">RKN</option>
-                  <option value="BDR">BDR</option>
-                  <option value="TKC">TKC</option>
-                  <option value="JMD">JMD</option>
-                  <option value="KBD">KBD</option>
-                  <option value="BSU">BSU</option>
-                  <option value="TMV">TMV</option>
-                </select>
-              </div>
-            </div>
-            <div class="col-span-4">
-              <label class="gnfc-modal-label">By</label>
-              <input type="text" class="gnfc-modal-input" id="by-input" value="ENG_TESTER" readonly style="background-color: var(--bg-secondary);">
-            </div>
-
-            <!-- Row 2: Tag No (Search input + select dropdown) -->
-            <div class="col-span-12">
-              <label class="gnfc-modal-label">TAG NO</label>
-              <div class="flex items-center gap-8px">
-                <input id="tag-no-search" type="text" placeholder="Search Tag..." class="gnfc-modal-input  flex-1">
-                <div class="flex-1">
-                  <select id="tag-no-select" class="gnfc-modal-input">
-                    <option value="">-- Select --</option>
-                    <option value="NOTAG">NOTAG</option>
-                    <option value="CMS-TAG-101">CMS-TAG-101</option>
-                    <option value="CMS-TAG-102">CMS-TAG-102</option>
-                    <option value="CMS-TAG-103">CMS-TAG-103</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-
-            <!-- Row 3: Make, Plant -->
-            <div class="col-span-6">
-              <label class="gnfc-modal-label">Make</label>
-              <select id="make-select" class="gnfc-modal-input">
-                <option value="">-- Select Make --</option>
-                <option value="ABB">ABB</option>
-                <option value="YOKOGAWA">YOKOGAWA</option>
-                <option value="EMERSON">EMERSON</option>
-                <option value="HONEYWELL">HONEYWELL</option>
+            <div class="col-span-3">
+              <label class="gnfc-modal-label text-none">Assigned to <span class="required">*</span></label>
+              <select id="assigned-to-select" class="gnfc-modal-input">
+                <option value="">Select Tech</option>
+                <option value="MHT">MHT</option>
+                <option value="RKN">RKN</option>
+                <option value="BDR">BDR</option>
+                <option value="TKC">TKC</option>
+                <option value="JMD">JMD</option>
+                <option value="KBD">KBD</option>
+                <option value="BSU">BSU</option>
+                <option value="TMV">TMV</option>
               </select>
             </div>
-            <div class="col-span-6">
-              <label class="gnfc-modal-label">Plant</label>
+            <div class="col-span-3">
+              <label class="gnfc-modal-label text-none">By</label>
+              <input type="text" class="gnfc-modal-input" id="by-input" value="ENG_TESTER" readonly>
+            </div>
+            <div class="col-span-3">
+              <label class="gnfc-modal-label text-none">Plant</label>
               <select id="plant-select" class="gnfc-modal-input">
                 <option value="">-- Select Plant --</option>
                 <option value="UREA">UREA</option>
@@ -138,37 +107,69 @@
               </select>
             </div>
 
-            <!-- Row 4: Job -->
-            <div class="col-span-12">
-              <label class="gnfc-modal-label">Job <span class="required">*</span></label>
-              <textarea id="job-textarea" rows="3" class="gnfc-modal-input" placeholder="Enter job description..." required></textarea>
+            <!-- Row 2: Tag No & Make -->
+            <div class="col-span-8">
+              <label class="gnfc-modal-label text-none">Tag No</label>
+              <div class="flex items-center gap-8px">
+                <input id="tag-no-search" type="text" placeholder="Search Tag..." class="gnfc-modal-input flex-1">
+                <select id="tag-no-select" class="gnfc-modal-input flex-1">
+                  <option value="">-- Select --</option>
+                  <option value="NOTAG">NOTAG</option>
+                  <option value="CMS-TAG-101">CMS-TAG-101</option>
+                  <option value="CMS-TAG-102">CMS-TAG-102</option>
+                  <option value="CMS-TAG-103">CMS-TAG-103</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-span-4">
+              <label class="gnfc-modal-label text-none">Make</label>
+              <select id="make-select" class="gnfc-modal-input">
+                <option value="">-- Select Make --</option>
+                <option value="ABB">ABB</option>
+                <option value="YOKOGAWA">YOKOGAWA</option>
+                <option value="EMERSON">EMERSON</option>
+                <option value="HONEYWELL">HONEYWELL</option>
+              </select>
             </div>
 
-            <!-- Form Buttons inside grid footer -->
-            <div class="assign-form-footer col-span-12 flex justify-end gap-12px" style="border-top: 1px solid var(--border-color); margin-top: 8px;">
-              <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary">Save</button>
+            <!-- Row 3: Job -->
+            <div class="col-span-12">
+              <label class="gnfc-modal-label text-none">Job <span class="required">*</span></label>
+              <textarea id="job-textarea" rows="2" class="gnfc-modal-input" placeholder="Enter job description..." required></textarea>
+            </div>
+
+            <!-- Form Buttons -->
+            <div class="assign-form-footer col-span-12 flex justify-end gap-12px" style="border-top: 1px solid var(--app-border); padding-top: 12px; margin-top: 4px;">
               <button type="button" id="btn-cancel" class="gnfc-modal-btn gnfc-modal-btn-secondary">Cancel</button>
+              <button type="submit" class="gnfc-modal-btn gnfc-modal-btn-primary">Save</button>
             </div>
           </form>
         </div>
 
         <!-- Weekly Pending Jobs Section -->
-        <div class="ui-card" style="background-color: var(--card-bg);">
-          <div class="text-center mb-10px">
-            <h3 class="font-16px fw-700 color-primary uppercase">Weekly Pending Jobs</h3>
-          </div>
+        <section class="plant-table-card">
+          <div class="plant-table-container">
+            <div class="plant-table-card__header">
+              <div class="plant-table-card__summary">
+                <i class="ph-fill ph-table" aria-hidden="true"></i>
+                <span class="plant-table-card__title">Weekly Pending Jobs</span>
+              </div>
+              <div class="plant-table-card__actions">
+                <span class="record-count">3 Records</span>
+              </div>
+            </div>
           <div class="user-table-wrapper max-h-50vh">
-            <table class="user-table min-w-1000px" id="pending-jobs-table">
+            <table class="user-table min-w-1440px" id="pending-jobs-table">
               <thead>
                 <tr>
-                  <th class="user-table-center w-50px">SrNo</th>
-                  <th class="user-table-center w-120px">DATE</th>
-                  <th class="w-150px">Tag</th>
-                  <th class="w-180px">JOB</th>
-                  <th>Description</th>
-                  <th class="user-table-center w-120px">Status</th>
-                  <th class="user-table-center w-100px">Tech</th>
-                  <th class="user-table-center w-120px">ReAssign</th>
+                  <th class="user-table-center" style="width: 60px;">Sr No</th>
+                  <th class="user-table-center" style="width: 80px;">DATE</th>
+                  <th style="width: 150px;">Tag</th>
+                  <th style="width: 25%">JOB</th>
+                  <th style="width: 30%;">Description</th>
+                  <th class="user-table-center" style="width: 80px;">Status</th>
+                  <th class="user-table-center" style="width: 80px;">Tech</th>
+                  <th class="user-table-center" style="width: 120px;">ReAssign</th>
                 </tr>
               </thead>
               <tbody>
@@ -212,6 +213,7 @@
             </table>
           </div>
         </div>
+        </section>
       </div>
     </div>
   </main>

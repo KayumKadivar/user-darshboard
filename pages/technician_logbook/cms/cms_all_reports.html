@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Report | CMS | GNFC</title>
+  <meta name="description" content="GNFC CMS Comprehensive All Report with Multi-Criteria Filtering">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../../../css/phosphor.css">
+  <link rel="stylesheet" href="../../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../../css/utilities.css">
+  <link rel="stylesheet" href="../../../css/common.css">
+  <link rel="stylesheet" href="../../../css/modal-ui.css">
+  <link rel="stylesheet" href="../../../css/pages/style.css">
+
+  <!-- JS Vendors -->
+  <script src="../../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../../js/vendor/sweetalert2.all.min.js"></script>
+  <script src="../../../js/theme-control.js"></script>
+  <script src="../../../js/sidebar.js" defer></script>
+  <script src="../../../js/header.js" defer></script>
+  <script src="../../../js/cms-nav.js" defer></script>
+
+  <script>
+    window.activeSidebar = 'technician_logbook';
+    window.activePage = 'all_reports';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Global Loader Overlay -->
+  <div id="data-loader-overlay" class="gnfc-global-loader hidden">
+    <i class="ph-bold ph-spinner gnfc-global-loader-icon"></i>
+    <div class="gnfc-global-loader-text">Generating Report...</div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar-container"></div>
+
+  <!-- Main -->
+  <main class="main-wrapper">
+
+    <!-- Header -->
+    <div id="header-container" data-title="All Report"
+      data-breadcrumb="Logbook:../technicianlogbook.html,CMS Logbook:cms_logbook.html,All Report:active"
+      data-back="cms_logbook.html"></div>
+
+    <!-- Page Content -->
+    <section class="dashboard-content">
+
+      <!-- Plant Navigation -->
+      <div id="plant-nav-container"></div>
+
+      <!-- ── FILTER CARD (Merged from all 5 CMS Reports) ── -->
+      <div class="jt-filter-card">
+        <div class="jt-filter-body form-grid grid-cols-12">
+
+          <!-- Start Date (Monthly, Datewise, Namewise) -->
+          <div class="col-span-2">
+            <label class="gnfc-modal-label text-none" for="startDateFilter">Start Date</label>
+            <input type="date" id="startDateFilter" class="gnfc-modal-input" value="2026-05-01">
+          </div>
+
+          <!-- End Date (Monthly, Datewise, Namewise) -->
+          <div class="col-span-2">
+            <label class="gnfc-modal-label text-none" for="endDateFilter">End Date</label>
+            <input type="date" id="endDateFilter" class="gnfc-modal-input" value="2026-06-30">
+          </div>
+
+          <!-- Plantarea Option (Monthly) -->
+          <div class="col-span-2">
+            <label class="gnfc-modal-label text-none" for="plantareaFilter">Plantarea Option</label>
+            <select id="plantareaFilter" class="gnfc-modal-input">
+              <option value="exclude">Exclude Plantarea</option>
+              <option value="include">Include Plantarea</option>
+              <option value="only">Only Plantarea Wise</option>
+            </select>
+          </div>
+
+          <!-- Select Name (Namewise) -->
+          <div class="col-span-2">
+            <label class="gnfc-modal-label text-none" for="nameFilter">Select Name</label>
+            <select id="nameFilter" class="gnfc-modal-input">
+              <option value="">-- Select Name --</option>
+              <option value="USER_A">USER_A</option>
+              <option value="USER_B">USER_B</option>
+              <option value="TECH_1">TECH_1</option>
+              <option value="TECH_2">TECH_2</option>
+            </select>
+          </div>
+
+          <!-- Tag Number (Tag Wise Filter) -->
+          <div class="col-span-4">
+            <label class="gnfc-modal-label text-none" for="tagInputFilter">Tag Number</label>
+            <div class="flex items-center gap-8px">
+              <input type="text" id="tagInputFilter" class="gnfc-modal-input flex-1" placeholder="Search Tag...">
+              <select id="tagSelectFilter" class="gnfc-modal-input flex-1">
+                <option value="">-- Select --</option>
+                <option value="TAG-001">TAG-001</option>
+                <option value="TAG-002">TAG-002</option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── REPORT TABLE CARD ── -->
+      <div class="jt-table-card">
+        <div class="user-table-wrapper">
+          <table class="user-table" id="allReportTable">
+            <thead>
+              <tr>
+                <th rowspan="2" class="user-table-center" style="width: 45px;">Sr</th>
+                <th rowspan="2" class="user-table-center" style="width: 100px;">Date</th>
+                <th class="user-table-center" style="width: 120px;">Assign Job</th>
+                <th rowspan="2" class="user-table-center" style="width: 90px;">Plant</th>
+                <th rowspan="2" class="user-table-center" style="width: 110px;">Tag No</th>
+                <th rowspan="2" style="width: 30%;">Description</th>
+                <th class="user-table-center" style="width: 90px;">Tech</th>
+                <th rowspan="2" style="width: 28%;">Remarks</th>
+                <th rowspan="2" class="user-table-center" style="width: 80px;">OT Hour</th>
+              </tr>
+              <tr>
+                <th class="user-table-center user-table-border-right">Assign To</th>
+                <th class="user-table-center user-table-border-right">Eng</th>
+              </tr>
+            </thead>
+            <tbody id="allReportTableBody">
+              <tr class="user-table-row" data-date="2026-06-18" data-plant="PLANT_A" data-tag="TAG-001" data-tech="TECH_1" data-emg="false" data-has-remark="true">
+                <td class="user-table-center">1</td>
+                <td class="user-table-center">18/06/2026</td>
+                <td>
+                  <div class="user-table-cell-stack user-table-center">
+                    <div>PM</div>
+                    <div class="user-table-secondary user-table-blue">USER_A</div>
+                  </div>
+                </td>
+                <td class="user-table-center">PLANT_A</td>
+                <td class="user-table-center user-table-bold user-table-blue">TAG-001</td>
+                <td>Sample job description 1 for valve bearing inspection.</td>
+                <td>
+                  <div class="user-table-cell-stack user-table-center">
+                    <span>TECH_1</span>
+                    <span class="user-table-secondary">ENG_1</span>
+                  </div>
+                </td>
+                <td>Verified OK [written by : USER_A Date : 18/06/2026]</td>
+                <td class="user-table-center">1.0</td>
+              </tr>
+
+              <tr class="user-table-row" data-date="2026-05-29" data-plant="PLANT_B" data-tag="TAG-002" data-tech="TECH_2" data-emg="true" data-has-remark="false">
+                <td class="user-table-center">2</td>
+                <td class="user-table-center">29/05/2026</td>
+                <td>
+                  <div class="user-table-cell-stack user-table-center">
+                    <div>CM</div>
+                    <div class="user-table-secondary user-table-blue">USER_B</div>
+                  </div>
+                </td>
+                <td class="user-table-center">PLANT_B</td>
+                <td class="user-table-center user-table-bold user-table-blue">TAG-002</td>
+                <td>Sample job description 2 for actuator seal replacement.</td>
+                <td>
+                  <div class="user-table-cell-stack user-table-center">
+                    <span>TECH_2</span>
+                    <span class="user-table-secondary">ENG_2</span>
+                  </div>
+                </td>
+                <td>-</td>
+                <td class="user-table-center">2.5</td>
+              </tr>
+
+              <tr id="all-report-empty-row" class="hidden">
+                <td colspan="9" class="user-table-center" style="padding: 20px; color: var(--text-muted);">
+                  No records found.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    $(document).ready(function () {
+      function runFilter() {
+        const startDate = $('#startDateFilter').val();
+        const endDate = $('#endDateFilter').val();
+        const name = $('#nameFilter').val().trim().toUpperCase();
+        const tagNo = $('#tagInputFilter').val().trim().toUpperCase();
+
+        let visibleCount = 0;
+
+        $('#allReportTableBody tr.user-table-row').each(function () {
+          const $row = $(this);
+          const rowDate = $row.data('date') || '';
+          const rowTag = String($row.data('tag') || '').toUpperCase();
+          const rowText = $row.text().toUpperCase();
+
+          let match = true;
+          if (startDate && rowDate && rowDate < startDate) match = false;
+          if (endDate && rowDate && rowDate > endDate) match = false;
+          if (name && !rowText.includes(name)) match = false;
+          if (tagNo && !rowTag.includes(tagNo)) match = false;
+
+          if (match) {
+            visibleCount++;
+            $row.show();
+            $row.find('td:first').text(visibleCount);
+          } else {
+            $row.hide();
+          }
+        });
+
+        if (visibleCount === 0) {
+          $('#all-report-empty-row').removeClass('hidden').show();
+        } else {
+          $('#all-report-empty-row').addClass('hidden').hide();
+        }
+      }
+
+      $('#startDateFilter, #endDateFilter, #plantareaFilter, #nameFilter').on('change', runFilter);
+      $('#tagInputFilter').on('input', runFilter);
+      $('#tagSelectFilter').on('change', function () {
+        $('#tagInputFilter').val($(this).val());
+        runFilter();
+      });
+
+      runFilter();
+    });
+  </script>
+</body>
+
+</html>

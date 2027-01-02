@@ -20,8 +20,9 @@ function renderPlantNav(activePageId) {
             id: 'reports_group',
             label: 'Reports',
             icon: 'ph-chart-bar',
-            activeIds: ['remark_reports', 'tagwise_filter', 'monthly_report', 'datewise_report', 'namewise_report'],
+            activeIds: ['all_reports', 'remark_reports', 'tagwise_filter', 'monthly_report', 'datewise_report', 'namewise_report'],
             items: [
+                { id: 'all_reports', label: 'All Reports', icon: 'ph-files', href: 'cms_all_reports.html' },
                 { id: 'remark_reports', label: 'Remark Report', icon: 'ph-note', href: 'cms_remark_reports.html' },
                 { id: 'tagwise_filter', label: 'Tag Wise Filter', icon: 'ph-funnel', href: 'cms_tagwise_filter.html' },
                 { id: 'monthly_report', label: 'Monthly Report', icon: 'ph-calendar-blank', href: 'cms_monthly_report.html' },
@@ -39,7 +40,7 @@ function renderPlantNav(activePageId) {
             isTools: true,
             items: [
                 { id: 'ot_statement', label: 'O.T.', icon: 'ph-clock-user', href: 'cms_ot.html', class: 'btn-ot-sm' },
-                { id: 'emg_call', label: 'EMG Call', icon: 'ph-siren', href: '../emg_call.html', class: 'btn-emg-sm' }
+                { id: 'emg_call', label: 'EMG Call', icon: 'ph-siren', href: 'cms_emg_call.html', class: 'btn-emg-sm' }
             ]
         }
     ];

@@ -31,10 +31,6 @@
 </head>
 
 <body class="dashboard-body">
-  <div id="data-loader-overlay" class="gnfc-global-loader hidden">
-    <i class="ph-bold ph-spinner gnfc-global-loader-icon"></i>
-    <div class="gnfc-global-loader-text">Loading Data...</div>
-  </div>
 
   <!-- Sidebar -->
   <div class="sidebar-container"></div>
@@ -55,17 +51,11 @@
 
       <!-- ── FILTER CARD ── -->
       <div class="jt-filter-card">
-        <div class="jt-filter-header">
-          <h2 class="jt-filter-title">
-            <i class="ph-bold ph-funnel"></i>
-            STATEMENT CRITERIA
-          </h2>
-        </div>
-        <div class="jt-filter-body grid grid-cols-4 gap-16px items-end">
+        <div class="form-grid grid-cols-12 p-16px gap-16px">
 
           <!-- Month -->
-          <div class="jt-filter-group">
-            <label class="gnfc-modal-label">Month</label>
+          <div class="col-span-2">
+            <label class="gnfc-modal-label text-none" for="monthSelect">Month</label>
             <select id="monthSelect" class="gnfc-modal-input">
               <option value="1">1</option>
               <option value="2">2</option>
@@ -83,8 +73,8 @@
           </div>
 
           <!-- Year -->
-          <div class="jt-filter-group">
-            <label class="gnfc-modal-label">Year</label>
+          <div class="col-span-2">
+            <label class="gnfc-modal-label text-none" for="yearSelect">Year</label>
             <select id="yearSelect" class="gnfc-modal-input">
               <option value="2024">2024</option>
               <option value="2025">2025</option>
@@ -94,125 +84,127 @@
           </div>
 
           <!-- ECNO -->
-          <div class="jt-filter-group">
-            <label class="gnfc-modal-label">ECNO</label>
-            <input type="text" id="ecnoInput" class="gnfc-modal-input " placeholder="Enter ECNO...">
-          </div>
-
-          <!-- Action Buttons -->
-          <div class="flex items-end gap-8px">
-            <button type="button" class="jt-btn-primary flex-1" id="btn-apply-filter">
-              <i class="ph-bold ph-lightning"></i> GO
-            </button>
-            <button type="button" class="jt-btn-reset" id="btn-reset-filter">
-              Reset
-            </button>
+          <div class="col-span-2">
+            <label class="gnfc-modal-label text-none" for="ecnoInput">ECNO</label>
+            <input type="text" id="ecnoInput" class="gnfc-modal-input" placeholder="Enter ECNO...">
           </div>
 
         </div>
       </div>
 
-      <div id="report-container" class="jt-table-card">
-
-        <div class="jt-report-header flex justify-between items-center" style="padding: 16px;">
-          <div class="jt-report-title">
-            <i class="ph-fill ph-file-text"></i>
-            <div class="jt-title-stack">
-              <h3 class="jt-main-title">Over Time Statement</h3>
+      <!-- ── TABLE CARD ── -->
+      <section id="report-container" class="plant-table-card">
+        <div class="plant-table-container">
+          <div class="plant-table-card__header">
+            <div class="plant-table-card__summary">
+              <span class="plant-table-card__title">Over Time Statement</span>
+            </div>
+            <div class="plant-table-card__actions">
+              <button type="button" class="jt-btn-primary jt-btn-sm"
+                onclick="Swal.fire({ icon: 'info', title: 'Summary', text: 'Summary Modal', confirmButtonText: 'OK' })">Summary</button>
+              <button type="button" class="jt-btn-primary jt-btn-sm"
+                onclick="Swal.fire({ icon: 'info', title: 'Total Report', text: 'Total Report Generation', confirmButtonText: 'OK' })">Total Report</button>
             </div>
           </div>
-          <div class="jt-report-actions">
-            <button class="jt-btn-primary jt-btn-sm" onclick="Swal.fire({ icon: 'info', title: 'Summary', text: 'Summary Modal', confirmButtonText: 'OK' })">Summary</button>
-            <button class="jt-btn-primary jt-btn-sm" onclick="Swal.fire({ icon: 'info', title: 'Total Report', text: 'Total Report Generation', confirmButtonText: 'OK' })">Total Report</button>
+
+          <div class="user-table-wrapper">
+            <table class="user-table min-w-1440px">
+              <thead>
+                <tr>
+                  <th class="user-table-center" style="width: 60px;">SRNO</th>
+                  <th class="user-table-center" style="width: 90px;">ECNO</th>
+                  <th class="user-table-left" style="width: 150px;">NAME</th>
+                  <th class="user-table-center" style="width: 110px;">DATE</th>
+                  <th class="user-table-center" style="width: 80px;">SHIFT</th>
+                  <th class="user-table-center" style="width: 80px;">FROM</th>
+                  <th class="user-table-center" style="width: 80px;">TO</th>
+                  <th class="user-table-left" style="width: 160px;">OT REAS</th>
+                  <th class="user-table-left" style="width: auto;">DETAIL REAS</th>
+                  <th class="user-table-center" style="width: 70px;">HRS</th>
+                  <th class="user-table-center" style="width: 70px;">MIN</th>
+                </tr>
+              </thead>
+              <tbody id="reportTableBody">
+                <tr class="user-table-row" data-month="5" data-year="2026" data-ecno="10001">
+                  <td class="user-table-center">1</td>
+                  <td class="user-table-center user-table-blue">10001</td>
+                  <td class="user-table-left">USER_A</td>
+                  <td class="user-table-center">15/05/2026</td>
+                  <td class="user-table-center">A</td>
+                  <td class="user-table-center">16:00</td>
+                  <td class="user-table-center">18:00</td>
+                  <td class="user-table-left">Plant Breakdown</td>
+                  <td class="user-table-left">Assisted in repair and pressure valve replacement.</td>
+                  <td class="user-table-center">2</td>
+                  <td class="user-table-center">0</td>
+                </tr>
+                <tr class="user-table-row" data-month="5" data-year="2026" data-ecno="10002">
+                  <td class="user-table-center">2</td>
+                  <td class="user-table-center user-table-blue">10002</td>
+                  <td class="user-table-left">USER_B</td>
+                  <td class="user-table-center">18/05/2026</td>
+                  <td class="user-table-center">B</td>
+                  <td class="user-table-center">00:00</td>
+                  <td class="user-table-center">01:30</td>
+                  <td class="user-table-left">Emergency Call</td>
+                  <td class="user-table-left">Fixed leak in cooling tower pipeline.</td>
+                  <td class="user-table-center">1</td>
+                  <td class="user-table-center">30</td>
+                </tr>
+              </tbody>
+              <tfoot class="user-table-tfoot">
+                <tr>
+                  <td colspan="9" class="user-table-right">TOTAL</td>
+                  <td class="user-table-center" id="total-hrs">3</td>
+                  <td class="user-table-center" id="total-min">30</td>
+                </tr>
+              </tfoot>
+            </table>
           </div>
         </div>
-
-        <!-- Table Card -->
-        <div class="user-table-wrapper" style="overflow-x: auto;">
-          <table class="user-table min-w-1440px">
-            <thead>
-              <tr>
-                <th class="user-table-center" style="width: 50px;">SRNO</th>
-                <th class="user-table-center" style="width: 80px;">ECNO</th>
-                <th class="user-table-left" style="width: 150px;">NAME</th>
-                <th class="user-table-center" style="width: 100px;">DATE</th>
-                <th class="user-table-center" style="width: 100px;">SHIFT</th>
-                <th class="user-table-center" style="width: 80px;">FROM</th>
-                <th class="user-table-center" style="width: 80px;">TO</th>
-                <th class="user-table-left" style="width: 150px;">OT REAS</th>
-                <th class="user-table-left">DETAIL REAS</th>
-                <th class="user-table-center" style="width: 60px;">HRS</th>
-                <th class="user-table-center" style="width: 60px;">MIN</th>
-              </tr>
-            </thead>
-            <tbody id="reportTableBody">
-              <!-- Example Row 1 -->
-              <tr class="user-table-row">
-                <td class="user-table-center">1</td>
-                <td class="user-table-center user-table-blue">12345</td>
-                <td class="user-table-left">JOHN DOE</td>
-                <td class="user-table-center">15/05/2026</td>
-                <td class="user-table-center">A</td>
-                <td class="user-table-center">16:00</td>
-                <td class="user-table-center">18:00</td>
-                <td class="user-table-left">Plant Breakdown</td>
-                <td class="user-table-left">Assisted in boiler repair and pressure valve replacement.</td>
-                <td class="user-table-center">2</td>
-                <td class="user-table-center">0</td>
-              </tr>
-              <!-- Example Row 2 -->
-              <tr class="user-table-row">
-                <td class="user-table-center">2</td>
-                <td class="user-table-center user-table-blue">67890</td>
-                <td class="user-table-left">JANE SMITH</td>
-                <td class="user-table-center">18/05/2026</td>
-                <td class="user-table-center">B</td>
-                <td class="user-table-center">00:00</td>
-                <td class="user-table-center">01:30</td>
-                <td class="user-table-left">Emergency Call</td>
-                <td class="user-table-left">Fixed leak in cooling tower pipeline.</td>
-                <td class="user-table-center">1</td>
-                <td class="user-table-center">30</td>
-              </tr>
-            </tbody>
-            <tfoot class="user-table-tfoot">
-              <tr>
-                <td colspan="9" class="user-table-right fs-18px fw-700" style="padding-right: 24px;">TOTAL</td>
-                <td class="user-table-center fw-700 fs-16px" id="total-hrs">3</td>
-                <td class="user-table-center fw-700 fs-16px" id="total-min">30</td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-        
-      </div>
+      </section>
 
     </section>
   </main>
 
   <script>
     $(document).ready(function () {
-      const showReport = () => {
-        // Show the results section with smooth fade
-        $('#report-container').stop().hide().fadeIn(300);
-      };
+      function filterTable() {
+        const month = $('#monthSelect').val();
+        const year = $('#yearSelect').val();
+        const ecno = $('#ecnoInput').val().trim();
 
-      const resetView = () => {
-        $('#monthSelect').val('5');
-        $('#yearSelect').val('2026');
-        $('#ecnoInput').val('');
-        $('#report-container').fadeOut(200);
-      };
+        let visibleCount = 0;
+        let totalMinutes = 0;
 
-      // Event Listeners
-      $('#btn-apply-filter').on('click', function () {
-        $('#data-loader-overlay').removeClass('hidden');
-        setTimeout(() => {
-          $('#data-loader-overlay').addClass('hidden');
-          showReport();
-        }, 1500);
-      });
-      $('#btn-reset-filter').on('click', resetView);
+        $('#reportTableBody tr.user-table-row').each(function () {
+          const $row = $(this);
+          const rowMonth = String($row.data('month'));
+          const rowYear = String($row.data('year'));
+          const rowEcno = String($row.data('ecno'));
+
+          let match = true;
+          if (month && rowMonth !== month) match = false;
+          if (year && rowYear !== year) match = false;
+          if (ecno && !rowEcno.includes(ecno)) match = false;
+
+          $row.toggle(match);
+          if (match) {
+            visibleCount++;
+            $row.find('td:first').text(visibleCount);
+            const hrs = parseInt($row.find('td:nth-child(10)').text(), 10) || 0;
+            const min = parseInt($row.find('td:nth-child(11)').text(), 10) || 0;
+            totalMinutes += (hrs * 60) + min;
+          }
+        });
+
+        $('#total-hrs').text(Math.floor(totalMinutes / 60));
+        $('#total-min').text(totalMinutes % 60);
+      }
+
+      $('#monthSelect, #yearSelect').on('change', filterTable);
+      $('#ecnoInput').on('input', filterTable);
+      filterTable();
     });
   </script>
 </body>
