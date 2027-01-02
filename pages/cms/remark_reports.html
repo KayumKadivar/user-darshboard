@@ -13,78 +13,12 @@
   <link rel="stylesheet" href="../../css/modal-ui.css">
   <link rel="stylesheet" href="../../css/pages/style.css">
   <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="cms.css">
   
   <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
   <script src="../../js/theme-control.js"></script>
   <script src="../../js/sidebar.js" defer></script>
   <script src="../../js/header.js" defer></script>
-
-  <style>
-    .remark-report-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #f8fafc;
-      padding: 16px 24px;
-      margin-bottom: 24px;
-      border-radius: 8px;
-      border: 1px solid #e2e8f0;
-    }
-
-    .remark-report-title {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .remark-report-title .icon-wrapper {
-      background-color: #eff6ff;
-      border-radius: 8px;
-      width: 40px;
-      height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #3b82f6;
-      font-size: 20px;
-    }
-    
-    .remark-report-title h1 {
-      font-size: 18px;
-      font-weight: 700;
-      margin: 0;
-      color: #0f172a;
-      text-transform: uppercase;
-    }
-
-    .report-year-pill {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 20px;
-      padding: 6px 16px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      font-weight: 600;
-      color: #0f172a;
-      font-size: 14px;
-    }
-    
-    .year-nav {
-      color: #0f172a;
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: bold;
-    }
-    
-    .year-nav:hover {
-      color: #3b82f6;
-    }
-    
-    .bg-light-yellow {
-      background-color: #fef9c3 !important;
-    }
-  </style>
 
   <script>
     window.activePage = 'cms';
@@ -97,13 +31,13 @@
 
   <main class="main-wrapper">
     <!-- Dashboard Header -->
-    <div id="header-container" data-title="CMS" data-breadcrumb="CMS|cms.html,Remark Report:active" data-back="cms.html">
+    <div id="header-container" data-title="CMS" data-breadcrumb="CMS:cms.html,Remark Report:active" data-back="cms.html">
     </div>
 
     <!-- Page Content -->
     <div class="app-content-area dashboard-scroll">
      
-      <div class="plant-table-container" style="display: block;">
+      <div class="plant-table-container cms-remark-table-container">
         
         <div class="remark-report-topbar">
           <div class="remark-report-title">
@@ -120,63 +54,80 @@
           </div>
         </div>
 
-        <div class="user-table-wrapper" style="overflow-x: auto;">
-          <table class="user-table min-w-1440px" style="border: 1px solid #cbd5e1;">
+        <div class="user-table-wrapper cms-remark-table-scroll">
+          <table class="user-table min-w-1440px cms-remark-table">
             <thead>
               <tr>
-                <th class="user-table-center" style="width: 50px;">SR</th>
-                <th class="user-table-center user-table-blue" style="width: 100px;">AREA</th>
-                <th class="user-table-center" style="width: 150px;">
-                  LOOP NO<br><hr style="margin: 4px 0; border-color: #cbd5e1;"><br>TAG NO
-                </th>
-                <th class="user-table-center" style="width: 250px;">
-                  JOB<br><hr style="margin: 4px 0; border-color: #cbd5e1;"><br>TYPE OF JOB
-                </th>
+                <th class="user-table-center" rowspan="2" style="width: 50px;">SR</th>
+                <th class="user-table-center user-table-blue" rowspan="2" style="width: 100px;">AREA</th>
+                <th class="user-table-center" style="width: 150px;">LOOP NO</th>
+                <th class="user-table-center" style="width: 250px;">JOB</th>
+                <th class="user-table-center" rowspan="2" style="width: 80px;">TECH</th>
+                <th class="user-table-center" rowspan="2" style="width: auto;">DESCRIPTION</th>
                 <th class="user-table-center" style="width: 80px;">TECH</th>
-                <th class="user-table-center" style="width: auto;">DESCRIPTION</th>
-                <th class="user-table-center" style="width: 80px;">
-                  TECH<br><hr style="margin: 4px 0; border-color: #cbd5e1;"><br>ENG
-                </th>
-                <th class="user-table-center user-table-blue" style="width: 80px;">STATUS</th>
-                <th class="user-table-center" style="width: 300px;">REMARKS</th>
+                <th class="user-table-center user-table-blue" rowspan="2" style="width: 80px;">STATUS</th>
+                <th class="user-table-center" rowspan="2" style="width: 300px;">REMARKS</th>
+              </tr>
+              <tr>
+                <th class="user-table-center">TAG NO</th>
+                <th class="user-table-center">TYPE OF JOB</th>
+                <th class="user-table-center user-table-border-right">ENG</th>
               </tr>
             </thead>
             <tbody class="plant-table-body">
               <!-- Row 1 -->
               <tr class="user-table-row">
-                <td class="user-table-center user-table-secondary user-table-blue" style="font-weight: bold;">1</td>
-                <td class="user-table-center" style="font-weight: bold;">BOILER-2</td>
+                <td class="user-table-center user-table-secondary user-table-blue user-table-bold">1</td>
+                <td class="user-table-center user-table-bold">BOILER-2</td>
                 <td class="user-table-center">
-                  N.A<br><hr style="margin: 4px 0; border-color: #cbd5e1;"><br>2PV1379B
+                  <div class="user-table-cell-stack">
+                    <span>N.A</span>
+                    <span>2PV1379B</span>
+                  </div>
                 </td>
-                <td class="user-table-center" style="font-weight: bold;">
-                  PROCESS REQMT<br><hr style="margin: 4px 0; border-color: #cbd5e1;"><br>PROCESS REQMT
+                <td class="user-table-center user-table-bold">
+                  <div class="user-table-cell-stack">
+                    <span>PROCESS REQMT</span>
+                    <span>PROCESS REQMT</span>
+                  </div>
                 </td>
-                <td class="user-table-center" style="font-weight: bold;">JMD</td>
+                <td class="user-table-center user-table-bold">JMD</td>
                 <td>Reported valve not operates. as operation checked from d/w with process and found its operation is ok.</td>
                 <td class="user-table-center">
-                  <span style="font-weight: bold;">JMD</span><br><hr style="margin: 4px 0; border-color: #cbd5e1;"><br>J
+                  <div class="user-table-cell-stack">
+                    <span class="user-table-bold">JMD</span>
+                    <span>J</span>
+                  </div>
                 </td>
-                <td class="user-table-center" style="font-weight: bold;">OVER</td>
+                <td class="user-table-center user-table-bold">OVER</td>
                 <td>AO card R1M7 is faulty. [written by : ARP Date : 18/04/2026 ]</td>
               </tr>
               
               <!-- Row 2 -->
               <tr class="user-table-row bg-light-yellow">
-                <td class="user-table-center user-table-secondary user-table-blue" style="font-weight: bold;">2</td>
-                <td class="user-table-center" style="font-weight: bold;">ASH</td>
+                <td class="user-table-center user-table-secondary user-table-blue user-table-bold">2</td>
+                <td class="user-table-center user-table-bold">ASH</td>
                 <td class="user-table-center">
-                  N.A<br><hr style="margin: 4px 0; border-color: #cbd5e1;"><br>CD-2
+                  <div class="user-table-cell-stack">
+                    <span>N.A</span>
+                    <span>CD-2</span>
+                  </div>
                 </td>
-                <td class="user-table-center" style="font-weight: bold;">
-                  Actuator was passing...<br><hr style="margin: 4px 0; border-color: #cbd5e1;"><br>DEFECT MAINTENANCE
+                <td class="user-table-center user-table-bold">
+                  <div class="user-table-cell-stack">
+                    <span>Actuator was passing...</span>
+                    <span>DEFECT MAINTENANCE</span>
+                  </div>
                 </td>
-                <td class="user-table-center" style="font-weight: bold;">BSU</td>
+                <td class="user-table-center user-table-bold">BSU</td>
                 <td>Actuator was heavily passing. Spare actuator not available. So drawn and replaced. New seal pressure is ok.</td>
                 <td class="user-table-center">
-                  <span style="font-weight: bold;">BSU</span><br><hr style="margin: 4px 0; border-color: #cbd5e1;"><br>B
+                  <div class="user-table-cell-stack">
+                    <span class="user-table-bold">BSU</span>
+                    <span>B</span>
+                  </div>
                 </td>
-                <td class="user-table-center" style="font-weight: bold;">OVER</td>
+                <td class="user-table-center user-table-bold">OVER</td>
                 <td>AO card R1M7 is faulty. [written by : ARP Date : 18/04/2026 ]</td>
               </tr>
 

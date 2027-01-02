@@ -900,11 +900,10 @@
    Date Wise Report Styles
    ────────────────────────────────────────────────────────── */
 .report-result-card {
-  background: var(--app-panel, #f8fafc);
-  border: 1px solid var(--app-border, var(--app-border));
-  border-radius: 12px;
+  background: var(--app-panel);
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
   display: none;
   /* Hidden until generated */
 }
@@ -912,62 +911,453 @@
 .report-header-bar {
   background: linear-gradient(135deg, #1e3a8a, var(--typo-blue));
   color: var(--color-white);
-  padding: 16px 24px;
-  font-size: 16px;
+  padding: 10px 16px;
+  font-size: 0.88rem;
   font-weight: 700;
   text-align: center;
-  letter-spacing: 0.5px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  letter-spacing: 0.3px;
 }
 
 .report-list {
-  padding: 24px;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 0;
 }
 
 .report-item {
-  background: var(--app-panel-alt, #ffffff);
-  border: 1px solid var(--app-border, var(--app-border));
-  border-radius: 8px;
-  padding: 20px;
+  background: var(--app-panel);
+  border: none;
+  border-bottom: 1px solid var(--app-border);
+  border-radius: 0;
+  padding: 10px 16px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-  transition: all 0.3s ease;
+  gap: 4px;
+  transition: background-color 0.15s ease;
+}
+
+.report-item:last-child {
+  border-bottom: none;
 }
 
 .report-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
-  border-color: var(--app-border);
+  background: var(--app-hover);
 }
 
 .report-item-title {
-  font-weight: 800;
-  color: var(--app-text-strong, #0f172a);
-  font-size: 15px;
+  font-weight: 700;
+  color: var(--app-text-strong);
+  font-size: 0.85rem;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .report-item-title::before {
   content: '';
   display: inline-block;
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   background-color: var(--typo-blue);
   border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .report-item-desc {
-  color: var(--app-text, #475569);
+  color: var(--app-text);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  padding-left: 13px;
+}
+
+/* ── CMS Plant Report Utility Classes ── */
+.cms-controls-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cms-sr-link {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.cms-modal-subtitle-gap {
+  margin-top: 4px;
+}
+
+.cms-modal-body-scroll-lg {
+  max-height: 80vh;
+}
+
+.cms-textarea-sm {
+  height: 60px;
+  resize: vertical;
+}
+
+.cms-textarea-md {
+  height: 100px;
+  resize: vertical;
+}
+
+.cms-attach-grid-gap {
+  margin-top: 8px;
+}
+
+.cms-attach-title-upper {
+  text-transform: uppercase;
+}
+
+.cms-overlay-attach {
+  z-index: 140;
+}
+
+.cms-overlay-server-attach {
+  z-index: 150;
+}
+
+.cms-modal-shell-themed {
+  background: var(--gnfc-modal-body-bg);
+}
+
+.cms-modal-body-pad {
+  padding: 20px 24px;
+}
+
+.cms-modal-body-pad-scroll {
+  padding: 20px 24px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.cms-attach-field-wrap {
+  margin-top: 16px;
+}
+
+.cms-attach-label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.cms-attach-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.cms-attach-browse-btn {
+  height: 38px;
+  font-size: 13px;
+}
+
+.cms-hidden-file-input {
+  display: none;
+}
+
+.cms-attach-divider {
+  border: 0;
+  border-top: 1px solid var(--gnfc-modal-shell-border);
+  margin: 20px 0 16px 0;
+}
+
+.cms-attach-server-wrap {
+  text-align: left;
+}
+
+.cms-attach-drive-icon {
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.cms-server-filter-bar {
+  background: var(--app-panel-alt);
+  border-radius: 4px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border: 1px solid var(--gnfc-modal-secondary-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cms-server-filter-title {
+  font-weight: 700;
+  color: var(--gnfc-modal-title-color);
+  font-size: 13px;
+}
+
+.cms-server-filter-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.cms-server-search-input {
+  height: 32px;
+  width: 180px;
+  font-size: 12px;
+  padding: 4px 8px;
+}
+
+.cms-server-cancel-link {
+  font-size: 13px;
+}
+
+.cms-server-table-wrap {
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.cms-server-table {
+  font-size: 13px;
+}
+
+.cms-server-table th {
+  padding: 8px;
+}
+
+.cms-text-left {
+  text-align: left;
+}
+
+.cms-text-right {
+  text-align: right;
+}
+
+.cms-year-stepper {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  background: var(--app-panel-alt);
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.cms-year-btn {
+  width: 32px;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: var(--typo-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cms-year-btn:hover {
+  background: var(--app-hover);
+  color: var(--typo-blue);
+}
+
+.cms-year-select {
+  height: 100%;
+  padding: 0 10px;
+  border: none;
+  border-left: 1px solid var(--app-border);
+  border-right: 1px solid var(--app-border);
+  background: var(--app-panel);
+  color: var(--app-text-strong);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.cms-report-title {
+  font-size: 0.9rem;
+}
+
+.cms-btn-add-job {
+  background: var(--typo-blue);
+  border-color: var(--typo-blue);
+  color: var(--color-white);
+}
+
+.cms-btn-add-job:hover {
+  opacity: 0.9;
+}
+
+.cms-datewise-filter-body {
+  padding: 16px;
+  gap: 16px;
+}
+
+/* ── Edit Job Sheet Modal Sections ── */
+.cms-edit-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cms-edit-section {
+  background: var(--app-panel-alt);
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cms-edit-section-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--typo-blue);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--app-border);
+  margin: 0;
+}
+
+.cms-edit-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cms-edit-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cms-edit-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cms-edit-test-row {
+  display: grid;
+  grid-template-columns: 195px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.cms-edit-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--app-text);
+  cursor: pointer;
+}
+
+.cms-edit-parts-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 10px;
+  margin-top: 8px;
+}
+
+.cms-edit-subbox {
+  background: var(--app-panel);
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (max-width: 1024px) {
+  .cms-edit-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .cms-edit-grid-4,
+  .cms-edit-grid-3,
+  .cms-edit-grid-2,
+  .cms-edit-test-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cms-remark-table-container {
+  display: block;
+}
+
+.cms-remark-table-scroll {
+  overflow-x: auto;
+}
+
+.cms-remark-table {
+  border: 1px solid var(--app-border);
+}
+
+/* ── Remark Reports Page ── */
+.remark-report-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--app-panel);
+  padding: 16px 24px;
+  margin-bottom: 24px;
+  border-radius: 8px;
+  border: 1px solid var(--app-border);
+}
+
+.remark-report-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.remark-report-title .icon-wrapper {
+  background-color: var(--app-panel-alt);
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--typo-blue);
+  font-size: 20px;
+}
+
+.remark-report-title h1 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--app-text-strong);
+  text-transform: uppercase;
+}
+
+.report-year-pill {
+  background: var(--app-panel-alt);
+  border: 1px solid var(--app-border);
+  border-radius: 20px;
+  padding: 6px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 600;
+  color: var(--app-text-strong);
   font-size: 14px;
-  line-height: 1.6;
-  padding-left: 16px;
-  border-left: 2px solid var(--app-border, #f1f5f9);
-  margin-left: 3px;
+}
+
+.year-nav {
+  color: var(--app-text-strong);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.year-nav:hover {
+  color: var(--typo-blue);
+}
+
+.bg-light-yellow {
+  background-color: rgba(254, 249, 195, 0.25) !important;
 }
