@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Send Mail | GNFC</title>
+  <meta name="description" content="GNFC Internal Mail Composer">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../../css/phosphor.css">
+  <link rel="stylesheet" href="../../css/theme-vars.css">
+  <link rel="stylesheet" href="../../css/utilities.css">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="../../css/modal-ui.css">
+  <link rel="stylesheet" href="../../css/pages/style.css">
+  <link rel="stylesheet" href="../../css/pages/plant.css">
+
+  <!-- JS Vendors -->
+  <script src="../../js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="../../js/vendor/sweetalert2.all.min.js"></script>
+  <script src="../../js/theme-control.js"></script>
+  <script src="../../js/sidebar.js" defer></script>
+  <script src="../../js/header.js" defer></script>
+
+  <script>
+    window.activeSidebar = 'send_mail';
+    window.activePage = 'send_mail';
+  </script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- Sidebar -->
+  <div class="sidebar-container"></div>
+
+  <!-- Main -->
+  <main class="main-wrapper">
+
+    <!-- Header -->
+    <div id="header-container" data-title="Send Mail"
+      data-breadcrumb="Dashboard:../../dashboard.html,Send Mail:active"
+      data-back="../../dashboard.html"></div>
+
+    <!-- Page Content -->
+    <section class="jt-page-content gap-16px">
+
+      <section class="plant-table-card">
+        <div class="plant-table-container">
+          <div class="plant-table-card__header">
+            <div class="plant-table-card__summary">
+              <i class="ph-bold ph-envelope-simple" aria-hidden="true"></i>
+              <span class="plant-table-card__title">Send Mail</span>
+            </div>
+          </div>
+
+          <form id="sendMailForm" class="p-16px">
+            <div class="form-grid grid-cols-12 gap-16px">
+
+              <!-- Select Plant -->
+              <div class="col-span-3">
+                <label class="gnfc-modal-label text-none" for="plantSelect">Select Plant</label>
+                <select id="plantSelect" class="gnfc-modal-input">
+                  <option value="">-- Select Plant --</option>
+                  <option value="ACETIC ACID">ACETIC ACID</option>
+                  <option value="METHANOL-1">METHANOL-1</option>
+                  <option value="METHANOL-2">METHANOL-2</option>
+                  <option value="FORMIC ACID">FORMIC ACID</option>
+                  <option value="AMMONIA">AMMONIA</option>
+                  <option value="NITRO PHOSPHATE">NITRO PHOSPHATE</option>
+                  <option value="DM">DM</option>
+                  <option value="BOILER">BOILER</option>
+                  <option value="INST_WS">INST_WS</option>
+                  <option value="UREA">UREA</option>
+                  <option value="CMS">CMS</option>
+                  <option value="BAGGING">BAGGING</option>
+                  <option value="STORE">STORE</option>
+                  <option value="SPP">SPP</option>
+                  <option value="ISO">ISO</option>
+                  <option value="PURCHASE">PURCHASE</option>
+                  <option value="ANITDI">ANITDI</option>
+                  <option value="CPSU">CPSU</option>
+                  <option value="ANIP FILLING">ANIP FILLING</option>
+                  <option value="ASGP">ASGP</option>
+                  <option value="ETHYL ACETATE">ETHYL ACETATE</option>
+                  <option value="MINMAX">MINMAX</option>
+                  <option value="AAQM">AAQM</option>
+                  <option value="ALL OFFICERS GNFC">ALL OFFICERS GNFC</option>
+                  <option value="ALL OFFICERS ANITDI">ALL OFFICERS ANITDI</option>
+                  <option value="ALL OFFICERS">ALL OFFICERS</option>
+                </select>
+              </div>
+
+              <!-- Select Recipient + All Button -->
+              <div class="col-span-5">
+                <label class="gnfc-modal-label text-none" for="recipientSelect">Select Recipient</label>
+                <div class="flex items-center gap-8px">
+                  <button type="button" id="btnSelectAllRecipients" class="jt-btn-reset">All</button>
+                  <select id="recipientSelect" class="gnfc-modal-input flex-1">
+                    <option value="">-- Select Recipient --</option>
+                    <option value="user_a@gnfc.in">USER_A  user_a@gnfc.in</option>
+                    <option value="user_b@gnfc.in">USER_B  user_b@gnfc.in</option>
+                    <option value="user_c@gnfc.in">USER_C  user_c@gnfc.in</option>
+                    <option value="user_d@gnfc.in">USER_D  user_d@gnfc.in</option>
+                    <option value="user_e@gnfc.in">USER_E  user_e@gnfc.in</option>
+                    <option value="user_f@gnfc.in">USER_F  user_f@gnfc.in</option>
+                    <option value="user_g@gnfc.in">USER_G  user_g@gnfc.in</option>
+                    <option value="user_h@gnfc.in">USER_H  user_h@gnfc.in</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- From -->
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none" for="mailFrom">From</label>
+                <input type="email" id="mailFrom" class="gnfc-modal-input" value="user@gnfc.in" readonly>
+              </div>
+
+              <!-- CC -->
+              <div class="col-span-2">
+                <label class="gnfc-modal-label text-none" for="mailCc">CC</label>
+                <input type="text" id="mailCc" class="gnfc-modal-input" value="user@gnfc.in" placeholder="CC email...">
+              </div>
+
+              <!-- To -->
+              <div class="col-span-12">
+                <label class="gnfc-modal-label text-none" for="mailTo">To</label>
+                <textarea id="mailTo" rows="3" class="gnfc-modal-input" placeholder="Select a plant or enter recipient email addresses (separated by comma or semicolon)..."></textarea>
+              </div>
+
+              <!-- Subject -->
+              <div class="col-span-12">
+                <label class="gnfc-modal-label text-none" for="mailSubject">Subject</label>
+                <input type="text" id="mailSubject" class="gnfc-modal-input" placeholder="Enter mail subject...">
+              </div>
+
+              <!-- Message -->
+              <div class="col-span-12">
+                <label class="gnfc-modal-label text-none" for="mailMessage">Message</label>
+                <textarea id="mailMessage" rows="8" class="gnfc-modal-input" placeholder="Write your message here..."></textarea>
+              </div>
+
+              <!-- Actions -->
+              <div class="col-span-12 flex items-center gap-12px">
+                <button type="submit" class="jt-btn-primary">
+                  <i class="ph-bold ph-paper-plane-tilt"></i> Send
+                </button>
+                <button type="button" id="btnResetMail" class="jt-btn-reset">
+                  Reset
+                </button>
+              </div>
+
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <script>
+    $(document).ready(function () {
+      const plantRecipients = {
+        'ALL': 'all_users@gnfc.in',
+        'ACETIC ACID': 'acetic_acid@gnfc.in',
+        'METHANOL-1': 'methanol1@gnfc.in',
+        'METHANOL-2': 'methanol2@gnfc.in',
+        'FORMIC ACID': 'formic_acid@gnfc.in',
+        'AMMONIA': 'ammonia@gnfc.in',
+        'NITRO PHOSPHATE': 'nitro_phosphate@gnfc.in',
+        'DM': 'dm_plant@gnfc.in',
+        'BOILER': 'boiler@gnfc.in',
+        'INST_WS': 'inst_ws@gnfc.in',
+        'UREA': 'urea@gnfc.in',
+        'CMS': 'cms@gnfc.in',
+        'BAGGING': 'bagging@gnfc.in',
+        'STORE': 'store@gnfc.in',
+        'SPP': 'spp@gnfc.in',
+        'ISO': 'iso@gnfc.in',
+        'PURCHASE': 'purchase@gnfc.in',
+        'ANITDI': 'anitdi@gnfc.in',
+        'CPSU': 'cpsu@gnfc.in',
+        'ANIP FILLING': 'anip_filling@gnfc.in',
+        'ASGP': 'asgp@gnfc.in',
+        'ETHYL ACETATE': 'ethyl_acetate@gnfc.in',
+        'MINMAX': 'minmax@gnfc.in',
+        'AAQM': 'aaqm@gnfc.in',
+        'ALL OFFICERS GNFC': 'officers_gnfc@gnfc.in',
+        'ALL OFFICERS ANITDI': 'officers_anitdi@gnfc.in',
+        'ALL OFFICERS': 'all_officers@gnfc.in'
+      };
+
+      function appendEmail(email) {
+        if (!email) return;
+        const current = $('#mailTo').val().trim();
+        const list = current ? current.split(/[,;]+/).map(s => s.trim()).filter(Boolean) : [];
+        if (!list.includes(email)) {
+          list.push(email);
+          $('#mailTo').val(list.join(', '));
+        }
+      }
+
+      $('#plantSelect').on('change', function () {
+        const plant = $(this).val();
+        if (plant && plantRecipients[plant]) {
+          appendEmail(plantRecipients[plant]);
+        }
+      });
+
+      $('#recipientSelect').on('change', function () {
+        const email = $(this).val();
+        if (email) {
+          appendEmail(email);
+          $(this).val('');
+        }
+      });
+
+      $('#btnSelectAllRecipients').on('click', function () {
+        $('#recipientSelect option').each(function () {
+          const val = $(this).val();
+          if (val) appendEmail(val);
+        });
+      });
+
+      $('#btnResetMail').on('click', function () {
+        $('#plantSelect').val('');
+        $('#recipientSelect').val('');
+        $('#mailTo').val('');
+        $('#mailCc').val('user@gnfc.in');
+        $('#mailSubject').val('');
+        $('#mailMessage').val('');
+      });
+
+      $('#sendMailForm').on('submit', function (e) {
+        e.preventDefault();
+        const to = $('#mailTo').val().trim();
+        const subject = $('#mailSubject').val().trim();
+        const message = $('#mailMessage').val().trim();
+
+        if (!to) {
+          Swal.fire({
+            icon: 'warning',
+            title: 'Recipient Required',
+            text: 'Please select a plant or enter at least one email address in To.',
+            confirmButtonText: 'OK'
+          });
+          return;
+        }
+
+        if (!subject) {
+          Swal.fire({
+            icon: 'warning',
+            title: 'Subject Required',
+            text: 'Please enter a subject for the email.',
+            confirmButtonText: 'OK'
+          });
+          return;
+        }
+
+        if (!message) {
+          Swal.fire({
+            icon: 'warning',
+            title: 'Message Required',
+            text: 'Please enter a message before sending.',
+            confirmButtonText: 'OK'
+          });
+          return;
+        }
+
+        Swal.fire({
+          icon: 'question',
+          title: 'Send Mail?',
+          text: `Send this email to ${to}?`,
+          showCancelButton: true,
+          confirmButtonText: 'Yes, Send',
+          cancelButtonText: 'Cancel'
+        }).then((result) => {
+          if (result.isConfirmed) {
+            Swal.fire({
+              icon: 'success',
+              title: 'Mail Sent',
+              text: 'Your email has been sent successfully.',
+              timer: 1800,
+              showConfirmButton: false
+            });
+            $('#mailSubject').val('');
+            $('#mailMessage').val('');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>

@@ -81,7 +81,7 @@ $(function () {
         </a>
 
         <!-- Communication & Helpers -->
-        <a href="#" class="sidebar-link" data-id="send_mail">
+        <a href="${basePath}pages/send_mail/send_mail.html" class="sidebar-link" data-id="send_mail">
           <i class="ph ph-bold ph-envelope"></i>
           <span class="sidebar-text">Send Mail</span>
         </a>
